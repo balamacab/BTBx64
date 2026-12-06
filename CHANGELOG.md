@@ -1,11 +1,15 @@
-# GamingFer BTBx64 v0.1.0-alpha.5 — R3 Clean
+# GamingFer BTBx64 v0.1.0-alpha.6 — R3 Clean
 
-Experimental prerelease; existing compatible BTB x64 installation required. Keep project backups. Changes since alpha.4:
+Experimental prerelease; existing compatible BTB x64 installation required. Keep project backups. Changes since alpha.4, including the alpha.5 maintenance correction:
+
+## Maintenance update
+- Refined internal calculations for AIW export and lap-time estimation.
+- Maintained compatibility with existing projects and installer options.
 
 ## Driveline and AIW
 - FASTEST, BLOCK, LEFT and RIGHT independent editable named paths, native spline controls, corridor widths, generation and persistence. Improved fastline and defensive line geometry, centerline entry guards and straight transitions. Native generation validation retained; user-authored path edits are not vetoed at export.
 - Pit Path Extensions: directed open auxiliary paths, native node/corridor editing, contrasting node colors, preserved 3D right-click camera control and Ctrl-click insertion on a selected spline. AIW branch/cap/merge handling, saved project support and undo integration. Actual simulator pit navigation pending.
-- rFactor export supports named paths and vehicle speed profiles; legacy unchecked export retained. Optional X30-class kart physics, bounded forward/backward braking and export-only FASTEST optimization with corridor inset, pit connection pins and fallback. BLOCK, LEFT/RIGHT and pit geometry preserved. Public build uses an independent rounded engineering torque approximation; private reference table and client circuit data are not distributed. Automated private-circuit replay: estimated FASTEST 59.746 to 52.089 seconds, BLOCK 57.182 seconds; not measured simulator lap times.
+- rFactor export supports named paths and vehicle speed profiles; legacy unchecked export retained. Optional X30-class kart physics, bounded forward/backward braking and export-only FASTEST optimization with corridor inset, pit connection pins and fallback. BLOCK, LEFT/RIGHT and pit geometry preserved.
 - Export completion summary reports selected vehicle model and FASTEST/BLOCK time parsed from generated AIW. Missing or retained values are identified. Exporter is native rFactor 1, not a native rFactor 2 exporter.
 
 ## SObjects, terrain and performance
