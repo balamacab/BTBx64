@@ -6,7 +6,15 @@ From geographically accurate kart circuits to long rally stages, GamingFer is ex
 
 GamingFer is an independent sim-racing development initiative based in Colombia, focused on real-world geography, believable driving environments and practical tools for track creators.
 
-[Project website](https://www.gamingfer.com) · [Development issues](https://github.com/balamacab/BTB/issues) · [64-bit development](https://github.com/balamacab/BTB/issues/24)
+[Project website](https://www.gamingfer.com) · [Development issues](https://github.com/balamacab/BTBx64/issues) · [64-bit development](https://github.com/balamacab/BTBx64/issues/24)
+
+## Latest experimental release
+
+**[v0.1.0-alpha.5 — R3 Clean](https://github.com/balamacab/BTBx64/releases/tag/v0.1.0-alpha.5)**
+
+[Download the graphical Windows x64 installer](https://github.com/balamacab/BTBx64/releases/download/v0.1.0-alpha.5/GamingFer-BTB-R3-Clean-Setup.exe) · [Release notes](docs/releases/v0.1.0-alpha.5.md) · [Cumulative changelog](CHANGELOG.md)
+
+The installer requires an existing compatible BTB x64 installation. It includes the official DXVK 3.2 x64 D3D9 DLL, and offers dependency setup and Vulkan rendering with both options selected by default. This is an experimental prerelease; automated verification does not replace Windows or simulator testing.
 
 ## Why modernize BTB?
 
@@ -104,7 +112,7 @@ Compatibility fixes address legacy shaders, mesh buffer ownership and locking, t
 
 The initial port preserved 5,900 existing managed method bodies and 58 embedded resources. A separate address-space probe successfully reserved 5 GiB of virtual address space and accessed locations 4 GiB apart; this does **not** demonstrate that the editor has processed a real project using more than 4 GiB of committed memory.
 
-The original x86 installation remains separate. The x64 editor is experimental, not a production release: full save/reopen, all export paths, device reset, sustained large-scene rendering and real beyond-4-GiB workloads still need validation. See [issue #24](https://github.com/balamacab/BTB/issues/24).
+The original x86 installation remains separate. The x64 editor is experimental, not a production release: full save/reopen, all export paths, device reset, sustained large-scene rendering and real beyond-4-GiB workloads still need validation. See [issue #24](https://github.com/balamacab/BTBx64/issues/24).
 
 ## Current status and roadmap
 
@@ -124,6 +132,6 @@ The original OptiX ray-query experiment was rejected after real editor performan
 
 Changes are introduced incrementally, with binary compatibility checks, native and synthetic regression tests, measured workloads, conservative fallbacks and feedback from real projects. A compiled candidate, a successful laboratory test and a Windows-validated improvement are treated as different milestones.
 
-This private repository tracks progress, planned improvements and validation through [GitHub Issues](https://github.com/balamacab/BTB/issues). Detailed source, test evidence and development binaries are maintained privately outside this repository.
+This private repository tracks progress, planned improvements and validation through [GitHub Issues](https://github.com/balamacab/BTBx64/issues). Detailed source, test evidence and development binaries are maintained privately outside this repository.
 
 This is an independent extension and research effort; it is not an official release of Bob’s Track Builder and does not imply affiliation with its original developer. Original proprietary software is not distributed through this repository.

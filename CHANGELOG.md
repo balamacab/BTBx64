@@ -1,0 +1,104 @@
+# GamingFer BTBx64 v0.1.0-alpha.5 — R3 Clean
+
+Experimental prerelease; existing compatible BTB x64 installation required. Keep project backups. Changes since alpha.4:
+
+## Driveline and AIW
+- FASTEST, BLOCK, LEFT and RIGHT independent editable named paths, native spline controls, corridor widths, generation and persistence. Improved fastline and defensive line geometry, centerline entry guards and straight transitions. Native generation validation retained; user-authored path edits are not vetoed at export.
+- Pit Path Extensions: directed open auxiliary paths, native node/corridor editing, contrasting node colors, preserved 3D right-click camera control and Ctrl-click insertion on a selected spline. AIW branch/cap/merge handling, saved project support and undo integration. Actual simulator pit navigation pending.
+- rFactor export supports named paths and vehicle speed profiles; legacy unchecked export retained. Optional X30-class kart physics, bounded forward/backward braking and export-only FASTEST optimization with corridor inset, pit connection pins and fallback. BLOCK, LEFT/RIGHT and pit geometry preserved. Public build uses an independent rounded engineering torque approximation; private reference table and client circuit data are not distributed. Automated private-circuit replay: estimated FASTEST 59.746 to 52.089 seconds, BLOCK 57.182 seconds; not measured simulator lap times.
+- Export completion summary reports selected vehicle model and FASTEST/BLOCK time parsed from generated AIW. Missing or retained values are identified. Exporter is native rFactor 1, not a native rFactor 2 exporter.
+
+## SObjects, terrain and performance
+- Independent SObject duplicate/edit, longitudinal dimension preservation, transverse origin/width controls and optional continuous UV mapping for repeatable materials. Continuous UV is opt-in; atlas materials should not use it. Newer project formats may be unreadable by earlier versions; keep backups.
+- CUDA topography tile batching with CPU fallback; existing managed entry points retained. Parallel Gmsh execution preferences and worker; terrain extension uses local target-size grading. For a synthetic 25 km extension with 250 m target, faces 257,050 to 80,696, mesh phase 23.334 to 4.569 s, far median edge 118.28 to 239.92 m. This is a headless synthetic benchmark, not Windows performance or strict edge limit. Simplified contour area discrepancy remains known; precise outer contour passes the tested cases.
+- Native rFactor export temporarily reconstructs verified unloaded external terrain and retains original textures/materials, invokes the original exporter and restores editor state even on failure. Invalid or missing archives fail before export. Native RBR workflow retained.
+- Cumulative XPacker AMD64 repair, existing modeling controls and all prior public features retained.
+
+## Installer and dependencies
+- Branded graphical AMD64 installer with folder selection, exact hashes, compatible baseline checks, idempotent target detection, verified backups/rollback, version receipt and optional dependency setup enabled by default.
+- Windows x64, PowerShell and .NET startup prerequisites checked; .NET 3.5 Windows feature offered if required and selected. Blender 5.3.0, RBR Track Exporter 1.0.0-rc.6 and Gmsh 4.15.2 official pinned portable archives verified; existing verified installations reused. NVIDIA CUDA driver probed; no automatic system driver changes.
+- Official DXVK 3.2 x64 d3d9.dll and license bundled. Vulkan checkbox checked by default; uncheck to preserve existing graphics settings. Actual D3D9 device/clear/scene probe must pass before enabling. Local DLL backup, no system DLL modifications, native D3D9 switch via Set-BTB-Vulkan.ps1 -Mode Disable. Installer-launched BTB suppresses DXVK HUD/logs. DXVK requires a compatible Vulkan driver; this probe is not full GPU certification.
+- Public build suppresses project-added persistent development diagnostic sinks, retains operational files and live progress. Private diagnostic R3 is unchanged.
+
+## Validation and limitations
+- Automated public-binary tests: ten shared suites, native named AIW writer and unchecked parity, 32 summary checks, estimated kart dynamics and optimizer; resource/method identity audit. Native mesh and topography worker evidence inherited from R3 where resources are identical. Full Windows graphical installation, actual Vulkan device probe on target, native GMT/RBR export, pit navigation, continuous UV rendering and live racing behavior remain unverified. Unsigned installer; Windows may show SmartScreen. No standalone licensed BTB installation supplied.
+- No unmerged or experimental developer branches beyond consolidated R3. Earlier known limitations remain.
+
+## Earlier cumulative public history
+
+# GamingFer BTBx64 v0.1.0-alpha.4 — YR Clean
+
+## Critical project compatibility fix (since alpha.3)
+- Fix Invalid Venue.bin when Optimize Terrain by Visibility creates a snapshot of a project with sectional SObject scaling (native version 5).
+- Centralize native project validation for versions 4 and 5 in VenueBackups.Check; visibility commit and external terrain recovery now share it. Existing completion marker, checksum and transaction safeguards retained. Other backup consumers including autosave, mesh fill, terrain deletion and road editing inherit the fix.
+- Real native v4/v5 headless save, snapshot, reload, autosave and invalid-header/footer rejection and rollback tests passed for both diagnostic and public variants. GPU-only driveline methods bypassed in the test fixture. Existing backup retention and protected deletion tests passed. Windows interactive visibility operation and complete RBR/rFactor simulator validation remain pending.
+- No change to project format, geometry, XPacker, pinned portable dependencies or exporter geometry logic. Existing compatible x64 installation required.
+
+## Previous release history
+# GamingFer BTBx64 v0.1.0-alpha.3 — YQ Clean
+
+Experimental pre-release; changes since v0.1.0-alpha.2 (XV Clean). Existing compatible BTB x64 installation required. Keep backups of projects.
+
+## Highlights
+- Gmsh 4.15.2 meshing, globally persistent preferences and automatic hole detection.
+- Adaptive topography sampling and terrain height fallback for sparse point clouds.
+- Direct 2D object and SObject editing and node/Bezier handle priority.
+- Continuous sectional SObject scaling in the viewport, duplicate SObjects, and negative spacing for interlocking pieces.
+- AMD64 XPacker compatibility repair. One graphical installer deploys BTB, XPacker and all current adapter components, with default-selected portable dependency setup, official pinned downloads and SHA-256 checks.
+- Public clean build suppresses project-added persistent diagnostic logs while retaining operational files and live progress. Development diagnostics remain unchanged.
+
+## Complete development history since XV
+XW: dynamic signal range numeric controls and min/max intensity sliders; apply on release or explicit Apply button. Native palette, point values and importer unchanged. Independent point cloud frustum culling switch for visual A/B testing. Managed range and editing regressions passed; Windows visual testing pending.
+
+XX: Generate Surface Mesh uses a shared custom exterior triangulator for original generation and extending the existing terrain footprint. Select extension distance and maximum horizontal triangle edge (1-5000 m), gradual resolution transition, terminal-resolution offset arcs, scrollable dialog with separate mode panels. Existing anchor positions preserved; boundary faces may be subdivided to stitch. No native shoulder generation or global terrain merge in extension mode. Synthetic topology and native seam/rollback tests passed; actual Windows project and UI unvalidated.
+
+XY: both exterior mesh modes start at the arithmetic mean of original exposed boundary edge lengths. Duplicate/zero/internal edges excluded. No smaller initial cell when requested edge cap is lower; effective cap is raised to permit the original mean cell diagonal and reported. Original anchors retained. Shared generator retries with translated grid phase on topology failure before refining offset arc only. Worker emits authoritative spacing metadata, checked by managed validator. Synthetic and native seam tests passed; Windows validation pending.
+
+XZ: File > Venue Backup Manager > Restore selected. Single-selection restore saves verified current Venue.bin (including unsaved edits) as Venue Restore before atomic replacement, reloads via existing native recovery path, and rolls back on reload failure. Recorded checksums verified; legacy backups require native header/trailer and checked copy. No asset restoration or project duplication. Generic restore is blocked for projects with an external-terrain recovery marker or unresolved external layer. Existing delete, open folder and retention rules remain. Synthetic file transaction and native method-contract tests passed; interactive Windows reload pending.
+
+YA: common exterior offset validation for both terrain modes, independent of mesh spacing. Offset distance measured from existing terrain in extension mode and road edge in normal mode. Explicit spacing is node separation, not triangle diagonal: final target = max(original arithmetic mean, requested outer spacing). Existing automatic density and extended bands retained. Logs reference, offset, domain, worker mesh, managed mesh, committed anchor bounds and measured offset samples. Reports reference and final spans. Rejects invalid offsets/extent mismatch, retains existing transaction rollback. Shared automatic constrained mesh-fill routine reused; older manual single-contour Mesh Fill unchanged. Adaptive grid and clipped seam edges mean individual triangle lengths vary. Synthetic 5km offsets and native commit/regression tests passed; Windows real-project validation pending.
+
+YB: median of original boundary node separations with a 1m minimum replaces arithmetic mean in both automatic terrain modes. Manual Mesh Fill now derives synthetic closure and interior spacing from the median of original selected boundary edges (minimum 1m), retaining original anchors and native commit. Requested outer spacing is still max(initial,requested). Two-stage 5km center-based offset tests at origin and arbitrary X/Z pass; second expansion 4999.907m along all four axes. Existing offset validation retained; real project discrepancy not yet reproduced. Existing automatic bands and other tools retained. Manual and automatic triangulation engines remain separate. Synthetic/native regression tests passed; Windows visual validation pending.
+
+YC: experimental optional Gmsh 2D backend for manual Mesh Fill (Gmsh...) and both Generate Surface Mesh modes via Mesher button. Choose existing standalone gmsh.exe (tested Linux CLI 4.15.2; not bundled or linked). Algorithms 1 MeshAdapt, 2 Automatic, 5 Delaunay, 6 Frontal-Delaunay, 7 BAMG, 8 Frontal-Delaunay for Quads with recombination disabled. Existing BTB mesher remains available/default in surface dialog. Shared Gmsh worker builds plane surfaces from closed loops, associates holes, translates to local X/Z plane, uses median>=1m and continuous distance fields, retains original boundary constraints, first-order triangles, verifies topology/area/extent before native commit. Manual Gmsh retains original XYZ and interpolates heights from validated fill; automatic reuses existing native height/seam/transaction routines. Gmsh target sizes are not strict maximum edge lengths; original boundary constraints may force local refinement. Gmsh path remembered for current session only. Windows GUI/child launch untested. All six algorithms passed synthetic single-loop and 50km ring tests, Frontal-Delaunay passed translated52km-to152km extent and native managed import/rollback; legacy regression tests passed.
+
+YD: persistent global Gmsh preferences; default MeshAdapt, smoothing1, factor1, first-order triangles, no subdivision; automatic min/max retain operation sizing and 1m median floor. Explicit global max overrides sizing targets. Installer downloads and SHA256-verifies official Gmsh 4.15.2 x64, caches archive and auto-detects executable. Resizable preferences and surface dialogs. Existing legacy mesher remains selectable. Windows UI and download execution pending.
+
+YE: default automatic Gmsh sizing grows continuously over full terrain width rather than saturating at 256m after 2km. Automatic outer target max(initial,previous terminal,width*density/50); positive global max sets terminal for automatic mode, with factor compensated. Explicit outer spacing, extended ranges, manual fill and legacy BTB unchanged. Global legacy distance bands checkbox preserves former Gmsh automatic behavior. Logs YE_GMSH_GRADING; rejects missing reference curves for graded fields. 25km radius actual MeshAdapt grading test passed; native and legacy regressions passed; Windows project validation pending.
+
+YF: positive global Gmsh maximum is the authoritative outer sizing target in normal generation, custom spacing, extended bands and terrain extension. Zero preserves operation sizing. Explicit maximum can clamp starting median; manual Mesh Fill retains uniform median with global limits. Factor compensation preserves maximum in metres. Existing band profiles retained and normalized to positive global target. Preferences explain Gmsh default 1e22 (not a hard limit), BTB input range 1-100000m, zero automatic. Actual Gmsh target and native commit tests passed; Windows validation pending.
+
+YG: outer Gmsh boundary resolution follows effective terminal element size in both automatic terrain modes. Rounded offset uses spacing-derived chord tolerance capped at 2 percent of offset or original strict tolerance if greater; sampled distance, bounds and containment checked before meshing. Existing inner seam, manual fill and legacy BTB mesher unchanged. Globally saved Precise outer boundary option restores original strict mode. Offset tolerance and measured range reported. Real Gmsh 25km radius and 50km extension tests show 316 to 20 and 468 to 60 exterior nodes, respectively, with zero exterior triangles below 30 degrees in those fixtures. Native commit and rollback and prior strict-mode regression tests passed; Windows validation pending.
+
+YH: Mesh Fill (detect holes) finds enclosed terrain boundary loops from native face incidence, using selected nodes only to identify regions. Multiple independent holes supported; unselected boundary nodes retained, exterior openings ignored, unrelated selections ignored. Mesh Fill (Gmsh...) now opens preferences then detects holes. Existing selected-contour modes remain available under explicit labels. Uses global mesher and median spacing minimum1m, preserves native boundary anchors and existing faces. Validates actual rendered terrain and road occupancy before commit, backup for saved projects, transactional rollback and native refresh/undo. Ambiguous road-linked boundaries and holes containing occupied islands are rejected rather than overwritten; Windows actual project and menu validation pending. Native multiple-hole and coverage rejection tests plus prior regressions passed.
+
+YI: globally persisted editable Generate Topography distance/spacing bands, default 15/30/50/100/250/500m through 100km; original 15/30/50m profile remains selectable. Road profile unchanged. Adaptive Calculate Terrain enabled by default, retains native valid Ground samples, otherwise nearest valid Ground point within adjustable maximum fallback radius (default1000m, native initial radius preserved), respects vertical cutoff and preserves Y if missing; global disable retains original behavior. Existing CUDA initial sampling retained with CPU indexed fallback. Synthetic 100km estimator reduces 12679994 to373455 points; native sparse/vertical/CPU-CUDA hybrid and editing/scene/median regressions passed. Full Windows UI and live download/large project performance pending.
+
+YJ: single right-click Mesh Fill entry, automatically detects selected enclosed gaps first; if no selected closed hole, retains existing selected-contour fill with global mesher. No preferences or success popup; missing executable refers to Generate Surface Mesh > Gmsh Mesh Preferences. Native Fill and Flatten retained. Existing coverage rejection is not bypassed by fallback after a detected hole fails validation. Menu consolidation and repeated scan, native hole/median and scene/edit regressions passed; Windows click integration pending.
+
+YK: Gmsh extension targets cannot fall below the original boundary median, even when global maximum or size factor is smaller. Normal and manual global limits unchanged. Shared sizing feeds outer geometry resolution and mesh generation; managed reader rejects invalid extension target before commit. Regression contract reproduces 52km terrain +50km extension with median2001.918/max1000, all six Gmsh algorithms and sizing cases. Mandatory meshing gate and dependency map saved on build host. Windows project validation pending.
+
+YL: New 2D Objects and SObjects toolbar toggle (off by default). Native wireframe only in orthographic views; direct left-button movement, no separate editing command. Native grounding retained; grounded splines follow terrain. Existing 3D paths unchanged. Windows UI and graphics validation pending.
+
+YM: Selected SObject node and Bezier handles take priority over whole-spline dragging in 2D. Only the chosen node or control point changes; wireframe body still moves the entire spline. Native culling and executable unchanged. Windows interaction pending.
+
+## Sectional scaling (YN–YO)
+- Add/remove sections, movable cross-section line in 2D/3D, modeless list, X/Y/Z 1–500%, Scale/Tile textures and width anchor. Only existing vertices move; no added topology or piece count changes. X scales individual piece lengths, so gaps/overlaps are possible. Y is height; Z is width.
+- Settings are persisted per instance. Projects with scale data use native version 5 and newer profile codec when necessary; older BTB builds cannot read all such projects. Keep original project copies.
+- YO workflow approved after interactive Windows test; black marks at 20% lateral scale remain open (#39).
+
+## Duplication (YP)
+- Toolbar icon duplicates the selected SObject in place, selects the independent copy in movement mode, preserves properties, nodes, patterns, randomness and scale profile. Unique name, native undo. Avoids the legacy clone path that changes original CanStretch.
+
+## Signed spacing (YQ)
+- Space Before/After accepts actual negative offsets; corrected advance and placement for curved, rigid and grounded paths plus transform-only export. A 1.06m test piece advances 0.86m with -0.20m total spacing. Zero/positive behavior retained. Invalid nonpositive/near-zero pitch falls back to safe nonnegative spacing; internal overlaps work best with first-before and last-after zero. Native spline endpoint clamping remains.
+- 866 signed-spacing and 726 duplication assertions passed in headless fixtures; ten inherited managed suites passed in diagnostic YQ.
+
+## XPacker and setup
+- XPacker 0.4.0.0 retargeted to AMD64 and GamingFer.MDX64, determinant compatibility helper. Exact public candidate assembly/JIT, real 3DS parse and XPack archive roundtrip passed. Full GUI/import still needs Windows verification.
+- Blender 5.3.0, RBR Track Exporter 1.0.0-rc.6 and Gmsh 4.15.2 download from official publishers, not bundled. Reuse verified portable installs. See DEPENDENCIES.json for versions, URLs, hashes and install locations. If a dependency fails, core remains installed and the installer reports partial success. Retry Setup-Dependencies.ps1 with -BtbRoot pointing to BTB. Unmanaged/incomplete existing Blender runtime may require manual preservation/renaming before retry.
+- Existing compatible BTB AMD64 installation, Windows PowerShell/.NET, compatible GPU driver for GPU tools, Internet for first-time portable downloads. DXVK optional and not included. No standalone licensed BTB installation.
+
+## Known limitations / validation
+- Unsigned experimental installer; Windows SmartScreen may prompt. Actual Windows installer, complete live save/undo, native RBR and rFactor 1 exported collision/visual validation still pending. Do not interpret automated headless tests as simulator certification.
+- Sectional scaling black marks (#39); no automatic topology repair. rFactor 2 is outside current scope. 1 MB development log rotation is not part of this release.
