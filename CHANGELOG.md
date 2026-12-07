@@ -1,3 +1,22 @@
+# GamingFer BTBx64 v0.1.0-alpha.7 — R6 KISS
+
+Experimental prerelease. Existing compatible BTB x64 installation required. Close BTB and XPacker, and keep project backups.
+
+## Changes since alpha.6
+- Blue AI collision corridors: direct native mouse editing, fixed 20 cm minimum separation from the road corridor, a single Seed Collision Corridors button disabled once data exists, and darker interpolated sections. Save/reload and AIW collision width export, including pit corridors and extensions. Existing racing paths and speed calculations are retained.
+- Faster native FASTEST optimization with equivalent numerical results and reuse of identical calculations.
+- Faster SObject GMT export with linear index remapping; existing geometry and materials are preserved.
+- Existing rFactor export summary and all previously accepted modeling, terrain, aerial imagery, XPacker and exporter functions retained.
+- Persistent development diagnostics disabled in the public build, including export performance tracing. Live progress, error handling and operational export files retained. Root diagnostic logs are emptied after verified installation or exact-version reinstall, before startup.
+- Existing graphical AMD64 installer, verified backups and rollback, pinned optional portable dependencies, and bundled official DXVK 3.2. Dependency and Vulkan choices remain checked by default. Vulkan activation requires a successful device probe.
+
+## Validation and limitations
+- R6 collision corridor operation was confirmed by the developer in rFactor 2. The public variant differs only in diagnostic sinks; calculation data and other method bodies are verified unchanged. This is not a native rFactor 2 exporter.
+- New collision corridor project data requires an R6-compatible reader. Keep a pre-upgrade project copy.
+- Full Windows graphical installer, GPU and dependency validation on the target system remain pending. Existing compatible BTB x64 required; unsigned installer may trigger SmartScreen.
+
+## Earlier cumulative public history
+
 # GamingFer BTBx64 v0.1.0-alpha.6 — R3 Clean
 
 Experimental prerelease; existing compatible BTB x64 installation required. Keep project backups. Changes since alpha.4, including the alpha.5 maintenance correction:

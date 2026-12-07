@@ -10,11 +10,11 @@ GamingFer is an independent sim-racing development initiative based in Colombia,
 
 ## Latest experimental release
 
-**[v0.1.0-alpha.6 — R3 Clean](https://github.com/balamacab/BTBx64/releases/tag/v0.1.0-alpha.6)**
+**[v0.1.0-alpha.7 — R6 KISS](https://github.com/balamacab/BTBx64/releases/tag/v0.1.0-alpha.7)**
 
-[Download the graphical Windows x64 installer](https://github.com/balamacab/BTBx64/releases/download/v0.1.0-alpha.6/GamingFer-BTB-alpha6-Clean-Setup.exe) · [Release notes](docs/releases/v0.1.0-alpha.6.md) · [Cumulative changelog](CHANGELOG.md)
+[Download the graphical Windows x64 installer](https://github.com/balamacab/BTBx64/releases/download/v0.1.0-alpha.7/GamingFer-BTB-alpha7-R6-KISS-Setup.exe) · [Release notes](docs/releases/v0.1.0-alpha.7.md) · [Cumulative changelog](CHANGELOG.md)
 
-The installer requires an existing compatible BTB x64 installation. It includes the official DXVK 3.2 x64 D3D9 DLL, and offers dependency setup and Vulkan rendering with both options selected by default. This is an experimental prerelease; automated verification does not replace Windows or simulator testing.
+The installer requires an existing compatible BTB x64 installation. It includes the official DXVK 3.2 x64 D3D9 DLL, and offers dependency setup and Vulkan rendering with both options selected by default. R6 introduces editable AI collision corridors and preserves the cumulative performance and modeling improvements. Development diagnostic logging is disabled in the public build. Keep project backups. This is an experimental prerelease; automated verification does not replace Windows or simulator testing.
 
 ## Why modernize BTB?
 
