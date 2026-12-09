@@ -36,4 +36,5 @@ compile -r:"$scene" -out:"$out/helpers/SplineReader.dll" "$sdk/examples/SplineRe
 compile -r:"$scene" -out:"$out/helpers/ControlPointReader.dll" "$sdk/examples/ControlPointReader/ControlPointReader.cs"
 compile -r:"$scene" -out:"$out/helpers/ProfileReader.dll" "$sdk/examples/ProfileReader/ProfileReader.cs"
 compile -r:"$scene" -out:"$out/helpers/WidthCamberReader.dll" "$sdk/examples/WidthCamberReader/WidthCamberReader.cs"
+compile -r:"$scene" -out:"$out/helpers/ObjectReader.dll" "$sdk/examples/ObjectReader/ObjectReader.cs"
 echo "Built $out/packages. Never deploy the reference-only assemblies."

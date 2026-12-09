@@ -1,7 +1,7 @@
-# Native scene API — R6 development candidate
+# Native scene API — R7 development candidate
 
 Implemented and verified on native R19/R23 test fixtures. Requires the compatible
-Scene API R6 runtime candidate and the R6-derived plugin host. **Not yet an
+Scene API R7 runtime candidate and the R6-derived plugin host. **Not yet an
 advertised feature of the public v0.1.3 installer.** Windows full-editor
 acceptance is pending. The future transaction and full-scene proposal is not
 implemented.
@@ -68,6 +68,8 @@ if (context.TryGetService("btb.scene", 1, out service))
 | RoadControlPoints | 32 | Native configured line mode and Bezier entry/exit offsets (R4 addition) |
 | RoadProfiles | 64 | Configured surface modifiers, raw shape points and material spans (R5 addition) |
 | RoadWidthCamber | 128 | Configured width multipliers and camber angles (R6 addition) |
+| Objects | 256 | Stored ordinary object instances from asset instance lists (R7 addition) |
+| SObjects | 512 | SObject instance metadata and path nodes (R7 addition) |
 
 Default Include remains 1+2+4+8. Project is always included. RoadSplines, RoadControlPoints, RoadProfiles and RoadWidthCamber
 automatically include RoadNodes. Other flags not requested return empty
@@ -166,13 +168,39 @@ computed. Each modifier counts against MaxRecords. Missing collections
 or nonfinite values fail atomically. See
 [WidthCamberReader](examples/WidthCamberReader/) for a source-only helper.
 
+## Object and SObject instances (R7)
+
+Request Objects (256) and/or SObjects (512) independently after checking
+capabilities. Unrequested arrays are empty; neither domain implies roads.
+Objects are enumerated from native object asset instance lists, deduplicated
+by native reference identity. NativeAssetIndex and NativeInstanceIndex
+identify the first occurrence in that enumeration, not persistent IDs.
+AssetPath is the native definition identifier; NativeGroupId is a raw
+group field, not a resolved group reference. Selection reflects membership
+in the native selection-to-edit list. Positions are stored local XYZ;
+PositionPlanted may be stale, especially when RequiresCalculation is true.
+NativeRotation preserves native components without inferring angle units or
+rotation order. Scale preserves native components. Render and Visible are
+separate native flags, not a promise of final rendered visibility.
+No hierarchy traversal, group membership resolution, asset geometry,
+expanded SObject pieces or recalculation is performed.
+
+SObjects contain the instance name, asset path, closure, selection and
+recalculation flags and ordered native path nodes. Their NodeSnapshot
+BezierControls field is null; no path interpolation or sectional-scale
+resolution is performed. Each object instance, SObject and path node counts
+against MaxRecords. The native object selection list is independently
+bounded by MaxRecords. Missing definitions/collections or nonfinite
+coordinates cause an atomic capture failure. See
+[ObjectReader](examples/ObjectReader/) for a source-only example.
+
 ## Unavailable capabilities
 
 Actual rendered mesh buffers, vertex normals/UVs, precise material properties,
-point clouds, objects/SObjects, walls, assets, drivelines, cameras, export
-services, events, transactions, editing and undo/redo are not exposed by R6.
+point clouds, resolved object hierarchies and SObject pieces, walls, assets, drivelines, cameras, export
+services, events, transactions, editing and undo/redo are not exposed by R7.
 See the separate [proposal](SCENE-API-PROPOSAL.md). Never compile against
 proposed signatures. No use of private native reflection by third-party
 plugins as a supported integration. The published SceneInspector demonstrates
 the implemented snapshot API; SplineReader is a reusable source-only helper,
-not a separately installable plugin. ControlPointReader, ProfileReader and WidthCamberReader are likewise helpers.
+not a separately installable plugin. ControlPointReader, ProfileReader, WidthCamberReader and ObjectReader are likewise helpers.

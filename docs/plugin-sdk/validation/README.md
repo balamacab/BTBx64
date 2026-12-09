@@ -89,3 +89,14 @@ four helpers rebuilt from framework references only, 141 fresh host/native
 checks on R19. Three manifests, eleven malformed cases and shell/PowerShell
 syntax passed. 70 private overlay fixture assertions. Windows acceptance
 pending; no resolved surface or live mesh claims.
+
+## Scene API R7 candidate
+
+19 new assertions per native R19/R23 fixture; 131 original scene regressions per
+core. Identity deduplication, detached stored transform and path node parity,
+selection and flags, no lazy object name mutation, independent domains, record
+budget, nonfinite/missing data rejection and source-only helper. All 178
+prior declarations retained; 33 additive, 211 exact ABI parity. Three plugins
+and five helpers built from framework references only. 160 fresh host/native
+checks on R19; three manifests and eleven malformed cases, shell and PowerShell
+syntax passed. 84 private overlay fixture checks. Windows acceptance pending.

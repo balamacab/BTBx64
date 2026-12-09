@@ -16,3 +16,5 @@ R4: PASS all 117 prior scene declarations retained; 13 additive. PASS all 130 re
 R5: PASS 130 prior declarations retained; 28 additive. PASS 158 reference/runtime public declarations match.
 
 R6: PASS 158 prior declarations retained, 20 additive; PASS exact 178 reference/runtime public declarations.
+
+R7: PASS 178 prior declarations retained, 33 additive; PASS exact 211 reference/runtime public declarations.

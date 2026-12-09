@@ -1,11 +1,11 @@
-// Public source-only scene contract, read-only revision 6.
+// Public source-only scene contract, read-only revision 7.
 // Compile as unsigned GamingFer.BTB.Scene.dll v0.0.0.0, x64 CLR2.
 // No native BTB types cross this contract. DTOs are detached, caller-owned.
 using System;
 using System.Reflection;
 [assembly:AssemblyVersion("0.0.0.0")]
 namespace GamingFer.BTB.Scene {
- [Flags] public enum SceneCapabilities {None=0,Project=1,RoadNodes=2,LogicalTerrain=4,BackgroundImages=8,RoadSplines=16,RoadControlPoints=32,RoadProfiles=64,RoadWidthCamber=128}
+ [Flags] public enum SceneCapabilities {None=0,Project=1,RoadNodes=2,LogicalTerrain=4,BackgroundImages=8,RoadSplines=16,RoadControlPoints=32,RoadProfiles=64,RoadWidthCamber=128,Objects=256,SObjects=512}
  // Native configured line type; sampling semantics remain those of the host.
  public enum RoadLineMode {Unspecified=0,Straight=1,Bezier=2,Cardinal=3}
  public enum SceneStatus {Ok=0,NoProject=1,NotReady=2,LimitExceeded=3,InvalidData=4,WrongThread=5,Unavailable=6}
@@ -30,6 +30,8 @@ namespace GamingFer.BTB.Scene {
   public AnchorSnapshot[] Anchors;
   public TerrainAreaSnapshot[] Terrain;
   public BackgroundSnapshot[] Backgrounds;
+  public ObjectInstanceSnapshot[] Objects;
+  public SObjectInstanceSnapshot[] SObjects;
  }
  public sealed class RoadSnapshot {
   public string Id,Name;public bool Driveable,Visible,Closed,RequiresRecalculation;
@@ -109,6 +111,19 @@ namespace GamingFer.BTB.Scene {
  public sealed class BackgroundSnapshot {
   public string Id,AssetPath;public bool Visible,HasPlane;
   public Vec3 TopLeft,TopRight,BottomLeft,BottomRight;
+ }
+ // Stored instance data; planted position can be stale. No mesh or hierarchy expansion.
+ public sealed class ObjectInstanceSnapshot {
+  public string Id,AssetPath;
+  public int NativeAssetIndex,NativeInstanceIndex,NativeGroupId;
+  public Vec3 PositionUnplanted,PositionPlanted,NativeRotation,Scale;
+  public bool Planted,Visible,Selected,RequiresCalculation,Driveable,Collisions,Moveable,Render;
+ }
+ public sealed class SObjectInstanceSnapshot {
+  public string Id,Name,AssetPath;
+  public int NativeIndex;
+  public bool Selected,Closed,RequiresCalculation;
+  public NodeSnapshot[] Nodes;
  }
  public interface ISceneV1 {
   SceneCapabilities GetCapabilities();

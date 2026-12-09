@@ -1,5 +1,16 @@
 # SDK development changelog
 
+## 2026-12-09 — Scene API R7 object and SObject snapshots
+
+- Opt-in Objects (256) and SObjects (512), stored ordinary object instance
+  transforms/flags, asset path, selection and SObject path nodes.
+- 38 new R19/R23 assertions, 262 previous scene binary regressions, 160 fresh
+  public example checks and 84 private overlay fixture checks passed.
+- All 178 prior declarations retained, 33 additive; exact 211 reference/runtime
+  declarations. Three plugins and five helpers built from framework references.
+- No resolved object hierarchies, expanded pieces or road cross-section sampling.
+  Windows acceptance and live rendered mesh acquisition remain pending.
+
 ## 2026-12-09 — Scene API R6 width and camber definitions
 
 - RoadWidthCamber flag 128: configured native width multipliers, camber

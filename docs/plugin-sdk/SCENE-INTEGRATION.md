@@ -3,18 +3,19 @@
 ## Availability and boundaries
 
 The original R6 API v1 exposes registration and UI ownership only. The
-additive Scene API R6 candidate now exposes the read-only subset documented
+additive Scene API R7 candidate now exposes the read-only subset documented
 in [SCENE-API.md](SCENE-API.md). All descriptions of future writes below remain
 design guidance, not callable methods. The [proposal](SCENE-API-PROPOSAL.md)
 is not an implemented contract.
 
-| Domain | R6 public candidate access |
+| Domain | R7 public candidate access |
 | --- | --- |
 | Project / venue | Name, observed session and local frame |
 | Roads / nodes | Control-node snapshots, native centerline samples, configured line modes, Bezier control offsets, raw profile definitions, material spans, configured width/camber modifiers |
 | Terrain | Logical faces and shared anchors; no rendered buffers |
 | Materials | Primary/secondary references and blend weights |
 | Background imagery | Asset and plane corners; no raster import or CRS transform |
+| Objects / SObjects | Stored ordinary object instance transforms/flags, SObject metadata and path nodes; no resolved hierarchy or pieces |
 | Other scene domains | Not exposed |
 | Edits, undo, export, rendering | Not exposed |
 
@@ -137,6 +138,8 @@ Validate material references, supported formats, collision/surface export
 metadata and render/export parity. No v1 material access.
 
 ## 7. Objects, SObjects, instances
+
+R7 provides the read-only stored instance subset in SCENE-API.md. The remaining design guidance below is not yet implemented.
 
 Separate asset/model ID from instance ID. Instance includes transform,
 orientation convention, scale, visibility flags, ground anchoring, collision,
