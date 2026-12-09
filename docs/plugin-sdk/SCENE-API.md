@@ -1,7 +1,7 @@
-# Native scene API — R8 development candidate
+# Native scene API — R9 development candidate
 
 Implemented and verified on native R19/R23 test fixtures. Requires the compatible
-Scene API R8 runtime candidate and the R6-derived plugin host. **Not yet an
+Scene API R9 runtime candidate and the R6-derived plugin host. **Not yet an
 advertised feature of the public v0.1.3 installer.** Windows full-editor
 acceptance is pending. The future transaction and full-scene proposal is not
 implemented.
@@ -72,6 +72,7 @@ if (context.TryGetService("btb.scene", 1, out service))
 | SObjects | 512 | SObject instance metadata and path nodes (R7 addition) |
 | Walls | 1024 | Stored wall paths, flags and configured profiles (R8 addition) |
 | XPackCatalog | 2048 | Loaded project package metadata and asset counts (R8 addition) |
+| XPackAssets | 4096 | Individual loaded package asset entries (R9 addition) |
 
 Default Include remains 1+2+4+8. Project is always included. RoadSplines, RoadControlPoints, RoadProfiles and RoadWidthCamber
 automatically include RoadNodes. Other flags not requested return empty
@@ -212,18 +213,34 @@ XPackCatalog enumerates the native project XPack list, not all packages
 on disk. It provides name, author, date and description strings, flags,
 and counts of native object, SObject, material, texture and cross-section
 collections. Counts describe loaded collections, not validated files or
-unique assets. Each package counts as one record. No package path, file
-content, asset item enumeration, archive reading or loading is performed.
+unique assets. Each package counts as one record. No package path, file content, archive reading or loading is performed. Asset item enumeration is separately opt-in (R9).
 Missing collections and invalid numeric values fail capture atomically.
 See [WallCatalogReader](examples/WallCatalogReader/) for a source-only helper.
+
+## Individual XPack asset entries (R9)
+
+Request XPackAssets (4096); XPackCatalog is automatically included.
+Each XPackSnapshot.Assets array contains loaded native collection entries
+in category order (objects, SObjects, materials, textures, cross-sections)
+and native order within each category. Kind is a typed enum, NativeIndex
+is the index within that category, and Id is capture-local and unique per
+package/category/occurrence. Duplicate paths and references are preserved.
+AssetPath is the stored native identifier (possibly null), not a verified
+filesystem path. Description is available for objects and SObjects, Tags
+and nullable IsComplexObject for objects, and nullable ForRoad for
+cross-sections. Inapplicable fields are null. No lazy native name access,
+file reads, archive loading, asset geometry or dependency resolution.
+Counts-only captures still return empty Assets arrays. Each asset entry
+counts toward MaxRecords; null entries and oversized strings fail
+atomically. See [AssetReader](examples/AssetReader/).
 
 ## Unavailable capabilities
 
 Actual rendered mesh buffers, vertex normals/UVs, precise material properties,
-point clouds, resolved object hierarchies and SObject pieces, resolved wall meshes, individual asset catalog entries, drivelines, cameras, export
-services, events, transactions, editing and undo/redo are not exposed by R8.
+point clouds, resolved object hierarchies and SObject pieces, resolved wall meshes, asset geometry/dependencies, drivelines, cameras, export
+services, events, transactions, editing and undo/redo are not exposed by R9.
 See the separate [proposal](SCENE-API-PROPOSAL.md). Never compile against
 proposed signatures. No use of private native reflection by third-party
 plugins as a supported integration. The published SceneInspector demonstrates
 the implemented snapshot API; SplineReader is a reusable source-only helper,
-not a separately installable plugin. ControlPointReader, ProfileReader, WidthCamberReader, ObjectReader and WallCatalogReader are likewise helpers.
+not a separately installable plugin. ControlPointReader, ProfileReader, WidthCamberReader, ObjectReader, WallCatalogReader and AssetReader are likewise helpers.

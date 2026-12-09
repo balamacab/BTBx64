@@ -1,11 +1,11 @@
-// Public source-only scene contract, read-only revision 8.
+// Public source-only scene contract, read-only revision 9.
 // Compile as unsigned GamingFer.BTB.Scene.dll v0.0.0.0, x64 CLR2.
 // No native BTB types cross this contract. DTOs are detached, caller-owned.
 using System;
 using System.Reflection;
 [assembly:AssemblyVersion("0.0.0.0")]
 namespace GamingFer.BTB.Scene {
- [Flags] public enum SceneCapabilities {None=0,Project=1,RoadNodes=2,LogicalTerrain=4,BackgroundImages=8,RoadSplines=16,RoadControlPoints=32,RoadProfiles=64,RoadWidthCamber=128,Objects=256,SObjects=512,Walls=1024,XPackCatalog=2048}
+ [Flags] public enum SceneCapabilities {None=0,Project=1,RoadNodes=2,LogicalTerrain=4,BackgroundImages=8,RoadSplines=16,RoadControlPoints=32,RoadProfiles=64,RoadWidthCamber=128,Objects=256,SObjects=512,Walls=1024,XPackCatalog=2048,XPackAssets=4096}
  // Native configured line type; sampling semantics remain those of the host.
  public enum RoadLineMode {Unspecified=0,Straight=1,Bezier=2,Cardinal=3}
  public enum SceneStatus {Ok=0,NoProject=1,NotReady=2,LimitExceeded=3,InvalidData=4,WrongThread=5,Unavailable=6}
@@ -139,6 +139,14 @@ namespace GamingFer.BTB.Scene {
   public string Id,Name,Author,Date,Description;
   public int NativeIndex,ObjectCount,SObjectCount,MaterialCount,TextureCount,CrossSectionCount;
   public bool Used,FlaggedForRemoval;
+  public XPackAssetSnapshot[] Assets; // Empty unless XPackAssets requested.
+ }
+ public enum XPackAssetKind {Object=1,SObject=2,Material=3,Texture=4,CrossSection=5}
+ public sealed class XPackAssetSnapshot {
+  public string Id,AssetPath,Description,Tags;
+  public XPackAssetKind Kind;
+  public int NativeIndex;
+  public bool? IsComplexObject,ForRoad;
  }
  public interface ISceneV1 {
   SceneCapabilities GetCapabilities();

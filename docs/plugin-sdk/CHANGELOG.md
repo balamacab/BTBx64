@@ -1,5 +1,12 @@
 # SDK development changelog
 
+## 2026-12-09 — Scene API R9 individual XPack assets
+
+- XPackAssets (4096): typed loaded object, SObject, material, texture and cross-section entries, stored identifiers and selected metadata.
+- 42 new native assertions, 338 previous binary regressions, 200 fresh public example checks and 112 private overlay fixture checks passed.
+- 248 prior declarations retained; 19 additive; exact 267 reference/runtime declarations. Three plugins and seven helpers rebuilt from source.
+- No archive I/O, asset geometry/dependencies or public runtime release. Windows acceptance pending.
+
 ## 2026-12-09 — Scene API R8 walls and XPack catalog
 
 - Walls (1024): stored wall paths, flags, cached length/LOD, configured profiles and material spans.
