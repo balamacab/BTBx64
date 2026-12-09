@@ -10,3 +10,5 @@ PASS framework dependency only: mscorlib
 PASS framework dependency only: System.Xml
 PASS framework dependency only: System.Windows.Forms
 PASS plugin x64 CLR2 metadata
+
+R4: PASS all 117 prior scene declarations retained; 13 additive. PASS all 130 reference declarations match runtime; zero additional runtime public declarations.

@@ -45,4 +45,6 @@ $lines=@("$base.dll","$base.json"|ForEach-Object {((Get-FileHash -LiteralPath (J
 [IO.File]::WriteAllLines((Join-Path $dir 'SHA256SUMS.txt'),[string[]]$lines)
 & $Compiler @flags "/reference:$scene" "/out:$helpers/SplineReader.dll" "$sdk\examples\SplineReader\SplineReader.cs"
 if($LASTEXITCODE -ne 0){throw 'SplineReader compilation failed'}
+& $Compiler @flags "/reference:$scene" "/out:$helpers/ControlPointReader.dll" "$sdk\examples\ControlPointReader\ControlPointReader.cs"
+if($LASTEXITCODE -ne 0){throw 'ControlPointReader compilation failed'}
 Write-Host 'Distribute packages only. NEVER deploy either reference-only assembly.'

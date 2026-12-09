@@ -1,5 +1,21 @@
 # SDK development changelog
 
+## 2026-12-09 — Scene API R4 native road control points
+
+- Additive RoadControlPoints flag 32, typed configured line mode, detached
+  Bezier entry/exit offsets. No change to default capture or host identity.
+- 94 new native fixture assertions across R19/R23, 90 original R1/R2 binary
+  regression assertions, all 117 prior public declarations preserved; 13
+  additive declarations and exact reference/runtime API parity.
+- Explicit Straight, Cardinal and Bezier open/closed fixtures; corrected the
+  earlier coverage label (R2 used configured Straight on the non-Bezier native
+  interpolation path). Independent cubic midpoint and source-only helper.
+- Rendered mesh decoder remains internal WIP: no live Direct3D acquisition,
+  no verified material mapping. Windows acceptance and full scene API pending.
+- All three public plugins and both helpers rebuilt; fresh public examples
+  passed host/native fixture checks. 42 private installer fixture checks passed.
+- No public runtime release.
+
 ## 2026-12-09 — R3 mesh decoder development checkpoint
 
 - Internal detached CPU mesh decoding prototype: 84-byte vertex layout,

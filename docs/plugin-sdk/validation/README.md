@@ -42,6 +42,24 @@ host. Neither the proprietary editor nor the runtime host is included here.
 28 installer fixture checks and additive ABI checks passed on the R19/R23
 native cores. All 105 previous scene declarations retained. The original
 R1 host was unchanged. A client compiled solely against the reference sources
-read native spline data successfully. Cardinal open/closed roads tested;
-Bezier, live Direct3D buffers and full Windows editor acceptance remain pending.
+read native spline data successfully. The R2 fixture used configured Straight on the non-Bezier path (corrected in R4).
+At R2, explicit Cardinal and Bezier, live Direct3D and Windows acceptance were pending.
 See [SCENE-API.md](../SCENE-API.md) and [CHANGELOG.md](../CHANGELOG.md).
+
+## Scene API R4 candidate
+
+94 new assertions (47 per R19/R23), 90 original binary regressions
+(24 spline and 21 R1 checks per core). All 117 prior public declarations
+retained; 13 additive declarations; 130 reference/runtime declarations match.
+Explicit configured Straight, Cardinal and Bezier open/closed modes, actual
+native offsets, independent cubic midpoint, old default capture, budget and
+invalid data, source-only ControlPointReader. The earlier R2 fixture used
+configured Straight on the native non-Bezier interpolation branch.
+No live Direct3D or Windows full-editor acceptance.
+
+All three public plugins and both helpers rebuilt from source using framework
+references only. The freshly built Hello/KML plugins passed 10 host checks,
+SceneInspector passed 21 native checks and ControlPointReader passed 47.
+All three manifests and eleven malformed cases validated. Shell and PowerShell
+build syntax passed. The private cumulative overlay passed 42 Linux PowerShell
+fixture checks (R6/R1/R2 to R4 on R19/R23), not Windows installation acceptance.

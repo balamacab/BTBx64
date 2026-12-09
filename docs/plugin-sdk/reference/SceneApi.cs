@@ -1,11 +1,13 @@
-// Public source-only scene contract, read-only revision 2.
+// Public source-only scene contract, read-only revision 4.
 // Compile as unsigned GamingFer.BTB.Scene.dll v0.0.0.0, x64 CLR2.
 // No native BTB types cross this contract. DTOs are detached, caller-owned.
 using System;
 using System.Reflection;
 [assembly:AssemblyVersion("0.0.0.0")]
 namespace GamingFer.BTB.Scene {
- [Flags] public enum SceneCapabilities {None=0,Project=1,RoadNodes=2,LogicalTerrain=4,BackgroundImages=8,RoadSplines=16}
+ [Flags] public enum SceneCapabilities {None=0,Project=1,RoadNodes=2,LogicalTerrain=4,BackgroundImages=8,RoadSplines=16,RoadControlPoints=32}
+ // Native configured line type; sampling semantics remain those of the host.
+ public enum RoadLineMode {Unspecified=0,Straight=1,Bezier=2,Cardinal=3}
  public enum SceneStatus {Ok=0,NoProject=1,NotReady=2,LimitExceeded=3,InvalidData=4,WrongThread=5,Unavailable=6}
  public struct Vec3 {
   public double X,Y,Z;
@@ -33,6 +35,7 @@ namespace GamingFer.BTB.Scene {
   public string Id,Name;public bool Driveable,Visible,Closed,RequiresRecalculation;
   public NodeSnapshot[] Nodes;
   public SplineSegmentSnapshot[] SplineSegments;
+  public RoadLineMode LineMode; // Only populated with RoadControlPoints.
  }
  // Points sampled from native spline, not rendered road surface.
  public sealed class SplineSegmentSnapshot {
@@ -46,6 +49,11 @@ namespace GamingFer.BTB.Scene {
  }
  public sealed class NodeSnapshot {
   public string Id;public Vec3 Position;public bool Selected,Visible;
+  public BezierControlSnapshot BezierControls; // Null for non-Bezier or non-requested.
+ }
+ public sealed class BezierControlSnapshot {
+  // Local XYZ metre offsets relative to the owning node, not absolute points.
+  public Vec3 EntryOffset,ExitOffset;
  }
  public sealed class AnchorSnapshot {
   public string Id,RoadId;public int NativeTrackIndex;

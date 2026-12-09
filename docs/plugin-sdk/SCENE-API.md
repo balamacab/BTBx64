@@ -1,7 +1,7 @@
-# Native scene API — R2 development candidate
+# Native scene API — R4 development candidate
 
 Implemented and verified on native R19/R23 test fixtures. Requires the compatible
-Scene API R2 runtime candidate and the R6-derived plugin host. **Not yet an
+Scene API R4 runtime candidate and the R6-derived plugin host. **Not yet an
 advertised feature of the public v0.1.3 installer.** Windows full-editor
 acceptance is pending. The future transaction and full-scene proposal is not
 implemented.
@@ -65,14 +65,15 @@ if (context.TryGetService("btb.scene", 1, out service))
 | LogicalTerrain | 4 | Terrain areas, logical faces, shared anchors, material paths and blend |
 | BackgroundImages | 8 | Asset path, visibility, native plane corners |
 | RoadSplines | 16 | Native centerline samples per segment (R2 addition) |
+| RoadControlPoints | 32 | Native configured line mode and Bezier entry/exit offsets (R4 addition) |
 
-Default Include remains 1+2+4+8. Project is always included. RoadSplines
-automatically includes RoadNodes. Other flags not requested return empty
+Default Include remains 1+2+4+8. Project is always included. RoadSplines and RoadControlPoints
+automatically include RoadNodes. Other flags not requested return empty
 collections. Check Included to interpret results. GetCapabilities reports
 supported domains, not whether a project is currently available.
 
 MaxRecords defaults to 100000, valid range 1..1000000. Project, roads, nodes,
-unique anchors, areas, faces, backgrounds, spline segments and samples count
+unique anchors, areas, faces, backgrounds, spline segments, samples and each Bezier control pair count
 against the budget. This is not a byte budget or a streaming API. Capture can
 be slow on large scenes. Invalid flags/options, unavailable project, not-ready
 project, invalid coordinates/topology, budget failures and wrong thread return
@@ -109,18 +110,32 @@ SegmentIndex, StartNodeId, EndNodeId and intervals+1 samples. Parameter is a
 float in [0,1] with both endpoints; positions are actual native interpolation.
 Spacing is uniform in parameter, NOT uniform in metres. Shared endpoints
 are repeated. Old node-only captures have empty SplineSegments.
-The native cardinal interpolation path was verified on curved open and closed
-roads. Bezier/control-point mode and additional degenerate/mixed cases are
-pending coverage. Do not infer that sampling provides final road surface,
+Open and closed roads were verified for configured Straight, Cardinal and
+Bezier modes in R4. The native sampler follows its own interpolation semantics
+(in the tested cores, the Straight setting also follows the non-Bezier path).
+Additional degenerate/mixed cases remain pending. Do not infer that sampling provides final road surface,
 cross-section, camber, width, or arc length.
+
+## Native road control points (R4)
+
+Request RoadControlPoints explicitly after checking capability bit 32.
+RoadSnapshot.LineMode is a typed RoadLineMode (Unspecified, Straight, Bezier,
+Cardinal). Unspecified indicates the domain was not requested. For Bezier roads,
+NodeSnapshot.BezierControls contains EntryOffset and ExitOffset as local XYZ
+metre offsets relative to the node position. For other modes or unrequested
+controls the field is null. The capture is detached, read-only, and budgeted
+(one extra record per control pair); missing/nonfinite Bezier data or unknown
+line modes fail the capture without a partial snapshot. Can be combined with
+RoadSplines to compare the native samples. See the source-only
+[ControlPointReader helper](examples/ControlPointReader/).
 
 ## Unavailable capabilities
 
 Actual rendered mesh buffers, vertex normals/UVs, precise material properties,
 point clouds, objects/SObjects, walls, assets, drivelines, cameras, export
-services, events, transactions, editing and undo/redo are not exposed by R2.
+services, events, transactions, editing and undo/redo are not exposed by R4.
 See the separate [proposal](SCENE-API-PROPOSAL.md). Never compile against
 proposed signatures. No use of private native reflection by third-party
 plugins as a supported integration. The published SceneInspector demonstrates
 the implemented snapshot API; SplineReader is a reusable source-only helper,
-not a separately installable plugin.
+not a separately installable plugin. ControlPointReader is likewise a helper.

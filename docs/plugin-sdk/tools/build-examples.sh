@@ -33,4 +33,5 @@ compile -r:"$ref" -r:"$scene" -out:"$dest/$base.dll" "$sdk/examples/SceneInspect
 cp "$sdk/examples/SceneInspector/$base.json" "$dest/"
 (cd "$dest"; sha256sum "$base.dll" "$base.json" > SHA256SUMS.txt)
 compile -r:"$scene" -out:"$out/helpers/SplineReader.dll" "$sdk/examples/SplineReader/SplineReader.cs"
+compile -r:"$scene" -out:"$out/helpers/ControlPointReader.dll" "$sdk/examples/ControlPointReader/ControlPointReader.cs"
 echo "Built $out/packages. Never deploy the reference-only assemblies."
