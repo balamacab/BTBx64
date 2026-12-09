@@ -1,7 +1,7 @@
-# Native scene API — R11 development candidate
+# Native scene API — R12 development candidate
 
 Implemented and verified on native R19/R23 test fixtures. Requires the compatible
-Scene API R11 runtime candidate and the R6-derived plugin host. **Not yet an
+Scene API R12 runtime candidate and the R6-derived plugin host. **Not yet an
 advertised feature of the public v0.1.3 installer.** Windows full-editor
 acceptance is pending. The future transaction and full-scene proposal is not
 implemented.
@@ -78,6 +78,8 @@ if (context.TryGetService("btb.scene", 1, out service))
 | Cameras | 32768 | Stored camera configuration and movement paths (R11 addition) |
 | Drivelines | 65536 | Stored race paths, placement arrays and selected configuration (R11 addition) |
 | StoredWaypoints | 131072 | Existing native waypoint buffer subset (R11 addition) |
+| RaceDefinitions | 262144 | Timing gates, corridor and placement definitions (R12 addition) |
+| WaypointDetails | 524288 | Raw cached waypoint links, sector and corridor (R12 addition) |
 
 Default Include remains 1+2+4+8. Project is always included. RoadSplines, RoadControlPoints, RoadProfiles and RoadWidthCamber
 automatically include RoadNodes. Other flags not requested return empty
@@ -288,20 +290,49 @@ StoredWaypoints (131072) implies Drivelines. It copies existing native
 waypoint position, normal, perpendicular/direction vectors, branch ID,
 bitfields, path, galpha and distance fields. WaypointStoragePresent
 indicates a non-null native list, not freshness or export validity.
-No AIW generation or export is triggered. Timing gates, corridor widths,
-waypoint links, transforms, pacenotes and complete AIW semantics remain
-unavailable. Each camera, path, path node, driveline, placement and returned
+No AIW generation or export is triggered. Timing gates, corridor widths and waypoint links are separately opt-in
+(R12). Transforms, pacenotes and complete AIW semantics remain unavailable. Each camera, path, path node, driveline, placement and returned
 waypoint counts against MaxRecords. Missing optional collections return
 empty/null; invalid entries or nonfinite values fail atomically. See
 [RaceDataReader](examples/RaceDataReader/).
 
+## Race definitions and waypoint details (R12)
+
+RaceDefinitions (262144) implies Drivelines and returns Definitions with
+configured timing gate slots (start, two checkpoints, finish, end, pit in
+and pit out) followed by the native timing gate list in order. Missing named
+slots are omitted; named and list occurrences are kept separately, even
+when they reference the same native gate. NativeListIndex is -1 for named
+slots. Additional identifies list occurrences, not a distinct physical gate.
+Placement style, percentage, distance, cached distance and four extents are
+raw stored fields, not calculated gate geometry.
+
+Centerline and pitlane corridor arrays preserve native collection order and
+loop flags, signed road/boundary offsets and native collision overrides.
+No correspondence to path nodes is inferred. Placement settings include
+attachment flags, second-row offsets, garage/pitstop offsets and raw native
+node/percentage anchors, including pitlane fastline attachment. Missing
+anchors are null; absent corridor lists are empty. No physical interpolation.
+
+WaypointDetails (524288) implies StoredWaypoints and Drivelines. The details
+array corresponds to the same native waypoint list indices as Waypoints.
+PreviousId, NextId, BranchWaypointId, PathOfBranchWaypoint and Sector are
+raw native values, not validated array indices or graph edges. The optional
+Corridor is copied from the waypoint's existing width record. A null corridor
+is preserved. No transforms, graph repair, freshness or AIW export validity
+guarantee. Definitions are null and details empty unless requested. Each
+additional definition aggregate, gate, corridor, placement anchor and
+waypoint detail counts toward MaxRecords (including waypoint corridor).
+Invalid entries and nonfinite fields fail atomically. See
+[RaceDetailsReader](examples/RaceDetailsReader/).
+
 ## Unavailable capabilities
 
 Actual rendered mesh buffers, vertex normals/UVs, precise material properties,
-point-cloud editing/spatial queries, resolved object hierarchies and SObject pieces, resolved wall meshes, asset geometry/dependencies, resolved race geometry, timing gates, waypoint connectivity, export
-services, events, transactions, editing and undo/redo are not exposed by R11.
+point-cloud editing/spatial queries, resolved object hierarchies and SObject pieces, resolved wall meshes, asset geometry/dependencies, resolved race geometry, validated waypoint connectivity, export
+services, events, transactions, editing and undo/redo are not exposed by R12.
 See the separate [proposal](SCENE-API-PROPOSAL.md). Never compile against
 proposed signatures. No use of private native reflection by third-party
 plugins as a supported integration. The published SceneInspector demonstrates
 the implemented snapshot API; SplineReader is a reusable source-only helper,
-not a separately installable plugin. ControlPointReader, ProfileReader, WidthCamberReader, ObjectReader, WallCatalogReader, AssetReader, CloudReader and RaceDataReader are likewise helpers.
+not a separately installable plugin. ControlPointReader, ProfileReader, WidthCamberReader, ObjectReader, WallCatalogReader, AssetReader, CloudReader, RaceDataReader and RaceDetailsReader are likewise helpers.

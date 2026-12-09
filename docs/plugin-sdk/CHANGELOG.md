@@ -1,5 +1,12 @@
 # SDK development changelog
 
+## 2026-12-09 — Scene API R12 race definitions and waypoint details
+
+- RaceDefinitions (262144), WaypointDetails (524288): timing gate slots/list occurrences, signed corridor and collision offsets, attachment settings and native placement anchors, raw waypoint link IDs and sectors.
+- 40 new native assertions, 472 previous binary regressions, 266 fresh public example checks and 154 private overlay fixture checks passed.
+- 389 prior declarations retained; 74 additive; exact 463 reference/runtime declarations. Three plugins and ten helpers rebuilt from source.
+- No graph validation, transforms, pacenote decoding, AIW regeneration or public runtime release. Windows acceptance pending.
+
 ## 2026-12-09 — Scene API R11 stored race data
 
 - Cameras (32768), Drivelines (65536), StoredWaypoints (131072): camera configuration/path nodes, centerline/fastline/pitlane paths, selected settings, stored placements and waypoint subset.

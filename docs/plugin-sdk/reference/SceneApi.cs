@@ -1,11 +1,11 @@
-// Public source-only scene contract, read-only revision 11.
+// Public source-only scene contract, read-only revision 12.
 // Compile as unsigned GamingFer.BTB.Scene.dll v0.0.0.0, x64 CLR2.
 // No native BTB types cross this contract. DTOs are detached, caller-owned.
 using System;
 using System.Reflection;
 [assembly:AssemblyVersion("0.0.0.0")]
 namespace GamingFer.BTB.Scene {
- [Flags] public enum SceneCapabilities {None=0,Project=1,RoadNodes=2,LogicalTerrain=4,BackgroundImages=8,RoadSplines=16,RoadControlPoints=32,RoadProfiles=64,RoadWidthCamber=128,Objects=256,SObjects=512,Walls=1024,XPackCatalog=2048,XPackAssets=4096,PointClouds=8192,PointCloudPoints=16384,Cameras=32768,Drivelines=65536,StoredWaypoints=131072}
+ [Flags] public enum SceneCapabilities {None=0,Project=1,RoadNodes=2,LogicalTerrain=4,BackgroundImages=8,RoadSplines=16,RoadControlPoints=32,RoadProfiles=64,RoadWidthCamber=128,Objects=256,SObjects=512,Walls=1024,XPackCatalog=2048,XPackAssets=4096,PointClouds=8192,PointCloudPoints=16384,Cameras=32768,Drivelines=65536,StoredWaypoints=131072,RaceDefinitions=262144,WaypointDetails=524288}
  // Native configured line type; sampling semantics remain those of the host.
  public enum RoadLineMode {Unspecified=0,Straight=1,Bezier=2,Cardinal=3}
  public enum SceneStatus {Ok=0,NoProject=1,NotReady=2,LimitExceeded=3,InvalidData=4,WrongThread=5,Unavailable=6}
@@ -208,6 +208,33 @@ namespace GamingFer.BTB.Scene {
   public DrivelinePlacementSnapshot[] Grid,Garage,Pitstop,Teleport,Auxiliary;
   public StoredWaypointSnapshot[] Waypoints;
   public bool WaypointStoragePresent;
+  public RaceDefinitionSnapshot Definitions;
+  public WaypointDetailSnapshot[] WaypointDetails;
+ }
+ public enum TimingGateKind {Start=1,Checkpoint1=2,Checkpoint2=3,Finish=4,End=5,PitIn=6,PitOut=7,Additional=8}
+ public sealed class TimingGateSnapshot {
+  public TimingGateKind Kind;
+  public int NativeListIndex,NativePlacementStyle;
+  public float PlacementDistance,PlacementPercentage,CachedDistanceFromStart,Left,Right,Top,Bottom;
+ }
+ public sealed class CorridorSnapshot {
+  public float BoundaryLeft,RoadLeft,RoadRight,BoundaryRight,CollisionLeft,CollisionRight;
+  public bool CollisionEnabled;
+ }
+ public sealed class NativeNodePlacement {
+  public int NodeIndex;
+  public float Percentage;
+ }
+ public sealed class RaceDefinitionSnapshot {
+  public TimingGateSnapshot[] Gates;
+  public CorridorSnapshot[] CenterlineCorridors,PitlaneCorridors;
+  public bool CenterlineCorridorsLoop,PitlaneCorridorsLoop,GridAttached,TeleportAttached,GarageAttached,PitstopAttached,AuxiliaryAttached;
+  public float GridSecondRowOffset,TeleportSecondRowOffset,GarageGapBetweenCars,GarageAttachedOffset,GarageAttachedAdditionalYaw,PitstopAttachedOffset;
+  public NativeNodePlacement GridStart,TeleportStart,GarageStart,GarageEnd,PitstopStart,PitstopEnd,PitlaneFastlineStart,PitlaneFastlineEnd;
+ }
+ public sealed class WaypointDetailSnapshot {
+  public int NativeIndex,PreviousId,NextId,BranchWaypointId,PathOfBranchWaypoint,Sector;
+  public CorridorSnapshot Corridor;
  }
  public interface ISceneV1 {
   SceneCapabilities GetCapabilities();
