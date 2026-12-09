@@ -1,11 +1,11 @@
-// Public source-only scene contract, read-only revision 7.
+// Public source-only scene contract, read-only revision 8.
 // Compile as unsigned GamingFer.BTB.Scene.dll v0.0.0.0, x64 CLR2.
 // No native BTB types cross this contract. DTOs are detached, caller-owned.
 using System;
 using System.Reflection;
 [assembly:AssemblyVersion("0.0.0.0")]
 namespace GamingFer.BTB.Scene {
- [Flags] public enum SceneCapabilities {None=0,Project=1,RoadNodes=2,LogicalTerrain=4,BackgroundImages=8,RoadSplines=16,RoadControlPoints=32,RoadProfiles=64,RoadWidthCamber=128,Objects=256,SObjects=512}
+ [Flags] public enum SceneCapabilities {None=0,Project=1,RoadNodes=2,LogicalTerrain=4,BackgroundImages=8,RoadSplines=16,RoadControlPoints=32,RoadProfiles=64,RoadWidthCamber=128,Objects=256,SObjects=512,Walls=1024,XPackCatalog=2048}
  // Native configured line type; sampling semantics remain those of the host.
  public enum RoadLineMode {Unspecified=0,Straight=1,Bezier=2,Cardinal=3}
  public enum SceneStatus {Ok=0,NoProject=1,NotReady=2,LimitExceeded=3,InvalidData=4,WrongThread=5,Unavailable=6}
@@ -32,6 +32,8 @@ namespace GamingFer.BTB.Scene {
   public BackgroundSnapshot[] Backgrounds;
   public ObjectInstanceSnapshot[] Objects;
   public SObjectInstanceSnapshot[] SObjects;
+  public WallSnapshot[] Walls;
+  public XPackSnapshot[] XPacks;
  }
  public sealed class RoadSnapshot {
   public string Id,Name;public bool Driveable,Visible,Closed,RequiresRecalculation;
@@ -124,6 +126,19 @@ namespace GamingFer.BTB.Scene {
   public int NativeIndex;
   public bool Selected,Closed,RequiresCalculation;
   public NodeSnapshot[] Nodes;
+ }
+ public sealed class WallSnapshot {
+  public string Id,Name;
+  public int NativeIndex;
+  public bool Selected,Closed,RequiresCalculation,Grounded,IsTreeWall,Driveable,Collisions,Renderable;
+  public float CachedLength,LODIn,LODOut;
+  public NodeSnapshot[] Nodes;
+  public RoadProfileSnapshot[] Profiles;
+ }
+ public sealed class XPackSnapshot {
+  public string Id,Name,Author,Date,Description;
+  public int NativeIndex,ObjectCount,SObjectCount,MaterialCount,TextureCount,CrossSectionCount;
+  public bool Used,FlaggedForRemoval;
  }
  public interface ISceneV1 {
   SceneCapabilities GetCapabilities();

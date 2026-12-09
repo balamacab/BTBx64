@@ -1,7 +1,7 @@
-# Native scene API — R7 development candidate
+# Native scene API — R8 development candidate
 
 Implemented and verified on native R19/R23 test fixtures. Requires the compatible
-Scene API R7 runtime candidate and the R6-derived plugin host. **Not yet an
+Scene API R8 runtime candidate and the R6-derived plugin host. **Not yet an
 advertised feature of the public v0.1.3 installer.** Windows full-editor
 acceptance is pending. The future transaction and full-scene proposal is not
 implemented.
@@ -70,6 +70,8 @@ if (context.TryGetService("btb.scene", 1, out service))
 | RoadWidthCamber | 128 | Configured width multipliers and camber angles (R6 addition) |
 | Objects | 256 | Stored ordinary object instances from asset instance lists (R7 addition) |
 | SObjects | 512 | SObject instance metadata and path nodes (R7 addition) |
+| Walls | 1024 | Stored wall paths, flags and configured profiles (R8 addition) |
+| XPackCatalog | 2048 | Loaded project package metadata and asset counts (R8 addition) |
 
 Default Include remains 1+2+4+8. Project is always included. RoadSplines, RoadControlPoints, RoadProfiles and RoadWidthCamber
 automatically include RoadNodes. Other flags not requested return empty
@@ -194,13 +196,34 @@ bounded by MaxRecords. Missing definitions/collections or nonfinite
 coordinates cause an atomic capture failure. See
 [ObjectReader](examples/ObjectReader/) for a source-only example.
 
+## Walls and XPack catalog (R8)
+
+Request Walls (1024) and XPackCatalog (2048) independently. Unrequested
+arrays are empty; neither domain implies roads. Walls contain ordered
+stored path nodes, flags, native collection index, cached length and LOD
+fields. CachedLength is not independently measured and may be stale when
+RequiresCalculation is true. Profile records use the same raw definition
+semantics as road profiles; no interpolation, world-space surface, final
+visibility, or collision mesh is calculated. BezierControls on wall path
+nodes is null. Each wall, path node, active profile point and material span,
+and profile modifier counts against the record budget.
+
+XPackCatalog enumerates the native project XPack list, not all packages
+on disk. It provides name, author, date and description strings, flags,
+and counts of native object, SObject, material, texture and cross-section
+collections. Counts describe loaded collections, not validated files or
+unique assets. Each package counts as one record. No package path, file
+content, asset item enumeration, archive reading or loading is performed.
+Missing collections and invalid numeric values fail capture atomically.
+See [WallCatalogReader](examples/WallCatalogReader/) for a source-only helper.
+
 ## Unavailable capabilities
 
 Actual rendered mesh buffers, vertex normals/UVs, precise material properties,
-point clouds, resolved object hierarchies and SObject pieces, walls, assets, drivelines, cameras, export
-services, events, transactions, editing and undo/redo are not exposed by R7.
+point clouds, resolved object hierarchies and SObject pieces, resolved wall meshes, individual asset catalog entries, drivelines, cameras, export
+services, events, transactions, editing and undo/redo are not exposed by R8.
 See the separate [proposal](SCENE-API-PROPOSAL.md). Never compile against
 proposed signatures. No use of private native reflection by third-party
 plugins as a supported integration. The published SceneInspector demonstrates
 the implemented snapshot API; SplineReader is a reusable source-only helper,
-not a separately installable plugin. ControlPointReader, ProfileReader, WidthCamberReader and ObjectReader are likewise helpers.
+not a separately installable plugin. ControlPointReader, ProfileReader, WidthCamberReader, ObjectReader and WallCatalogReader are likewise helpers.

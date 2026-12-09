@@ -18,3 +18,5 @@ R5: PASS 130 prior declarations retained; 28 additive. PASS 158 reference/runtim
 R6: PASS 158 prior declarations retained, 20 additive; PASS exact 178 reference/runtime public declarations.
 
 R7: PASS 178 prior declarations retained, 33 additive; PASS exact 211 reference/runtime public declarations.
+
+R8: PASS 211 prior declarations retained, 37 additive; PASS exact 248 reference/runtime public declarations.

@@ -53,4 +53,6 @@ if($LASTEXITCODE -ne 0){throw 'ProfileReader compilation failed'}
 if($LASTEXITCODE -ne 0){throw 'WidthCamberReader compilation failed'}
 & $Compiler @flags "/reference:$scene" "/out:$helpers/ObjectReader.dll" "$sdk\examples\ObjectReader\ObjectReader.cs"
 if($LASTEXITCODE -ne 0){throw 'ObjectReader compilation failed'}
+& $Compiler @flags "/reference:$scene" "/out:$helpers/WallCatalogReader.dll" "$sdk\examples\WallCatalogReader\WallCatalogReader.cs"
+if($LASTEXITCODE -ne 0){throw 'WallCatalogReader compilation failed'}
 Write-Host 'Distribute packages only. NEVER deploy either reference-only assembly.'

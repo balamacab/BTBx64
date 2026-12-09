@@ -1,5 +1,13 @@
 # SDK development changelog
 
+## 2026-12-09 — Scene API R8 walls and XPack catalog
+
+- Walls (1024): stored wall paths, flags, cached length/LOD, configured profiles and material spans.
+- XPackCatalog (2048): loaded package metadata and asset collection counts.
+- 38 new native assertions, 300 previous binary regressions, 179 fresh public example checks and 98 private overlay fixture checks passed.
+- 211 prior declarations retained; 37 additive; exact 248 reference/runtime declarations. Three plugins and six helpers rebuilt from source.
+- No resolved wall meshes, individual asset entries, archive I/O or public runtime release. Windows acceptance pending.
+
 ## 2026-12-09 — Scene API R7 object and SObject snapshots
 
 - Opt-in Objects (256) and SObjects (512), stored ordinary object instance

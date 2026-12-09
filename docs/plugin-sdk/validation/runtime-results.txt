@@ -22,3 +22,5 @@ R5 source-only rebuild: 3 plugins, 3 helpers; fresh examples 121 checks. Three m
 R6: 40 new native width/camber assertions, 222 prior scene binary regressions, 141 fresh public example checks, 70 private overlay fixture checks. Three plugins, four helpers built from framework references only. No Windows acceptance.
 
 R7: 38 new native object/SObject assertions, 262 prior scene binary regressions, 160 fresh public example checks, 84 private overlay fixture checks. Three plugins and five helpers built from framework references only. No Windows acceptance.
+
+R8: 38 native wall/catalog assertions; 300 prior scene binary regressions; 179 fresh example checks; 98 private overlay fixture checks. No Windows acceptance.
