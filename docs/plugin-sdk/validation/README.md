@@ -120,3 +120,7 @@ syntax passed. 84 private overlay fixture checks. Windows acceptance pending.
 ## Scene API R12 candidate
 
 20 new native assertions per R19/R23, 236 prior binary regressions per core. Named/list gate occurrences, native extents, corridor/collision values, attachment anchors, raw unresolved waypoint links and sectors, detachment, opt-in behavior, exact budget, nonfinite/null and missing optional data. Exact 463 declarations, 389 retained, 74 additive. Three plugins and ten helpers rebuilt from framework references only; 266 fresh host/native checks, manifest validation and shell/PowerShell syntax passed. 154 private overlay fixture checks. No Windows acceptance or generated AIW validity claim.
+
+## Scene API R13 candidate
+
+17 new native assertions per R19/R23, 256 prior binary regressions per core. Native default group and duplicate/group-only membership, reference identity links, hierarchy template parity, configured piece origin and scale, sectional key parity, detached data, independent domains, old capture behavior, budget, nonfinite/null and absent profile checks. Exact 528 declarations, 463 retained, 65 additive. Three plugins and eleven helpers rebuilt from framework references only; 283 fresh host/native checks, manifest validation and shell/PowerShell syntax passed. 168 private overlay fixture checks. No Windows acceptance or generated hierarchy/mesh claim.

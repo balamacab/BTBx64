@@ -63,4 +63,6 @@ if($LASTEXITCODE -ne 0){throw 'CloudReader compilation failed'}
 if($LASTEXITCODE -ne 0){throw 'RaceDataReader compilation failed'}
 & $Compiler @flags "/reference:$scene" "/out:$helpers/RaceDetailsReader.dll" "$sdk\examples\RaceDetailsReader\RaceDetailsReader.cs"
 if($LASTEXITCODE -ne 0){throw 'RaceDetailsReader compilation failed'}
+& $Compiler @flags "/reference:$scene" "/out:$helpers/AssemblyReader.dll" "$sdk\examples\AssemblyReader\AssemblyReader.cs"
+if($LASTEXITCODE -ne 0){throw 'AssemblyReader compilation failed'}
 Write-Host 'Distribute packages only. NEVER deploy either reference-only assembly.'

@@ -32,3 +32,5 @@ R10: 50 native cloud assertions; 380 prior scene binary regressions; 225 fresh e
 R11: 42 native race-data assertions; 430 prior scene binary regressions; 246 fresh example checks; 140 private overlay fixture checks. No Windows acceptance.
 
 R12: 40 native race-detail assertions; 472 prior scene binary regressions; 266 fresh example checks; 154 private overlay fixture checks. No Windows acceptance.
+
+R13: 34 native assembly assertions; 512 prior scene binary regressions; 283 fresh example checks; 168 private overlay fixture checks. No Windows acceptance.

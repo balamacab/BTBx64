@@ -1,11 +1,11 @@
-// Public source-only scene contract, read-only revision 12.
+// Public source-only scene contract, read-only revision 13.
 // Compile as unsigned GamingFer.BTB.Scene.dll v0.0.0.0, x64 CLR2.
 // No native BTB types cross this contract. DTOs are detached, caller-owned.
 using System;
 using System.Reflection;
 [assembly:AssemblyVersion("0.0.0.0")]
 namespace GamingFer.BTB.Scene {
- [Flags] public enum SceneCapabilities {None=0,Project=1,RoadNodes=2,LogicalTerrain=4,BackgroundImages=8,RoadSplines=16,RoadControlPoints=32,RoadProfiles=64,RoadWidthCamber=128,Objects=256,SObjects=512,Walls=1024,XPackCatalog=2048,XPackAssets=4096,PointClouds=8192,PointCloudPoints=16384,Cameras=32768,Drivelines=65536,StoredWaypoints=131072,RaceDefinitions=262144,WaypointDetails=524288}
+ [Flags] public enum SceneCapabilities {None=0,Project=1,RoadNodes=2,LogicalTerrain=4,BackgroundImages=8,RoadSplines=16,RoadControlPoints=32,RoadProfiles=64,RoadWidthCamber=128,Objects=256,SObjects=512,Walls=1024,XPackCatalog=2048,XPackAssets=4096,PointClouds=8192,PointCloudPoints=16384,Cameras=32768,Drivelines=65536,StoredWaypoints=131072,RaceDefinitions=262144,WaypointDetails=524288,ObjectGroups=1048576,ObjectTemplates=2097152,SObjectDefinitions=4194304}
  // Native configured line type; sampling semantics remain those of the host.
  public enum RoadLineMode {Unspecified=0,Straight=1,Bezier=2,Cardinal=3}
  public enum SceneStatus {Ok=0,NoProject=1,NotReady=2,LimitExceeded=3,InvalidData=4,WrongThread=5,Unavailable=6}
@@ -36,6 +36,8 @@ namespace GamingFer.BTB.Scene {
   public BackgroundSnapshot[] Backgrounds;
   public ObjectInstanceSnapshot[] Objects;
   public SObjectInstanceSnapshot[] SObjects;
+  public ObjectGroupSnapshot[] Groups;
+  public ObjectTemplateSnapshot[] ObjectTemplates;
   public WallSnapshot[] Walls;
   public XPackSnapshot[] XPacks;
   public PointCloudState CloudState;
@@ -135,6 +137,7 @@ namespace GamingFer.BTB.Scene {
   public int NativeIndex;
   public bool Selected,Closed,RequiresCalculation;
   public NodeSnapshot[] Nodes;
+  public SObjectDefinitionSnapshot Definition;
  }
  public sealed class WallSnapshot {
   public string Id,Name;
@@ -235,6 +238,47 @@ namespace GamingFer.BTB.Scene {
  public sealed class WaypointDetailSnapshot {
   public int NativeIndex,PreviousId,NextId,BranchWaypointId,PathOfBranchWaypoint,Sector;
   public CorridorSnapshot Corridor;
+ }
+ public sealed class ObjectGroupSnapshot {
+  public string Id,Name;
+  public int NativeIndex;
+  public bool Selected,Visible;
+  public ObjectInstanceSnapshot[] Members;
+  // Null if a member is not also present in the ordinary object snapshot.
+  public string[] OrdinaryObjectIds;
+ }
+ public sealed class ObjectTemplateSnapshot {
+  public int NativeAssetIndex;
+  public string AssetPath;
+  public HierarchyTemplateEntry[] Children;
+ }
+ public sealed class HierarchyTemplateEntry {
+  public string AssetPath,Description;
+  public Vec3 Translation,NativeRotation,Scale;
+  public float ChanceBorn;
+ }
+ public sealed class SObjectDefinitionSnapshot {
+  public PatternSnapshot Start,Middle,End;
+  public SectionalScaleSnapshot SectionalScale;
+ }
+ public sealed class PatternSnapshot {
+  public int NativeType;
+  public PieceDefinitionSnapshot[] Pieces;
+ }
+ public sealed class PieceDefinitionSnapshot {
+  public string AssetPath;
+  public Vec3 Position,NativeRotation,Scale;
+  public bool PreserveObjectOrigin,CanStretch,CurveWithLine;
+  public int NativeGroundedType;
+  public float SpacingBefore,SpacingAfter,IdealLength,UnsquishableLength;
+ }
+ public sealed class SectionalScaleSnapshot {
+  public double AnchorY,AnchorZ;
+  public bool AutoDensity,Identity;
+  public SectionalScaleKey[] Keys;
+ }
+ public struct SectionalScaleKey {
+  public double Station,Length,Width,Height,Density;
  }
  public interface ISceneV1 {
   SceneCapabilities GetCapabilities();

@@ -1,5 +1,12 @@
 # SDK development changelog
 
+## 2026-12-09 — Scene API R13 object assembly definitions
+
+- ObjectGroups (1048576), ObjectTemplates (2097152), SObjectDefinitions (4194304): native memberships, stored child templates, configured SObject patterns/pieces and sectional scale profile keys.
+- 34 new native assertions, 512 previous binary regressions, 283 fresh public example checks and 168 private overlay fixture checks passed.
+- 463 prior declarations retained; 65 additive; exact 528 reference/runtime declarations. Three plugins and eleven helpers rebuilt from source.
+- No live hierarchy expansion, generated piece geometry, evaluated scale, UV chart overrides or public runtime release. Windows acceptance pending.
+
 ## 2026-12-09 — Scene API R12 race definitions and waypoint details
 
 - RaceDefinitions (262144), WaypointDetails (524288): timing gate slots/list occurrences, signed corridor and collision offsets, attachment settings and native placement anchors, raw waypoint link IDs and sectors.
