@@ -1,5 +1,16 @@
 # SDK development changelog
 
+## 2026-12-09 — Scene API R6 width and camber definitions
+
+- RoadWidthCamber flag 128: configured native width multipliers, camber
+  angles in degrees and radians, placement and selection. Detached read only.
+- 40 new R19/R23 assertions and 222 previous binary regressions passed.
+  All 158 prior declarations retained, 20 additive, 178 exact ABI parity.
+- Three public plugins and four helpers rebuilt, 141 fresh example checks,
+  70 private installer fixture checks. No public runtime release.
+- No interpolated width/camber or resolved world-space sections; Windows
+  acceptance and live rendered mesh acquisition pending.
+
 ## 2026-12-09 — Scene API R5 configured road profiles
 
 - Additive RoadProfiles capability 64: ordered native surface modifiers,

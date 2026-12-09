@@ -1,11 +1,11 @@
-// Public source-only scene contract, read-only revision 5.
+// Public source-only scene contract, read-only revision 6.
 // Compile as unsigned GamingFer.BTB.Scene.dll v0.0.0.0, x64 CLR2.
 // No native BTB types cross this contract. DTOs are detached, caller-owned.
 using System;
 using System.Reflection;
 [assembly:AssemblyVersion("0.0.0.0")]
 namespace GamingFer.BTB.Scene {
- [Flags] public enum SceneCapabilities {None=0,Project=1,RoadNodes=2,LogicalTerrain=4,BackgroundImages=8,RoadSplines=16,RoadControlPoints=32,RoadProfiles=64}
+ [Flags] public enum SceneCapabilities {None=0,Project=1,RoadNodes=2,LogicalTerrain=4,BackgroundImages=8,RoadSplines=16,RoadControlPoints=32,RoadProfiles=64,RoadWidthCamber=128}
  // Native configured line type; sampling semantics remain those of the host.
  public enum RoadLineMode {Unspecified=0,Straight=1,Bezier=2,Cardinal=3}
  public enum SceneStatus {Ok=0,NoProject=1,NotReady=2,LimitExceeded=3,InvalidData=4,WrongThread=5,Unavailable=6}
@@ -35,6 +35,8 @@ namespace GamingFer.BTB.Scene {
   public string Id,Name;public bool Driveable,Visible,Closed,RequiresRecalculation;
   public NodeSnapshot[] Nodes;
   public SplineSegmentSnapshot[] SplineSegments;
+  public RoadWidthDefinition[] Widths;
+  public RoadCamberDefinition[] Cambers;
   public RoadProfileSnapshot[] Profiles; // Empty unless requested.
   public RoadLineMode LineMode; // Only populated with RoadControlPoints.
  }
@@ -75,6 +77,19 @@ namespace GamingFer.BTB.Scene {
   // Native endpoint indices; not resolved to rendered triangles or inherited shapes.
   public int StartPoint,EndPoint;
   public string PrimaryMaterialPath,SecondaryMaterialPath,BlendMode;
+ }
+ // Configured modifiers, not sampled/interpolated geometry.
+ public sealed class RoadWidthDefinition {
+  public string Id;
+  public int NativeIndex,NativeNodeIndex;
+  public float NativePercentage,WidthMultiplier;
+  public bool Selected;
+ }
+ public sealed class RoadCamberDefinition {
+  public string Id;
+  public int NativeIndex,NativeNodeIndex;
+  public float NativePercentage,AngleDegrees,AngleRadians;
+  public bool Selected;
  }
  public sealed class AnchorSnapshot {
   public string Id,RoadId;public int NativeTrackIndex;

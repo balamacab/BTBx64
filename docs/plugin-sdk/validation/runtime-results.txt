@@ -18,3 +18,5 @@ R4 public source-only rebuild: three plugins, two helpers. Fresh examples: Hello
 
 R5: 19 new native profile assertions per R19/R23; 92 original R1/R2/R4 binary regression assertions per core. Native configured data, not live mesh; CLR2-targeted code, Mono v4 execution.
 R5 source-only rebuild: 3 plugins, 3 helpers; fresh examples 121 checks. Three manifests and eleven invalid cases; shell and PowerShell syntax. 56 private overlay fixture checks.
+
+R6: 40 new native width/camber assertions, 222 prior scene binary regressions, 141 fresh public example checks, 70 private overlay fixture checks. Three plugins, four helpers built from framework references only. No Windows acceptance.

@@ -77,3 +77,15 @@ All three public plugins and three helpers rebuilt with framework references
 only. Fresh examples passed 121 host/native fixture assertions on R19.
 Three manifests and eleven malformed cases, shell and PowerShell syntax passed.
 56 private overlay fixture assertions for R6/R1/R2/R4 to R5 on both cores.
+
+## Scene API R6 candidate
+
+20 new assertions per R19/R23 fixture; 111 original R1/R2/R4/R5 binary
+regressions per core. Native multiplier default and signed angle conversion,
+placement, selection, detachment, budget, missing and nonfinite data, empty
+collections, independent helper. All 158 prior declarations retained, 20
+additive; exact 178 reference/runtime declarations. Three public plugins and
+four helpers rebuilt from framework references only, 141 fresh host/native
+checks on R19. Three manifests, eleven malformed cases and shell/PowerShell
+syntax passed. 70 private overlay fixture assertions. Windows acceptance
+pending; no resolved surface or live mesh claims.
