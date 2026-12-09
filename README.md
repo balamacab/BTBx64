@@ -10,11 +10,11 @@ GamingFer is an independent sim-racing development initiative based in Colombia,
 
 ## Latest public release
 
-**[v0.1.2 — R19 Terrain Fix Full Installer](https://github.com/balamacab/BTBx64/releases/latest)**
+**[v0.1.3 — Full Migration Installer](https://github.com/balamacab/BTBx64/releases/tag/v0.1.3)**
 
-[Download the graphical Windows x64 installer](https://github.com/balamacab/BTBx64/releases/download/v0.1.2/GamingFer-BTB-v0.1.2-R19-Full-Setup.exe) · [Release notes](docs/releases/v0.1.2.md) · [Cumulative changelog](CHANGELOG.md)
+[Download the graphical Windows x64 installer](https://github.com/balamacab/BTBx64/releases/download/v0.1.3/GamingFer-BTB-v0.1.3-Full-Migration-Setup.exe) · [Release notes](docs/releases/v0.1.3.md) · [Cumulative changelog](CHANGELOG.md)
 
-No account or login required. Install into a new or empty folder, or upgrade an existing supported BTB x64 installation. Missing system prerequisites are provisioned from official sources; internet and administrator approval may be required. Minimal starter XPacks are included; existing user XPacks remain untouched. This full installer adds signature-safe terrain generation and includes all cumulative R19 terrain UV controls, normal smoothing, RBR wall specular export and the point-cloud brush correction, while preserving prior features. Optional portable dependencies and official DXVK 3.2 are retained. Development log sinks are disabled. Back up projects before upgrading; v16 terrain data requires a compatible reader. The software remains experimental, and Windows GUI/GPU and simulator validation are still pending.
+First-time setup requires a legitimately obtained original BTB 32-bit installation. Select its existing folder and a separate new or empty x64 destination. Setup copies the full installation, including XPacks, XPacker and Pacenotes, then upgrades the copy to x64. The original is preserved. Existing compatible GamingFer x64 installations can be updated directly. Includes the cumulative R19 product, automatic CPU fallback in terrain anchor merging and topography, and experimental water reconstruction. Original commercial asset libraries are not bundled. See the release notes for validation limits and source data terms. Internet access and administrator approval may be required for dependency setup.
 
 ## Why modernize BTB?
 

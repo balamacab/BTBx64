@@ -1,0 +1,11 @@
+# Terrain data sources and use
+
+Google GEM-15 v1.0 DTM (EGM96): This dataset is produced by Google. Licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/ . Source: https://developers.google.com/earth-engine/datasets/catalog/projects_climate-and-sustainability_assets_gem-15_v1 .
+
+Copernicus GLO-30 (EGM2008) water mask and auxiliary terrain: https://registry.opendata.aws/copernicus-dem/ . Licence: https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf . Use requires accepting its terms; pass the applicable attribution, liability notice and terms to downstream users. This product is independent and not endorsed by the providers. For unmodified data, retain original provider attribution. For adapted products, include the attribution below and the liability notice as required by Article 6.
+
+Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+
+The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.
+
+The water reconstruction uses local shoreline calibration, not an absolute EGM96/EGM2008 datum transformation. Estimated water levels are not survey measurements. Raw elevation tiles are not distributed in this installer. Existing imagery provider terms remain applicable separately.

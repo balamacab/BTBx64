@@ -1,3 +1,15 @@
+# GamingFer BTBx64 v0.1.3 — Full Migration Installer
+
+- First-time setup requires an existing legitimately obtained original BTB 32-bit installation. Choose its folder and a separate new or empty destination. Setup copies the entire installation (XPacks, XPacker, Pacenotes, projects and resources), verifies it, and upgrades the copy to x64. The original stays unchanged. No purchase verification is claimed and no original commercial asset library is supplied.
+- Complete cumulative x64 product: all previously public R19 features, XPacker, terrain generation, AIW, RBR export, aerial raster, normal smoothing, terrain UV controls, Vulkan option and official dependency setup. Existing compatible x64 installations can be updated directly with backups and rollback.
+- Automatic CPU fallback in terrain anchor merging and topography when CUDA is unavailable, including systems without NVIDIA drivers. Native corridor generation correction retained. Water-aware topography reconstructs missing lake and river heights and nominal ocean levels using the Copernicus water-body mask and Google DTM shoreline information; valid DTM and road samples remain unchanged.
+- User confirmed working lake generation on Windows and accepted Windows functionality for this release. Offline exact-candidate installation tests cover first-time migration, 25 historical upgrades, idempotence, rollback and safety guards; actual end-to-end GUI migration, Windows Radeon, full-corridor coverage and independent surveyed water accuracy have not been independently verified. Water estimates are experimental, not certified elevations. See DATA-SOURCES.txt for attribution and terms. Internet access and administrator approval may be required for dependencies.
+- Development logging remains disabled. Private Stage Generator and SObject experiments are not included in this public release.
+
+Download **GamingFer-BTB-v0.1.3-Full-Migration-Setup.exe**.
+
+## Previous releases
+
 # GamingFer BTBx64 v0.1.2 — R19 Terrain Fix Full Installer
 
 - Replaces fragile terrain generation reflection metadata tokens with exact method signatures, preventing parameter-count mismatch when method metadata changes.
