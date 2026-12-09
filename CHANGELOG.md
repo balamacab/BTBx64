@@ -1,3 +1,15 @@
+# GamingFer BTBx64 v0.1.2 — R19 Terrain Fix Full Installer
+
+- Replaces fragile terrain generation reflection metadata tokens with exact method signatures, preventing parameter-count mismatch when method metadata changes.
+- Provides an English diagnostic for the specific parameter-count error.
+- Retains the complete standalone Windows x64 installer, XPacker, minimal starter XPacks, required runtime libraries, optional Vulkan and portable dependency setup from v0.1.1. No prior BTB installation or GamingFer login required.
+- Preserves all other R19 program binaries, existing user assets and configurations. Development diagnostic logging remains disabled.
+- Native boundary and multi-panel tests passed against the corrected binaries. The reported private R23 failure was reproduced; the original public R19 test fixture did not reproduce it. Actual interactive Windows terrain generation and first launch remain unverified. Internet access and administrator approval may be required for system prerequisites. Original commercial asset libraries are not included.
+
+Download **GamingFer-BTB-v0.1.2-R19-Full-Setup.exe**.
+
+## Previous release history
+
 # GamingFer BTBx64 v0.1.1 — R19 full installer
 
 This release corrects the v0.1.0 installer, which incorrectly required a previous BTB x64 installation.
