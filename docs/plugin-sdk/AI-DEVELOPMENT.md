@@ -1,7 +1,7 @@
 # Instructions for independent AI coding agents
 
 Read README.md, API.md, MANIFEST.md, DEVELOPMENT.md and SCENE-INTEGRATION.md
-before generating a BTBx64 plugin. Treat the compile-only source as the exact
+and SCENE-API.md before generating a BTBx64 plugin. Treat the compile-only source as the exact
 API v1 compiler contract, not a mock implementation to ship. Read the scene
 proposal only as future design. Do not invent functions, use private reflection,
 or claim mesh/road/node edits through APIs that are not implemented.
@@ -9,8 +9,8 @@ or claim mesh/road/node edits through APIs that are not implemented.
 ## Required workflow
 
 1. Determine the requested capability and whether v1 can implement it. A menu,
-   toolbar, plugin-owned dialog or external file processor is supported. Native
-   scene access needs a documented additional service. If absent, identify the
+   toolbar, plugin-owned dialog or external file processor is supported. Read-only native scene access is available in the R2 candidate via SCENE-API.md.
+   Other native operations need a documented additional service. If absent, identify the
    missing read/write contract, produce independent algorithm tests and propose
    integration; never pretend a nonworking scene method exists.
 2. Choose a stable vendor-specific ID and assembly basename, actual version,

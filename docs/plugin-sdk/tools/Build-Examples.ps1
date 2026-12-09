@@ -31,4 +31,18 @@ foreach($name in @('Hello','KmlInspector')){
  [IO.File]::WriteAllLines((Join-Path $dir 'SHA256SUMS.txt'),[string[]]$lines)
  Write-Host "Built $dir"
 }
-Write-Host 'Distribute packages only. NEVER deploy reference-only/GamingFer.BTB.Plugins.dll.'
+$scene=Join-Path $reference 'GamingFer.BTB.Scene.dll'
+& $Compiler @flags "/out:$scene" "$sdk\reference\SceneApi.cs"
+if($LASTEXITCODE -ne 0){throw 'Scene reference compilation failed'}
+$dir=Join-Path $out 'packages/SceneInspector'
+$helpers=Join-Path $out 'helpers'
+New-Item -ItemType Directory -Path $dir,$helpers -Force|Out-Null
+$base='GamingFer.SDK.SceneInspector'
+& $Compiler @flags "/reference:$contract" "/reference:$scene" "/out:$dir/$base.dll" "$sdk\examples\SceneInspector\SceneInspector.cs"
+if($LASTEXITCODE -ne 0){throw 'SceneInspector compilation failed'}
+Copy-Item -LiteralPath "$sdk/examples/SceneInspector/$base.json" -Destination $dir -Force
+$lines=@("$base.dll","$base.json"|ForEach-Object {((Get-FileHash -LiteralPath (Join-Path $dir $_) -Algorithm SHA256).Hash.ToLowerInvariant()+'  '+$_)})
+[IO.File]::WriteAllLines((Join-Path $dir 'SHA256SUMS.txt'),[string[]]$lines)
+& $Compiler @flags "/reference:$scene" "/out:$helpers/SplineReader.dll" "$sdk\examples\SplineReader\SplineReader.cs"
+if($LASTEXITCODE -ne 0){throw 'SplineReader compilation failed'}
+Write-Host 'Distribute packages only. NEVER deploy either reference-only assembly.'

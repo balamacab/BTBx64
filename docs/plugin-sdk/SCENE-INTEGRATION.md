@@ -2,30 +2,21 @@
 
 ## Availability and boundaries
 
-API v1 exposes registration, UI ownership and base directory only. Existing
-BTB features are native editor operations wrapped by built-in command adapters;
-their underlying types and methods are **not** a supported plugin SDK. A DLL
-built only from this public SDK cannot directly get a terrain mesh, mutate a
-road node, apply a material or save the venue. A read-only importer that prepares
-external files is possible today. Native editor modifications require a separate
-versioned scene service and real host implementation.
+The original R6 API v1 exposes registration and UI ownership only. The
+additive Scene API R2 candidate now exposes the read-only subset documented
+in [SCENE-API.md](SCENE-API.md). All descriptions of future writes below remain
+design guidance, not callable methods. The [proposal](SCENE-API-PROPOSAL.md)
+is not an implemented contract.
 
-This document defines the domain information necessary for those integrations
-and the engineering rules for future services. See the [proposed typed
-contract](SCENE-API-PROPOSAL.md); no proposed method is available today.
-
-| Domain | Existing editor capability | v1 public access | Required future service |
-| --- | --- | --- | --- |
-| Project/venue | Open/save native project | None | Snapshot, identity, revision, persistence |
-| Road geometry | Native spline, cross-section and camber | None | Roads, stations, control nodes, sampling, edits |
-| Terrain meshes | Native roadside and outer mesh | None | Mesh snapshots, indexed topology, anchored edits |
-| Point clouds | GeoTIFF/LAS/topography import | None | Chunked points, import plans, CRS, invalidation |
-| Aerial imagery | Georeferenced raster textures | None | Raster layers, georeference, material/UV bindings |
-| Materials | Native primary/secondary textures and blend | None | Material slots, texture transforms, per-face assignment |
-| Objects/SObjects | Repeated objects and placement | None | Assets, instance transforms, path repetitions |
-| Visibility | Native analysis/optimization | None | Selection, visibility, collision/export state |
-| AI/export | Native simulator exporters | None | Export snapshot, driveline, timing, target settings |
-| Undo, renderer | Native editor management | None | Transaction, redraw/invalidation, history |
+| Domain | R2 public candidate access |
+| --- | --- |
+| Project / venue | Name, observed session and local frame |
+| Roads / nodes | Control-node snapshots and native centerline samples |
+| Terrain | Logical faces and shared anchors; no rendered buffers |
+| Materials | Primary/secondary references and blend weights |
+| Background imagery | Asset and plane corners; no raster import or CRS transform |
+| Other scene domains | Not exposed |
+| Edits, undo, export, rendering | Not exposed |
 
 ## 1. Coordinates and units
 

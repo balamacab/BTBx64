@@ -35,3 +35,13 @@ who later have access to a real compatible host. It uses Mono.Cecil (obtain
 separately) and accepts reference DLL, real host DLL, then one or more plugin
 DLLs. It is not required for building the examples and does not execute the
 host. Neither the proprietary editor nor the runtime host is included here.
+
+## Scene API R2 candidate
+
+48 native spline fixture checks, 42 original R1 binary regression checks,
+28 installer fixture checks and additive ABI checks passed on the R19/R23
+native cores. All 105 previous scene declarations retained. The original
+R1 host was unchanged. A client compiled solely against the reference sources
+read native spline data successfully. Cardinal open/closed roads tested;
+Bezier, live Direct3D buffers and full Windows editor acceptance remain pending.
+See [SCENE-API.md](../SCENE-API.md) and [CHANGELOG.md](../CHANGELOG.md).

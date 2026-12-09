@@ -1,7 +1,8 @@
 # Proposed scene service — design specification, NOT IMPLEMENTED
 
-Status: draft for implementation and review. None of the following symbols
-exists in API v1. Do not compile a plugin against these proposed signatures
+Status: future design draft. The implemented R2 subset is documented in
+[SCENE-API.md](SCENE-API.md). Service discovery and the ISceneV1 name exist,
+but the proposed methods below are not implemented. Do not compile a plugin against these proposed signatures
 or distribute a substitute scene assembly. A future compatible host must first
 implement, validate and publish an additional versioned reference contract.
 
@@ -147,6 +148,4 @@ implement service discovery and native adapters, verify units/frames on real
 projects, implement revision/conflict detection and native undo, test all
 shared consumers and exact Windows execution. Start with read-only snapshots,
 then one reversible write operation, then additional domains. Publish a
-versioned capability matrix and independently buildable tests. Until then
-the only supported public contract is API.md; this proposal intentionally
-has no compile-only scene assembly.
+versioned capability matrix and independently buildable tests. Use the implemented subset in SCENE-API.md, not this proposal, as the compiler contract.

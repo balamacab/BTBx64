@@ -24,4 +24,13 @@ for name in Hello KmlInspector; do
  cp "$src/$base.json" "$dest/"
  (cd "$dest"; sha256sum "$base.dll" "$base.json" > SHA256SUMS.txt)
 done
-echo "Built $out/packages. Never deploy the reference-only assembly."
+scene="$out/reference-only/GamingFer.BTB.Scene.dll"
+compile -out:"$scene" "$sdk/reference/SceneApi.cs"
+dest="$out/packages/SceneInspector"
+mkdir -p "$dest" "$out/helpers"
+base=GamingFer.SDK.SceneInspector
+compile -r:"$ref" -r:"$scene" -out:"$dest/$base.dll" "$sdk/examples/SceneInspector/SceneInspector.cs"
+cp "$sdk/examples/SceneInspector/$base.json" "$dest/"
+(cd "$dest"; sha256sum "$base.dll" "$base.json" > SHA256SUMS.txt)
+compile -r:"$scene" -out:"$out/helpers/SplineReader.dll" "$sdk/examples/SplineReader/SplineReader.cs"
+echo "Built $out/packages. Never deploy the reference-only assemblies."

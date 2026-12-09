@@ -1,0 +1,73 @@
+// Public source-only scene contract, read-only revision 2.
+// Compile as unsigned GamingFer.BTB.Scene.dll v0.0.0.0, x64 CLR2.
+// No native BTB types cross this contract. DTOs are detached, caller-owned.
+using System;
+using System.Reflection;
+[assembly:AssemblyVersion("0.0.0.0")]
+namespace GamingFer.BTB.Scene {
+ [Flags] public enum SceneCapabilities {None=0,Project=1,RoadNodes=2,LogicalTerrain=4,BackgroundImages=8,RoadSplines=16}
+ public enum SceneStatus {Ok=0,NoProject=1,NotReady=2,LimitExceeded=3,InvalidData=4,WrongThread=5,Unavailable=6}
+ public struct Vec3 {
+  public double X,Y,Z;
+  public Vec3(double x,double y,double z){X=x;Y=y;Z=z;}
+ }
+ public sealed class CaptureOptions {
+  public SceneCapabilities Include=SceneCapabilities.Project|SceneCapabilities.RoadNodes|SceneCapabilities.LogicalTerrain|SceneCapabilities.BackgroundImages;
+  public int MaxRecords=100000;
+  // Uniform native segment parameter intervals; not uniform metres. Opt-in only.
+  public int SplineIntervalsPerSegment=16;
+ }
+ public sealed class SceneResult {
+  public SceneStatus Status;public string Message;public SceneSnapshot Snapshot;
+ }
+ public sealed class SceneSnapshot {
+  public string CaptureId,ProjectId,ProjectName;
+  public string CoordinateConvention,HorizontalCrs,VerticalDatum;
+  public SceneCapabilities Included;
+  public RoadSnapshot[] Roads;
+  public AnchorSnapshot[] Anchors;
+  public TerrainAreaSnapshot[] Terrain;
+  public BackgroundSnapshot[] Backgrounds;
+ }
+ public sealed class RoadSnapshot {
+  public string Id,Name;public bool Driveable,Visible,Closed,RequiresRecalculation;
+  public NodeSnapshot[] Nodes;
+  public SplineSegmentSnapshot[] SplineSegments;
+ }
+ // Points sampled from native spline, not rendered road surface.
+ public sealed class SplineSegmentSnapshot {
+  public string StartNodeId,EndNodeId;
+  public int SegmentIndex;
+  public SplineSample[] Samples;
+ }
+ public struct SplineSample {
+  public float Parameter;
+  public Vec3 Position;
+ }
+ public sealed class NodeSnapshot {
+  public string Id;public Vec3 Position;public bool Selected,Visible;
+ }
+ public sealed class AnchorSnapshot {
+  public string Id,RoadId;public int NativeTrackIndex;
+  public bool IsFreeTerrain,PositionValid,Selected,Visible;
+  public Vec3 Position;
+ }
+ public sealed class TerrainAreaSnapshot {
+  public string Id,Name;public bool Selected,Visible,RequiresCalculation,Driveable,Renderable,Collisions;
+  public TerrainFaceSnapshot[] Faces;
+ }
+ public sealed class TerrainFaceSnapshot {
+  public string Id,PrimaryMaterialPath,SecondaryMaterialPath,BackgroundId,BlendMode;
+  public string[] AnchorIds;
+  public int NativeTrackIndex;public bool Selected,Visible,HasRoadLink;
+  public float[] BlendWeights;
+ }
+ public sealed class BackgroundSnapshot {
+  public string Id,AssetPath;public bool Visible,HasPlane;
+  public Vec3 TopLeft,TopRight,BottomLeft,BottomRight;
+ }
+ public interface ISceneV1 {
+  SceneCapabilities GetCapabilities();
+  SceneResult Capture(CaptureOptions options);
+ }
+}

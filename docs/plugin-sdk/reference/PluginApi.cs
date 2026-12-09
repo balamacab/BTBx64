@@ -26,6 +26,7 @@ namespace GamingFer.BTB.Plugins
             return new NotSupportedException("Compile-only BTBx64 reference. Use the real compatible runtime host.");
         }
 
+        public bool TryGetService(string serviceId, int majorVersion, out object service) { throw ReferenceOnly(); }
         public Form Owner { get { throw ReferenceOnly(); } }
         public string BaseDirectory { get { throw ReferenceOnly(); } }
         public void AddMenuItem(string group, string text, EventHandler click) { throw ReferenceOnly(); }

@@ -60,3 +60,10 @@ closed, verifying old and new hashes. The sample menus are Tools > SDK examples;
 Hello also contributes a toolbar button. Older hosts may require Tools to exist
 and ignore JSON. Test actual callbacks, location customization, enable/disable,
 restart and default restoration. See DEVELOPMENT.md for release checks.
+
+## Scene plugins (R2 candidate)
+
+The build also produces the compile-only scene reference and SceneInspector
+package. Use a compatible R2 runtime; see SCENE-API.md. SplineReader is built
+in build/helpers and is example helper code, not a standalone plugin.
+Never install either reference-only assembly.

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "gamingfer.sdk.scene-inspector",
+  "name": "Inspect scene snapshot",
+  "version": "1.0.0",
+  "author": "GamingFer",
+  "description": "Read-only inspection of native scene snapshots through the public scene service.",
+  "apiVersion": 1,
+  "defaultEnabled": true,
+  "menu": {
+    "path": "Tools/SDK examples",
+    "pathOrder": 900,
+    "section": "Examples",
+    "sectionOrder": 100,
+    "order": 300,
+    "separatorBeforeSection": false,
+    "separatorBeforeMenu": false
+  }
+}

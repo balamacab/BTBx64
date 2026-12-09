@@ -93,9 +93,10 @@ notification, dependency resolver or sandbox. DLLs run with BTB's privileges.
 
 ## Capability boundary
 
-No public typed project, scene, mesh, road, node, material, object, renderer,
-point-cloud, selection, undo/redo, exporter or transaction service is exposed
-by v1. Native commands exist, but registration/migration does not expose their
-engines. The Owner property is not a scene API. Do not invent calls or rely on
-obfuscated private fields. See SCENE-INTEGRATION.md and the explicit future
-design in SCENE-API-PROPOSAL.md.
+The original R6 host exposes UI registration only. The Scene API R1/R2
+development host adds public bool TryGetService(string serviceId, int majorVersion,
+out object service). See [implemented Scene API](SCENE-API.md) for discovery,
+required runtime, and the exact read-only snapshot capabilities. This member
+is not present in older hosts. The base IPluginV1 interface remains unchanged.
+No editing, undo/redo or complete scene coverage is available. The proposed
+future methods are not implemented.

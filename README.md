@@ -22,7 +22,7 @@ First-time setup requires a legitimately obtained original BTB 32-bit installati
 
 Developers and AI coding agents can build independent managed plugins without access to the original BTB binaries. The SDK includes the exact API v1 compile-only contract, C# examples, Windows and Mono build instructions, JSON manifest schema, menu organization and user customization rules, validation and packaging guidance.
 
-See the [technical scene integration specification](docs/plugin-sdk/SCENE-INTEGRATION.md) for meshes, roads, nodes, imagery, point clouds, materials, objects and SObjects, and the [proposed scene service](docs/plugin-sdk/SCENE-API-PROPOSAL.md) for future typed editing contracts. The current v1 API exposes UI contributions, not native scene editing; the proposed scene API is not implemented. The compatible runtime host remains a development feature, not a claim of availability in the v0.1.3 installer.
+See the [technical scene integration specification](docs/plugin-sdk/SCENE-INTEGRATION.md) for meshes, roads, nodes, imagery, point clouds, materials, objects and SObjects, and the [proposed scene service](docs/plugin-sdk/SCENE-API-PROPOSAL.md) for future typed editing contracts. The current [Scene API R2 development candidate](docs/plugin-sdk/SCENE-API.md) exposes native read-only snapshots and spline sampling; native scene editing and the proposed full scene API are not implemented. The compatible runtime host remains a development feature, not a claim of availability in the v0.1.3 installer.
 
 ## Why modernize BTB?
 

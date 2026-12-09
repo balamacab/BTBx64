@@ -1,0 +1,126 @@
+# Native scene API — R2 development candidate
+
+Implemented and verified on native R19/R23 test fixtures. Requires the compatible
+Scene API R2 runtime candidate and the R6-derived plugin host. **Not yet an
+advertised feature of the public v0.1.3 installer.** Windows full-editor
+acceptance is pending. The future transaction and full-scene proposal is not
+implemented.
+
+Compile [PluginApi.cs](reference/PluginApi.cs) and
+[SceneApi.cs](reference/SceneApi.cs) separately into their same-name reference
+assemblies. Both are unsigned version 0.0.0.0, x64 CLR2-compatible.
+Never distribute those reference assemblies with plugins. The real host supplies
+GamingFer.BTB.Plugins.dll and GamingFer.BTB.Scene.dll. No native editor type
+appears in the public scene contract.
+
+## Discovery and capture
+
+Optional additive member on PluginContext:
+```csharp
+public bool TryGetService(string serviceId, int majorVersion, out object service);
+```
+
+Use service ID "btb.scene", major version 1, then cast to ISceneV1.
+On earlier plugin hosts without this member, detect the documented member by reflection
+as in [SceneInspector](examples/SceneInspector/SceneInspector.cs), or require
+the newer host explicitly. A false result means the service is unavailable.
+Check GetCapabilities before requesting a capability added in a later revision.
+Call Capture on the BTB UI thread; do not pump messages during capture.
+Snapshot records are detached and may be processed on workers afterward.
+
+```csharp
+// Requires compatible host and scene service.
+object service;
+if (context.TryGetService("btb.scene", 1, out service))
+{
+    ISceneV1 scene = service as ISceneV1;
+    if (scene != null &&
+        (scene.GetCapabilities() & SceneCapabilities.RoadSplines) != 0)
+    {
+        SceneResult result = scene.Capture(new CaptureOptions {
+            Include = SceneCapabilities.RoadSplines,
+            SplineIntervalsPerSegment = 16,
+            MaxRecords = 100000
+        });
+        if (result.Status == SceneStatus.Ok)
+        {
+            foreach (RoadSnapshot road in result.Snapshot.Roads)
+                foreach (SplineSegmentSnapshot segment in road.SplineSegments)
+                    foreach (SplineSample sample in segment.Samples)
+                    {
+                        Vec3 point = sample.Position;
+                        // Analyze detached local XYZ metres here.
+                    }
+        }
+    }
+}
+```
+
+## Implemented coverage
+
+| Capability flag | Value | Snapshot data |
+| --- | ---: | --- |
+| Project | 1 | Name, observed venue session identity, coordinate convention |
+| RoadNodes | 2 | Road properties and ordered nodes, position and selection |
+| LogicalTerrain | 4 | Terrain areas, logical faces, shared anchors, material paths and blend |
+| BackgroundImages | 8 | Asset path, visibility, native plane corners |
+| RoadSplines | 16 | Native centerline samples per segment (R2 addition) |
+
+Default Include remains 1+2+4+8. Project is always included. RoadSplines
+automatically includes RoadNodes. Other flags not requested return empty
+collections. Check Included to interpret results. GetCapabilities reports
+supported domains, not whether a project is currently available.
+
+MaxRecords defaults to 100000, valid range 1..1000000. Project, roads, nodes,
+unique anchors, areas, faces, backgrounds, spline segments and samples count
+against the budget. This is not a byte budget or a streaming API. Capture can
+be slow on large scenes. Invalid flags/options, unavailable project, not-ready
+project, invalid coordinates/topology, budget failures and wrong thread return
+explicit status with no partial snapshot. See exact enum in SceneApi.cs.
+Only consume Snapshot when Status is Ok.
+
+## Identity, geometry and materials
+
+CaptureId is unique to a capture. Entity IDs are capture-local, not persistent
+handles, not revision tokens, and not valid for editing. ProjectId tracks an
+observed venue object/session, not a cross-save identity. Coordinates are native
+local XYZ metres, Y elevation, horizontal X/Z; handedness and geographic
+transform are not exposed. HorizontalCrs and VerticalDatum can be null.
+
+RoadSnapshot.Nodes contains ordered control points; their selection/visibility
+are native flags. TerrainAreaSnapshot.Faces contains logical triangular faces,
+each with three AnchorIds referring to the shared AnchorSnapshot list.
+Free terrain anchor positions are valid only when PositionValid is true.
+Road-linked anchors are not rendered corner positions; never use their
+placeholder coordinates. HasRoadLink identifies linked faces. NativeTrackIndex
+is a native collection index, not stable identity; RoadId is null unless a
+matching road was included. Material paths are identifiers, not guaranteed file
+locations. BlendWeights are copied from the native face; may be null. BackgroundId
+is a capture-local reference if the image domain is requested. Background plane
+corners are local geometry, not a georeferencing transform.
+
+## Native road spline sampling
+
+Request RoadSplines explicitly. SplineIntervalsPerSegment defaults to 16, valid
+1..1024. For n >= 2 nodes, open roads have n-1 segments and closed roads n,
+including last-to-first closure. Fewer than two nodes yields no segments.
+Native node IDs must match collection order. Each segment has a zero-based
+SegmentIndex, StartNodeId, EndNodeId and intervals+1 samples. Parameter is a
+float in [0,1] with both endpoints; positions are actual native interpolation.
+Spacing is uniform in parameter, NOT uniform in metres. Shared endpoints
+are repeated. Old node-only captures have empty SplineSegments.
+The native cardinal interpolation path was verified on curved open and closed
+roads. Bezier/control-point mode and additional degenerate/mixed cases are
+pending coverage. Do not infer that sampling provides final road surface,
+cross-section, camber, width, or arc length.
+
+## Unavailable capabilities
+
+Actual rendered mesh buffers, vertex normals/UVs, precise material properties,
+point clouds, objects/SObjects, walls, assets, drivelines, cameras, export
+services, events, transactions, editing and undo/redo are not exposed by R2.
+See the separate [proposal](SCENE-API-PROPOSAL.md). Never compile against
+proposed signatures. No use of private native reflection by third-party
+plugins as a supported integration. The published SceneInspector demonstrates
+the implemented snapshot API; SplineReader is a reusable source-only helper,
+not a separately installable plugin.
