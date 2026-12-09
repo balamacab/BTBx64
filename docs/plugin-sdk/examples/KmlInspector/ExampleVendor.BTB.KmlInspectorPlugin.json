@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "examplevendor.kml-inspector",
+  "name": "Inspect KML coordinates",
+  "version": "1.0.0",
+  "author": "Example Vendor",
+  "description": "Read-only bounded KML coordinate inspection. Does not edit BTB scenes.",
+  "apiVersion": 1,
+  "defaultEnabled": true,
+  "menu": {
+    "path": "Tools/SDK examples",
+    "pathOrder": 900,
+    "section": "Examples",
+    "sectionOrder": 100,
+    "order": 200,
+    "separatorBeforeSection": false,
+    "separatorBeforeMenu": false
+  }
+}

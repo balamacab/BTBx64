@@ -1,0 +1,34 @@
+# Windows: .NET Framework 3.5 development/compiler components required.
+# No BTB installation, binaries, NuGet, or modern .NET SDK required.
+param(
+ [string]$Compiler = "$env:WINDIR\Microsoft.NET\Framework64\v3.5\csc.exe",
+ [string]$Framework = "$env:WINDIR\Microsoft.NET\Framework64\v2.0.50727",
+ [string]$OutDirectory = (Join-Path $PSScriptRoot '..\build')
+)
+$ErrorActionPreference='Stop'
+$sdk=Split-Path -Parent $PSScriptRoot
+if(!(Test-Path -LiteralPath $Compiler -PathType Leaf)){throw 'Install .NET Framework 3.5 compiler tools or pass -Compiler.'}
+$refs=@('mscorlib.dll','System.dll','System.Drawing.dll','System.Windows.Forms.dll','System.Xml.dll')
+$flags=@('/nologo','/noconfig','/nostdlib+','/target:library','/platform:x64','/optimize+')
+foreach($n in $refs){$p=Join-Path $Framework $n;if(!(Test-Path -LiteralPath $p -PathType Leaf)){throw "Missing .NET 2.0 framework assembly: $p"};$flags+=("/reference:"+$p)}
+$out=[IO.Path]::GetFullPath($OutDirectory)
+$reference=Join-Path $out 'reference-only'
+New-Item -ItemType Directory -Path $reference -Force|Out-Null
+$contract=Join-Path $reference 'GamingFer.BTB.Plugins.dll'
+& $Compiler @flags "/out:$contract" "$sdk\reference\PluginApi.cs"
+if($LASTEXITCODE -ne 0){throw 'Reference compilation failed'}
+foreach($name in @('Hello','KmlInspector')){
+ $src=Join-Path $sdk "examples\$name"
+ $manifest=Get-ChildItem -LiteralPath $src -Filter '*.json'
+ if(@($manifest).Count -ne 1){throw 'Expected exactly one manifest'}
+ $dir=Join-Path $out "packages\$name"
+ New-Item -ItemType Directory -Path $dir -Force|Out-Null
+ $dll=Join-Path $dir ($manifest.BaseName+'.dll')
+ & $Compiler @flags "/reference:$contract" "/out:$dll" "$src\${name}Plugin.cs"
+ if($LASTEXITCODE -ne 0){throw "Plugin compilation failed: $name"}
+ Copy-Item -LiteralPath $manifest.FullName -Destination $dir -Force
+ $lines=@(Get-ChildItem -LiteralPath $dir -File|Where-Object {$_.Name -in @([IO.Path]::GetFileName($dll),$manifest.Name)}|Sort-Object Name|ForEach-Object {((Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()+'  '+$_.Name)})
+ [IO.File]::WriteAllLines((Join-Path $dir 'SHA256SUMS.txt'),[string[]]$lines)
+ Write-Host "Built $dir"
+}
+Write-Host 'Distribute packages only. NEVER deploy reference-only/GamingFer.BTB.Plugins.dll.'

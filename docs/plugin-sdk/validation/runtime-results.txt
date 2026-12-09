@@ -1,0 +1,12 @@
+PASS runtime assembly identity matches reference
+PASS single shared manifest heading
+PASS both independently compiled plugins registered and ordered
+PASS hello toolbar registered
+PASS real hello menu and toolbar callbacks opened dialog
+PASS KML valid coordinate count
+PASS KML invalid input rejected
+PASS KML invalid input rejected
+PASS KML invalid input rejected
+PASS KML invalid input rejected
+WARNING: The runtime version supported by this application is unavailable.
+Using default runtime: v4.0.30319

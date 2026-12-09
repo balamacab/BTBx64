@@ -16,6 +16,14 @@ GamingFer is an independent sim-racing development initiative based in Colombia,
 
 First-time setup requires a legitimately obtained original BTB 32-bit installation. Select its existing folder and a separate new or empty x64 destination. Setup copies the full installation, including XPacks, XPacker and Pacenotes, then upgrades the copy to x64. The original is preserved. Existing compatible GamingFer x64 installations can be updated directly. Includes the cumulative R19 product, automatic CPU fallback in terrain anchor merging and topography, and experimental water reconstruction. Original commercial asset libraries are not bundled. See the release notes for validation limits and source data terms. Internet access and administrator approval may be required for dependency setup.
 
+## Plugin SDK and API specification
+
+**[BTBx64 Plugin SDK — source-only developer documentation](docs/plugin-sdk/README.md)**
+
+Developers and AI coding agents can build independent managed plugins without access to the original BTB binaries. The SDK includes the exact API v1 compile-only contract, C# examples, Windows and Mono build instructions, JSON manifest schema, menu organization and user customization rules, validation and packaging guidance.
+
+See the [technical scene integration specification](docs/plugin-sdk/SCENE-INTEGRATION.md) for meshes, roads, nodes, imagery, point clouds, materials, objects and SObjects, and the [proposed scene service](docs/plugin-sdk/SCENE-API-PROPOSAL.md) for future typed editing contracts. The current v1 API exposes UI contributions, not native scene editing; the proposed scene API is not implemented. The compatible runtime host remains a development feature, not a claim of availability in the v0.1.3 installer.
+
 ## Why modernize BTB?
 
 Large point clouds, detailed terrain, long roads and hundreds of thousands of placed objects expose performance and memory limitations in the original editor. Operations such as moving terrain anchors, selecting vegetation, deleting objects and saving a project can become impractical even on modern hardware.

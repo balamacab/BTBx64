@@ -1,0 +1,12 @@
+PASS exact reference identity, CLR metadata and x64 architecture
+PASS exact public R6 type, method and constant surface
+PASS plugin references real host identity
+PASS framework dependency only: mscorlib
+PASS framework dependency only: System.Drawing
+PASS framework dependency only: System.Windows.Forms
+PASS plugin x64 CLR2 metadata
+PASS plugin references real host identity
+PASS framework dependency only: mscorlib
+PASS framework dependency only: System.Xml
+PASS framework dependency only: System.Windows.Forms
+PASS plugin x64 CLR2 metadata

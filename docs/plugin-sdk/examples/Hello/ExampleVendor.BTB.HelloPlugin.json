@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "examplevendor.hello",
+  "name": "SDK Hello",
+  "version": "1.0.0",
+  "author": "Example Vendor",
+  "description": "Minimal menu and toolbar example, with a host-owned dialog.",
+  "apiVersion": 1,
+  "defaultEnabled": true,
+  "menu": {
+    "path": "Tools/SDK examples",
+    "pathOrder": 900,
+    "section": "Examples",
+    "sectionOrder": 100,
+    "order": 100,
+    "separatorBeforeSection": false,
+    "separatorBeforeMenu": false
+  }
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Placemark><name>Synthetic coordinate test</name>
+    <LineString><coordinates>25,61,100 25.1,61.1</coordinates></LineString>
+  </Placemark>
+</kml>
