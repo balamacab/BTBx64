@@ -26,3 +26,5 @@ R7: 38 new native object/SObject assertions, 262 prior scene binary regressions,
 R8: 38 native wall/catalog assertions; 300 prior scene binary regressions; 179 fresh example checks; 98 private overlay fixture checks. No Windows acceptance.
 
 R9: 42 native asset assertions; 338 prior scene binary regressions; 200 fresh example checks; 112 private overlay fixture checks. No Windows acceptance.
+
+R10: 50 native cloud assertions; 380 prior scene binary regressions; 225 fresh example checks; 126 private overlay fixture checks. No Windows acceptance.

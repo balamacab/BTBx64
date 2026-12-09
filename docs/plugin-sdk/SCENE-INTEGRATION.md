@@ -3,12 +3,12 @@
 ## Availability and boundaries
 
 The original R6 API v1 exposes registration and UI ownership only. The
-additive Scene API R9 candidate now exposes the read-only subset documented
+additive Scene API R10 candidate now exposes the read-only subset documented
 in [SCENE-API.md](SCENE-API.md). All descriptions of future writes below remain
 design guidance, not callable methods. The [proposal](SCENE-API-PROPOSAL.md)
 is not an implemented contract.
 
-| Domain | R9 public candidate access |
+| Domain | R10 public candidate access |
 | --- | --- |
 | Project / venue | Name, observed session and local frame |
 | Roads / nodes | Control-node snapshots, native centerline samples, configured line modes, Bezier control offsets, raw profile definitions, material spans, configured width/camber modifiers |
@@ -18,6 +18,7 @@ is not an implemented contract.
 | Objects / SObjects | Stored ordinary object instance transforms/flags, SObject metadata and path nodes; no resolved hierarchy or pieces |
 | Walls | Stored paths, flags, raw configured profiles and material spans |
 | XPack catalog | Loaded project package metadata, asset counts and typed individual entries; no file I/O |
+| Point clouds | Cached metadata and bounded CPU pages; no spatial queries or writes |
 | Other scene domains | Not exposed |
 | Edits, undo, export, rendering | Not exposed |
 

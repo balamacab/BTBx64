@@ -1,7 +1,7 @@
-# Native scene API — R9 development candidate
+# Native scene API — R10 development candidate
 
 Implemented and verified on native R19/R23 test fixtures. Requires the compatible
-Scene API R9 runtime candidate and the R6-derived plugin host. **Not yet an
+Scene API R10 runtime candidate and the R6-derived plugin host. **Not yet an
 advertised feature of the public v0.1.3 installer.** Windows full-editor
 acceptance is pending. The future transaction and full-scene proposal is not
 implemented.
@@ -73,6 +73,8 @@ if (context.TryGetService("btb.scene", 1, out service))
 | Walls | 1024 | Stored wall paths, flags and configured profiles (R8 addition) |
 | XPackCatalog | 2048 | Loaded project package metadata and asset counts (R8 addition) |
 | XPackAssets | 4096 | Individual loaded package asset entries (R9 addition) |
+| PointClouds | 8192 | Loaded cloud metadata and cached counters (R10 addition) |
+| PointCloudPoints | 16384 | Bounded CPU point page (R10 addition) |
 
 Default Include remains 1+2+4+8. Project is always included. RoadSplines, RoadControlPoints, RoadProfiles and RoadWidthCamber
 automatically include RoadNodes. Other flags not requested return empty
@@ -234,13 +236,42 @@ Counts-only captures still return empty Assets arrays. Each asset entry
 counts toward MaxRecords; null entries and oversized strings fail
 atomically. See [AssetReader](examples/AssetReader/).
 
+## Point cloud metadata and bounded pages (R10)
+
+Request PointClouds (8192) for loaded cloud metadata, native set IDs,
+source filenames, flags, category root availability and cached global
+counts. Counts are stored values, not independently recomputed. No point
+traversal is performed. Absent native data returns empty Clouds and null
+CloudState. Unrequested fields are empty/null.
+
+PointCloudPoints (16384) implies PointClouds and requests one category
+of one native cloud. Choose CloudIndex, CloudCategory (Road=1, Ground=2,
+Tree=4, Wall=8, Building=16, Other=32), nonnegative CloudOffset,
+CloudMaxPoints (1..100000, default 10000) and CloudMaxNodes (1..100000,
+default 100000). Output is detached native XYZ components (no extra
+CRS conversion), signal, ARGB color and raw native visual status.
+Traversal is CPU-only in stored octree order, parent list then children.
+Offsets index that order, not stable IDs or a spatial query. NextOffset
+and HasMore describe the current capture only; do not continue across
+cloud mutation. A valid end offset returns an empty page; beyond-end
+offset, missing root, invalid topology or nonfinite data fail atomically.
+Record budget counts each cloud and returned point plus project. Node
+budget independently bounds traversal; offsets skip native list lengths
+without copying skipped points. Reaching the traversal limit fails
+atomically rather than returning an ambiguous partial page. Deep offsets
+may therefore require a different query in future SDK revisions.
+Point data capability depends on audited native storage layout; check
+GetCapabilities at runtime. No import, export, editing, GPU, full-cloud
+copy, spatial index construction or visibility filtering. See
+[CloudReader](examples/CloudReader/).
+
 ## Unavailable capabilities
 
 Actual rendered mesh buffers, vertex normals/UVs, precise material properties,
-point clouds, resolved object hierarchies and SObject pieces, resolved wall meshes, asset geometry/dependencies, drivelines, cameras, export
-services, events, transactions, editing and undo/redo are not exposed by R9.
+point-cloud editing/spatial queries, resolved object hierarchies and SObject pieces, resolved wall meshes, asset geometry/dependencies, drivelines, cameras, export
+services, events, transactions, editing and undo/redo are not exposed by R10.
 See the separate [proposal](SCENE-API-PROPOSAL.md). Never compile against
 proposed signatures. No use of private native reflection by third-party
 plugins as a supported integration. The published SceneInspector demonstrates
 the implemented snapshot API; SplineReader is a reusable source-only helper,
-not a separately installable plugin. ControlPointReader, ProfileReader, WidthCamberReader, ObjectReader, WallCatalogReader and AssetReader are likewise helpers.
+not a separately installable plugin. ControlPointReader, ProfileReader, WidthCamberReader, ObjectReader, WallCatalogReader, AssetReader and CloudReader are likewise helpers.

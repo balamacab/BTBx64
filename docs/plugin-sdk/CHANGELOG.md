@@ -1,5 +1,13 @@
 # SDK development changelog
 
+## 2026-12-09 — Scene API R10 point cloud metadata and pages
+
+- PointClouds (8192): loaded cloud metadata, category availability and cached native counts, no traversal.
+- PointCloudPoints (16384): bounded CPU pages, stored XYZ, color, signal, raw status; independent point/record/node limits.
+- 50 new native assertions, 380 previous binary regressions, 225 fresh public example checks and 126 private overlay fixture checks passed.
+- 267 prior declarations retained; 49 additive; exact 316 reference/runtime declarations. Three plugins and eight helpers rebuilt from source.
+- Million-entry repeated-reference fixture is not a real LiDAR import benchmark. No stable cursor across mutation, spatial query or editing. No public runtime release. Windows acceptance pending.
+
 ## 2026-12-09 — Scene API R9 individual XPack assets
 
 - XPackAssets (4096): typed loaded object, SObject, material, texture and cross-section entries, stored identifiers and selected metadata.

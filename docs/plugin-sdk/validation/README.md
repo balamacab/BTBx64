@@ -108,3 +108,7 @@ syntax passed. 84 private overlay fixture checks. Windows acceptance pending.
 ## Scene API R9 candidate
 
 21 new native assertions per R19/R23, 169 prior binary regressions per core. Typed category and native path parity, duplicate occurrences, optional metadata, no lazy name mutation, detached data, counts-only compatibility, exact budget, null and oversized data checks. Exact 267 public declarations, 248 retained, 19 additive. Three plugins and seven helpers rebuilt from framework references only; 200 fresh host/native checks, manifest validation and shell/PowerShell syntax passed. 112 private overlay fixture checks. Windows acceptance pending.
+
+## Scene API R10 candidate
+
+25 new native assertions per R19/R23, 190 prior binary regressions per core. Metadata, class-specific bounded pages, native point parity, detachment, end/invalid offsets, point/node/record budgets, nonfinite and cyclic topology checks, million-entry repeated-reference late-offset page and unchanged storage. Not a real million-point import benchmark. Exact 316 public declarations, 267 retained, 49 additive. Three plugins and eight helpers rebuilt from framework references only; 225 fresh host/native checks, manifest validation and shell/PowerShell syntax passed. 126 private overlay fixture checks. Windows acceptance pending.
