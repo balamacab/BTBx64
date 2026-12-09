@@ -10,3 +10,5 @@ PASS KML invalid input rejected
 PASS KML invalid input rejected
 WARNING: The runtime version supported by this application is unavailable.
 Using default runtime: v4.0.30319
+
+R3 WIP (2026-12-09): 22 checks per R19/R23 fixture; native managed vertex size and offsets, synthetic packed buffers, both index widths, subset IDs, budget, invalid inputs and detachment. No live GPU capture; no new public capability. R2 contract unchanged.

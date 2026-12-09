@@ -1,5 +1,17 @@
 # SDK development changelog
 
+## 2026-12-09 — R3 mesh decoder development checkpoint
+
+- Internal detached CPU mesh decoding prototype: 84-byte vertex layout,
+  position, normal, blend, four UV pairs, tangent and binormal; 16/32-bit
+  triangle indices and raw subset attributes.
+- 44 checks passed across R19/R23 native type layout and synthetic buffer
+  fixtures, including budget and malformed input rejection. Compiled against
+  .NET 2.0 references; tests executed on Mono v4.
+- Live Direct3D acquisition, material mapping and Windows acceptance are not
+  validated. No new scene capability, API declaration or runtime release.
+  R2 remains the current verified source-only candidate contract.
+
 ## 2026-12-09 — Scene API R2 candidate
 
 - Public compile-only scene contract and additive service discovery.
