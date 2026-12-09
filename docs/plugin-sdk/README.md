@@ -3,7 +3,7 @@
 **Source-only SDK: create and compile plugins without proprietary BTB binaries.**
 
 This specification documents the implemented managed API v1 and R6 manifest
-format, and the implemented read-only Scene API R4 development candidate. The public v0.1.3 migration installer is not advertised as containing
+format, and the implemented read-only Scene API R5 development candidate. The public v0.1.3 migration installer is not advertised as containing
 this host; a compatible runtime must be supplied separately. R6 was tested in
 the laboratory; Windows interactive acceptance is pending.
 
@@ -13,7 +13,7 @@ the laboratory; Windows interactive acceptance is pending.
 | [API contract](API.md) | Exact CLR identity, signatures and lifecycle |
 | [JSON manifests](MANIFEST.md) | Default menus, metadata and user overrides |
 | [Schema](manifest.schema.json) | Machine-readable authoring schema |
-| [Implemented scene API](SCENE-API.md) | R1/R2/R4 native snapshot contract and usage |
+| [Implemented scene API](SCENE-API.md) | R1/R2/R4/R5 native snapshot contract and usage |
 | [Changelog](CHANGELOG.md) | Verified development increments |
 | [Scene integration](SCENE-INTEGRATION.md) | Technical geometry, imagery, roads, nodes, materials, objects and transactions |
 | [Proposed scene API](SCENE-API-PROPOSAL.md) | Future typed read/write service specification; not implemented |
@@ -25,6 +25,7 @@ the laboratory; Windows interactive acceptance is pending.
 | [Scene Inspector](examples/SceneInspector/) | Native read-only scene inspection |
 | [Spline reader](examples/SplineReader/) | Native spline sampling helper |
 | [Control point reader](examples/ControlPointReader/) | Native line modes and Bezier control offsets |
+| [Profile reader](examples/ProfileReader/) | Configured road shapes and material spans |
 | [Validation](validation/README.md) | Actual test evidence |
 
 Compile the API reference as its own assembly, then reference it from your

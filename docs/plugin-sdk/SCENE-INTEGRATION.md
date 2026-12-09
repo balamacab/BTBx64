@@ -3,15 +3,15 @@
 ## Availability and boundaries
 
 The original R6 API v1 exposes registration and UI ownership only. The
-additive Scene API R4 candidate now exposes the read-only subset documented
+additive Scene API R5 candidate now exposes the read-only subset documented
 in [SCENE-API.md](SCENE-API.md). All descriptions of future writes below remain
 design guidance, not callable methods. The [proposal](SCENE-API-PROPOSAL.md)
 is not an implemented contract.
 
-| Domain | R4 public candidate access |
+| Domain | R5 public candidate access |
 | --- | --- |
 | Project / venue | Name, observed session and local frame |
-| Roads / nodes | Control-node snapshots, native centerline samples, configured line modes and Bezier control offsets |
+| Roads / nodes | Control-node snapshots, native centerline samples, configured line modes, Bezier control offsets, raw profile definitions and material spans |
 | Terrain | Logical faces and shared anchors; no rendered buffers |
 | Materials | Primary/secondary references and blend weights |
 | Background imagery | Asset and plane corners; no raster import or CRS transform |

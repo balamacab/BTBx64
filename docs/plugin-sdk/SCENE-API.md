@@ -1,7 +1,7 @@
-# Native scene API — R4 development candidate
+# Native scene API — R5 development candidate
 
 Implemented and verified on native R19/R23 test fixtures. Requires the compatible
-Scene API R4 runtime candidate and the R6-derived plugin host. **Not yet an
+Scene API R5 runtime candidate and the R6-derived plugin host. **Not yet an
 advertised feature of the public v0.1.3 installer.** Windows full-editor
 acceptance is pending. The future transaction and full-scene proposal is not
 implemented.
@@ -66,14 +66,15 @@ if (context.TryGetService("btb.scene", 1, out service))
 | BackgroundImages | 8 | Asset path, visibility, native plane corners |
 | RoadSplines | 16 | Native centerline samples per segment (R2 addition) |
 | RoadControlPoints | 32 | Native configured line mode and Bezier entry/exit offsets (R4 addition) |
+| RoadProfiles | 64 | Configured surface modifiers, raw shape points and material spans (R5 addition) |
 
-Default Include remains 1+2+4+8. Project is always included. RoadSplines and RoadControlPoints
+Default Include remains 1+2+4+8. Project is always included. RoadSplines, RoadControlPoints and RoadProfiles
 automatically include RoadNodes. Other flags not requested return empty
 collections. Check Included to interpret results. GetCapabilities reports
 supported domains, not whether a project is currently available.
 
 MaxRecords defaults to 100000, valid range 1..1000000. Project, roads, nodes,
-unique anchors, areas, faces, backgrounds, spline segments, samples and each Bezier control pair count
+unique anchors, areas, faces, backgrounds, spline segments, samples, each Bezier control pair, profile modifier, active shape point and active material span count
 against the budget. This is not a byte budget or a streaming API. Capture can
 be slow on large scenes. Invalid flags/options, unavailable project, not-ready
 project, invalid coordinates/topology, budget failures and wrong thread return
@@ -129,13 +130,33 @@ line modes fail the capture without a partial snapshot. Can be combined with
 RoadSplines to compare the native samples. See the source-only
 [ControlPointReader helper](examples/ControlPointReader/).
 
+## Configured road profiles (R5)
+
+Request RoadProfiles explicitly after checking capability bit 64. Each road
+returns Profiles in native surface collection order. Each RoadProfileSnapshot
+has a capture-local ID, native surface collection index, native node index and
+native percentage field. These are raw native placement values, not computed
+arc length or a validated world-space position. SetsShape and SetsMaterial
+identify whether the corresponding definition is active. Inactive definitions
+return empty arrays; no inheritance or interpolation is resolved.
+
+Active shape points preserve the native four-component position (X/Y/Z/W),
+selection, grounding, grounded percentage and randomness. These are raw
+profile parameters: do not interpret them as world XYZ metres or infer units,
+normalization, width, or the meaning of W. Active material spans preserve
+native start/end indices, primary and secondary material path identifiers and
+blend mode. These are configured span endpoints, not validated indices into
+an inherited or rendered shape or a triangle/material map. The snapshot is
+detached. Missing active collections and nonfinite numeric data fail atomically.
+See [ProfileReader](examples/ProfileReader/) for an independent source helper.
+
 ## Unavailable capabilities
 
 Actual rendered mesh buffers, vertex normals/UVs, precise material properties,
 point clouds, objects/SObjects, walls, assets, drivelines, cameras, export
-services, events, transactions, editing and undo/redo are not exposed by R4.
+services, events, transactions, editing and undo/redo are not exposed by R5.
 See the separate [proposal](SCENE-API-PROPOSAL.md). Never compile against
 proposed signatures. No use of private native reflection by third-party
 plugins as a supported integration. The published SceneInspector demonstrates
 the implemented snapshot API; SplineReader is a reusable source-only helper,
-not a separately installable plugin. ControlPointReader is likewise a helper.
+not a separately installable plugin. ControlPointReader and ProfileReader are likewise helpers.

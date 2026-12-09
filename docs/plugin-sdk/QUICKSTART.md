@@ -61,9 +61,9 @@ Hello also contributes a toolbar button. Older hosts may require Tools to exist
 and ignore JSON. Test actual callbacks, location customization, enable/disable,
 restart and default restoration. See DEVELOPMENT.md for release checks.
 
-## Scene plugins (R4 candidate)
+## Scene plugins (R5 candidate)
 
 The build also produces the compile-only scene reference and SceneInspector
-package. Use a compatible R4 runtime; see SCENE-API.md. SplineReader and ControlPointReader are built
+package. Use a compatible R5 runtime; see SCENE-API.md. SplineReader, ControlPointReader and ProfileReader are built
 in build/helpers and are example helper code, not standalone plugins.
 Never install either reference-only assembly.

@@ -63,3 +63,17 @@ SceneInspector passed 21 native checks and ControlPointReader passed 47.
 All three manifests and eleven malformed cases validated. Shell and PowerShell
 build syntax passed. The private cumulative overlay passed 42 Linux PowerShell
 fixture checks (R6/R1/R2 to R4 on R19/R23), not Windows installation acceptance.
+
+## Scene API R5 candidate
+
+38 new assertions (19 per core), 184 prior binary regression assertions
+(92 per core). Native raw position/grounding/material parity, inactive and
+empty definitions, detached output, unchanged legacy capture, exact budget,
+nonfinite and missing data rejection, independent helper. 130 old declarations
+retained, 28 additive, exact 158 declaration reference/runtime parity.
+Not final rendered road sampling or Windows acceptance.
+
+All three public plugins and three helpers rebuilt with framework references
+only. Fresh examples passed 121 host/native fixture assertions on R19.
+Three manifests and eleven malformed cases, shell and PowerShell syntax passed.
+56 private overlay fixture assertions for R6/R1/R2/R4 to R5 on both cores.

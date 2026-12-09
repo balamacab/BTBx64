@@ -15,3 +15,6 @@ R3 WIP (2026-12-09): 22 checks per R19/R23 fixture; native managed vertex size a
 
 R4: R19/R23 each passed 47 native control point tests, 24 original spline tests, 21 original R1 tests. Configured Straight/Cardinal/Bezier, open/closed, native parity, independent cubic midpoint, detached offsets, budget/invalid data, source-only helper. Mono v4 execution with CLR2-targeted assemblies. No Windows or GPU mesh acceptance.
 R4 public source-only rebuild: three plugins, two helpers. Fresh examples: Hello/KML 10, SceneInspector 21, ControlPointReader 47 checks. Three manifests, eleven invalid cases; shell and PowerShell syntax passed. Private overlay 42 installer fixture assertions, no Windows acceptance.
+
+R5: 19 new native profile assertions per R19/R23; 92 original R1/R2/R4 binary regression assertions per core. Native configured data, not live mesh; CLR2-targeted code, Mono v4 execution.
+R5 source-only rebuild: 3 plugins, 3 helpers; fresh examples 121 checks. Three manifests and eleven invalid cases; shell and PowerShell syntax. 56 private overlay fixture checks.

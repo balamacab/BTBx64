@@ -1,5 +1,18 @@
 # SDK development changelog
 
+## 2026-12-09 — Scene API R5 configured road profiles
+
+- Additive RoadProfiles capability 64: ordered native surface modifiers,
+  raw shape points, grounding and randomness, and configured material spans.
+- 38 new R19/R23 assertions and 184 prior R1/R2/R4 binary regressions passed.
+  All 130 prior public declarations retained; 28 additive; exact parity
+  between 158 public reference and runtime declarations.
+- Raw definition access only: no resolved cross-section interpolation,
+  width/camber sampling, rendered geometry or triangle material mapping.
+- Three public plugins and three helpers rebuilt; fresh examples passed 121
+  checks. Private cumulative overlay passed 56 fixture checks.
+- No public runtime release; Windows acceptance pending.
+
 ## 2026-12-09 — Scene API R4 native road control points
 
 - Additive RoadControlPoints flag 32, typed configured line mode, detached
