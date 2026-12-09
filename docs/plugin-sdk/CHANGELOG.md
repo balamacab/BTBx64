@@ -1,5 +1,12 @@
 # SDK development changelog
 
+## 2026-12-09 — Scene API R11 stored race data
+
+- Cameras (32768), Drivelines (65536), StoredWaypoints (131072): camera configuration/path nodes, centerline/fastline/pitlane paths, selected settings, stored placements and waypoint subset.
+- 42 new native assertions, 430 previous binary regressions, 246 fresh public example checks and 140 private overlay fixture checks passed.
+- 316 prior declarations retained; 73 additive; exact 389 reference/runtime declarations. Three plugins and nine helpers rebuilt from source.
+- No AIW generation, complete connectivity, timing gates, corridor widths or public runtime release. Windows acceptance pending.
+
 ## 2026-12-09 — Scene API R10 point cloud metadata and pages
 
 - PointClouds (8192): loaded cloud metadata, category availability and cached native counts, no traversal.

@@ -1,11 +1,11 @@
-// Public source-only scene contract, read-only revision 10.
+// Public source-only scene contract, read-only revision 11.
 // Compile as unsigned GamingFer.BTB.Scene.dll v0.0.0.0, x64 CLR2.
 // No native BTB types cross this contract. DTOs are detached, caller-owned.
 using System;
 using System.Reflection;
 [assembly:AssemblyVersion("0.0.0.0")]
 namespace GamingFer.BTB.Scene {
- [Flags] public enum SceneCapabilities {None=0,Project=1,RoadNodes=2,LogicalTerrain=4,BackgroundImages=8,RoadSplines=16,RoadControlPoints=32,RoadProfiles=64,RoadWidthCamber=128,Objects=256,SObjects=512,Walls=1024,XPackCatalog=2048,XPackAssets=4096,PointClouds=8192,PointCloudPoints=16384}
+ [Flags] public enum SceneCapabilities {None=0,Project=1,RoadNodes=2,LogicalTerrain=4,BackgroundImages=8,RoadSplines=16,RoadControlPoints=32,RoadProfiles=64,RoadWidthCamber=128,Objects=256,SObjects=512,Walls=1024,XPackCatalog=2048,XPackAssets=4096,PointClouds=8192,PointCloudPoints=16384,Cameras=32768,Drivelines=65536,StoredWaypoints=131072}
  // Native configured line type; sampling semantics remain those of the host.
  public enum RoadLineMode {Unspecified=0,Straight=1,Bezier=2,Cardinal=3}
  public enum SceneStatus {Ok=0,NoProject=1,NotReady=2,LimitExceeded=3,InvalidData=4,WrongThread=5,Unavailable=6}
@@ -41,6 +41,8 @@ namespace GamingFer.BTB.Scene {
   public PointCloudState CloudState;
   public PointCloudSnapshot[] Clouds;
   public PointCloudPage CloudPage;
+  public CameraSnapshot[] Cameras;
+  public DrivelineSnapshot Driveline;
  }
  public sealed class RoadSnapshot {
   public string Id,Name;public bool Driveable,Visible,Closed,RequiresRecalculation;
@@ -177,6 +179,35 @@ namespace GamingFer.BTB.Scene {
   public bool HasMore;
   public int VisitedNodes;
   public CloudPointSnapshot[] Points;
+ }
+ public sealed class CameraSnapshot {
+  public string Id,Name;
+  public int NativeIndex,NativeType,NativeGroup;
+  public bool Selected,MovesAlongPath,AlternativeActivationLocation,ClosedPath;
+  public Vec3 Position,Direction,ActivationLocation,TrackingPositionOffset;
+  public float ActivationRadius,MovementRate,TrackingRate,Roll,FovX,FovY,ClipX,ClipY,LODMultiplier,MipmapLODBias;
+  public NodeSnapshot[] Path;
+ }
+ public sealed class DrivelinePathSnapshot {
+  public bool Closed;
+  public NodeSnapshot[] Nodes;
+ }
+ public sealed class DrivelinePlacementSnapshot {
+  public Vec3 Position;
+  public float NativeYaw;
+ }
+ public struct StoredWaypointSnapshot {
+  public int NativeIndex,BranchId,Bitfields;
+  public Vec3 Position,Normal,Perpendicular,Direction;
+  public float NativePath,NativeGalpha,DistanceFromStartFinish;
+ }
+ public sealed class DrivelineSnapshot {
+  public int NumberOfTeams,CarsPerTeam,CachedTotalCars,GridColumns,TeleportColumns;
+  public float FastlineWidth,FastlineDarkness,GridSpacing,GridStagger,TeleportSpacing,TeleportStagger;
+  public DrivelinePathSnapshot Centerline,Fastline,Pitlane;
+  public DrivelinePlacementSnapshot[] Grid,Garage,Pitstop,Teleport,Auxiliary;
+  public StoredWaypointSnapshot[] Waypoints;
+  public bool WaypointStoragePresent;
  }
  public interface ISceneV1 {
   SceneCapabilities GetCapabilities();

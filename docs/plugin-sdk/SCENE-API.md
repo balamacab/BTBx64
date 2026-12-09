@@ -1,7 +1,7 @@
-# Native scene API — R10 development candidate
+# Native scene API — R11 development candidate
 
 Implemented and verified on native R19/R23 test fixtures. Requires the compatible
-Scene API R10 runtime candidate and the R6-derived plugin host. **Not yet an
+Scene API R11 runtime candidate and the R6-derived plugin host. **Not yet an
 advertised feature of the public v0.1.3 installer.** Windows full-editor
 acceptance is pending. The future transaction and full-scene proposal is not
 implemented.
@@ -75,6 +75,9 @@ if (context.TryGetService("btb.scene", 1, out service))
 | XPackAssets | 4096 | Individual loaded package asset entries (R9 addition) |
 | PointClouds | 8192 | Loaded cloud metadata and cached counters (R10 addition) |
 | PointCloudPoints | 16384 | Bounded CPU point page (R10 addition) |
+| Cameras | 32768 | Stored camera configuration and movement paths (R11 addition) |
+| Drivelines | 65536 | Stored race paths, placement arrays and selected configuration (R11 addition) |
+| StoredWaypoints | 131072 | Existing native waypoint buffer subset (R11 addition) |
 
 Default Include remains 1+2+4+8. Project is always included. RoadSplines, RoadControlPoints, RoadProfiles and RoadWidthCamber
 automatically include RoadNodes. Other flags not requested return empty
@@ -265,13 +268,40 @@ GetCapabilities at runtime. No import, export, editing, GPU, full-cloud
 copy, spatial index construction or visibility filtering. See
 [CloudReader](examples/CloudReader/).
 
+## Cameras and race data (R11)
+
+Cameras (32768) returns detached stored camera configuration, native
+type/group integers, direction, activation and tracking settings, FOV,
+clip planes, LOD, movement path and selection. The native Position getter
+returns the first path node for a moving camera, not a time-evaluated
+position. An empty moving path is invalid. FOV, roll, rates and all
+other native scalar values are preserved as stored; no unit conversion
+or camera projection is inferred.
+
+Drivelines (65536) returns stored centerline, fastline and pitlane paths,
+configured grid/team settings, cached total cars, and existing grid,
+garage, pitstop, teleport and auxiliary placement arrays. Missing paths
+are null; missing placement arrays are empty. No road or path interpolation,
+yaw conversion, length calculation or placement generation is performed.
+
+StoredWaypoints (131072) implies Drivelines. It copies existing native
+waypoint position, normal, perpendicular/direction vectors, branch ID,
+bitfields, path, galpha and distance fields. WaypointStoragePresent
+indicates a non-null native list, not freshness or export validity.
+No AIW generation or export is triggered. Timing gates, corridor widths,
+waypoint links, transforms, pacenotes and complete AIW semantics remain
+unavailable. Each camera, path, path node, driveline, placement and returned
+waypoint counts against MaxRecords. Missing optional collections return
+empty/null; invalid entries or nonfinite values fail atomically. See
+[RaceDataReader](examples/RaceDataReader/).
+
 ## Unavailable capabilities
 
 Actual rendered mesh buffers, vertex normals/UVs, precise material properties,
-point-cloud editing/spatial queries, resolved object hierarchies and SObject pieces, resolved wall meshes, asset geometry/dependencies, drivelines, cameras, export
-services, events, transactions, editing and undo/redo are not exposed by R10.
+point-cloud editing/spatial queries, resolved object hierarchies and SObject pieces, resolved wall meshes, asset geometry/dependencies, resolved race geometry, timing gates, waypoint connectivity, export
+services, events, transactions, editing and undo/redo are not exposed by R11.
 See the separate [proposal](SCENE-API-PROPOSAL.md). Never compile against
 proposed signatures. No use of private native reflection by third-party
 plugins as a supported integration. The published SceneInspector demonstrates
 the implemented snapshot API; SplineReader is a reusable source-only helper,
-not a separately installable plugin. ControlPointReader, ProfileReader, WidthCamberReader, ObjectReader, WallCatalogReader, AssetReader and CloudReader are likewise helpers.
+not a separately installable plugin. ControlPointReader, ProfileReader, WidthCamberReader, ObjectReader, WallCatalogReader, AssetReader, CloudReader and RaceDataReader are likewise helpers.

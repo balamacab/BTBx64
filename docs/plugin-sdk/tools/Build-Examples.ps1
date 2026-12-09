@@ -59,4 +59,6 @@ if($LASTEXITCODE -ne 0){throw 'WallCatalogReader compilation failed'}
 if($LASTEXITCODE -ne 0){throw 'AssetReader compilation failed'}
 & $Compiler @flags "/reference:$scene" "/out:$helpers/CloudReader.dll" "$sdk\examples\CloudReader\CloudReader.cs"
 if($LASTEXITCODE -ne 0){throw 'CloudReader compilation failed'}
+& $Compiler @flags "/reference:$scene" "/out:$helpers/RaceDataReader.dll" "$sdk\examples\RaceDataReader\RaceDataReader.cs"
+if($LASTEXITCODE -ne 0){throw 'RaceDataReader compilation failed'}
 Write-Host 'Distribute packages only. NEVER deploy either reference-only assembly.'
