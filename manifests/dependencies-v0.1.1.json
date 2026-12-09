@@ -1,0 +1,337 @@
+{
+  "release": "v0.1.1",
+  "build": "R19 Full Installer",
+  "previous_release": "v0.1.0",
+  "status": "R19 unchanged; fresh installation supported; native Windows first-launch validation pending",
+  "dependencies": [
+    {
+      "name": "Blender",
+      "version": "5.3.0",
+      "arch": "Windows x64",
+      "distribution": "portable official ZIP, download during setup",
+      "url": "https://download.blender.org/release/Blender5.3/blender-5.3.0-windows-x64.zip",
+      "sha256": "3ac567a63d59d9934f7b9213bfb27ba05760e1fb366f8f55c381573ec3eabfa8",
+      "install": "RBR/Blender",
+      "setup": "RBR/Setup-RBR.ps1",
+      "consumers": [
+        "Native RBR export",
+        "Aerial Raster portable Python 3.13"
+      ],
+      "license": "GPL; downloaded from publisher, not redistributed",
+      "verification": "official archive SHA256 verified; runtime integrity inventory and version/bootstrap smoke test on setup; Windows run pending"
+    },
+    {
+      "name": "RBR Track Exporter",
+      "version": "1.0.0-rc.6",
+      "arch": "Windows x64",
+      "distribution": "portable official ZIP, download during setup",
+      "url": "https://github.com/RichardBurnsRally/blender-track-exporter/releases/download/v1.0.0-rc.6/rbr_track_exporter-1.0.0-rc.6-windows_x64.zip",
+      "sha256": "766490a94e26bec9a15854b397bd8350a08666ea7b61944ea9f03b1ca9b6cbcf",
+      "install": "RBR/Addons/rbr_track_exporter",
+      "setup": "RBR/Setup-RBR.ps1",
+      "consumers": [
+        "Native RBR export"
+      ],
+      "license": "GPL-3.0-or-later addon; publisher native core separate licensing; downloaded, not redistributed",
+      "verification": "official archive SHA256 verified; runtime integrity inventory and version/bootstrap smoke test on setup; Windows run pending"
+    },
+    {
+      "name": "Gmsh",
+      "version": "4.15.2",
+      "arch": "Windows x64",
+      "distribution": "portable official ZIP, download during setup",
+      "url": "https://gmsh.info/bin/Windows/gmsh-4.15.2-Windows64.zip",
+      "sha256": "a8208b56aedee3434907a893e303422acacd9003140766e09f2abbc664ba7157",
+      "install": "Gmsh/gmsh-4.15.2-Windows64/gmsh.exe",
+      "setup": "Setup-Gmsh.ps1",
+      "consumers": [
+        "Generate Surface Mesh",
+        "Mesh Fill",
+        "Terrain extension"
+      ],
+      "license": "GPL; downloaded, not redistributed",
+      "verification": "Publisher checksum and ZIP layout previously verified, Linux CLI mesh regression passed; Windows setup checks archive, executable and version"
+    },
+    {
+      "name": "XPacker",
+      "version": "0.4.0.0, GamingFer AMD64 compatibility port",
+      "arch": "AMD64",
+      "distribution": "included upgrade binary for existing compatible BTB installation",
+      "sha256": "f4480b0791a13ae5d5e9e058b3965492e997c425f40157a5d27d918c841b883d",
+      "install": "BTBXPacker.exe",
+      "setup": "installer",
+      "consumers": [
+        "XPack import/export"
+      ],
+      "license": "existing BTB installation terms; no standalone original installation supplied",
+      "verification": "Exact retained ContinuousUV tested BTBXPacker build; Windows GUI pending"
+    },
+    {
+      "name": "LASzip",
+      "version": "3.4.4",
+      "arch": "Windows x64 embedded native code",
+      "distribution": "statically embedded in topography worker",
+      "url": "https://github.com/LASzip/LASzip/tree/3.4.4",
+      "sha256": "6d034bf3a400f81317a5dbad59d1b7ce82d971e887ca22d15813b914f0a5c281",
+      "hash_scope": "upstream source archive",
+      "install": "GamingFer.BTB.Topography.dll",
+      "setup": "installer",
+      "consumers": [
+        "LAS/LAZ import"
+      ],
+      "license": "Apache-2.0, included LASzip-LICENSE.txt",
+      "verification": "inherited importer tests, no separate runtime"
+    },
+    {
+      "name": "Pillow",
+      "version": "13.0.0 cp313 win_amd64",
+      "arch": "Windows x64",
+      "distribution": "embedded wheel in Aerial.py",
+      "url": "https://pypi.org/project/pillow/13.0.0/",
+      "sha256": "9dda0788a9932776a75d8bcc020076edc308ce2508b51f6739a45e3158b3fc42",
+      "hash_scope": "wheel",
+      "install": "RBR/Aerial.py (embedded wheel)",
+      "setup": "Aerial worker provisions local runtime",
+      "consumers": [
+        "Aerial Raster decoding"
+      ],
+      "license": "Pillow wheel includes license notices",
+      "verification": "inherited wheel/runtime and CUDA/CPU tests; Windows full run pending"
+    },
+    {
+      "name": "CUDA / NVIDIA driver",
+      "version": "CUDA 12.4 build/PTX target; compatible installed driver required",
+      "arch": "Windows x64",
+      "distribution": "driver is system prerequisite, not installed by BTB",
+      "url": "https://www.nvidia.com/Download/index.aspx",
+      "sha256": null,
+      "install": "system driver; embedded or shipped BTB workers",
+      "setup": "vendor driver; CPU fallback where implemented",
+      "consumers": [
+        "CUDA terrain/cloud/roadside/aerial tools"
+      ],
+      "license": "NVIDIA terms",
+      "verification": "Topography batch worker built with CUDA 12.4.131 PTX compute_50, CPU fallback verified offline on M620; actual Windows driver/RTX performance pending"
+    },
+    {
+      "name": "DXVK",
+      "version": "3.2",
+      "arch": "Windows x64",
+      "distribution": "official AMD64 d3d9.dll bundled; checked-by-default optional activation",
+      "url": "https://github.com/doitsujin/dxvk/releases/download/v3.2/dxvk-3.2.tar.gz",
+      "sha256": "17449ed21602377971289eb2984750699825ac1bac3bbfa2426b2bba0f355692",
+      "install": "DXVK/d3d9.dll; optionally BTB root d3d9.dll",
+      "setup": "Set-BTB-Vulkan.ps1; native D3D9 device probe before activation",
+      "consumers": [
+        "optional Vulkan translation"
+      ],
+      "license": "zlib/libpng; DXVK/LICENSE.txt",
+      "verification": "publisher digest and AMD64 DLL verified; target Windows device probe and full GUI pending",
+      "hash_scope": "official archive",
+      "dll_sha256": "d96bbb820d63b6a6eda58631136f16165776b2d2d6271da3f519825b27130b9d"
+    },
+    {
+      "name": "Windows system prerequisites",
+      "version": "Windows x64; PowerShell 5.1+; .NET 4.6.2+ and CLR v2/.NET 3.5 or existing v4 startup configuration",
+      "arch": "AMD64",
+      "distribution": "Windows components, not bundled",
+      "url": "https://learn.microsoft.com/dotnet/framework/install/dotnet-35-windows",
+      "sha256": null,
+      "setup": "Check-System.ps1; DISM NetFx3 feature if needed and selected",
+      "license": "Microsoft Windows terms",
+      "install": "Windows optional feature",
+      "consumers": [
+        "BTB",
+        "installer"
+      ],
+      "verification": "script checks registry/runtime; Windows execution pending"
+    },
+    {
+      "name": "GamingFer GraphicsProbe",
+      "version": "alpha.6 AMD64",
+      "arch": "AMD64",
+      "distribution": "bundled native helper",
+      "sha256": "721760d4a30cb914020fe402f5beb5da62d2b8e299afd3c12b3c23a7767beb46",
+      "install": "DXVK/GraphicsProbe.exe",
+      "setup": "installer",
+      "consumers": [
+        "DXVK validation",
+        "CUDA driver check"
+      ],
+      "license": "GamingFer helper",
+      "verification": "cross-compiled PE32+; target device tests pending"
+    },
+    {
+      "name": "GamingFer BTBKartPhysics",
+      "version": "R6 accepted native solver",
+      "arch": "AMD64",
+      "distribution": "bundled",
+      "sha256": "8343cf3fe13cf44004e0682c869286952fc1acb9b356c4edc29035940a4d6c07",
+      "install": "BTBKartPhysics.dll",
+      "consumers": [
+        "FASTEST optimizer"
+      ],
+      "license": "GamingFer component",
+      "verification": "Exact accepted R6 native binary; no rebuild"
+    },
+    {
+      "name": "libigl + Eigen",
+      "version": "2.6.0 / 3.4.0",
+      "distribution": "header-only compiled into GamingFerTerrainNormals.dll; no separate runtime installation",
+      "license": "MPL-2.0 and applicable Eigen notices; EIGEN_MPL2_ONLY enabled",
+      "source": "TerrainNormalsSource.zip",
+      "consumers": [
+        "Terrain normals CPU backend"
+      ],
+      "source_sha256": "3d168136b21d8d0546308547db547c3aa5755df744aa8f268fdaa9d2cff5b47c"
+    },
+    {
+      "name": "SharpZipLib",
+      "version": "0.85.5.452",
+      "sha256": "0c4b7aed91eb9cfd779597a6b172695f3ba76f7ea901420217b346d8beaadf00",
+      "source": "https://github.com/icsharpcode/SharpZipLib/tree/0.85.5.452",
+      "source_commit": "5d725ae8d37fcf92f7ffc94c72f34066ee4926cf",
+      "license": "GPL with linking exception; source archive and notice provided",
+      "distribution": "bundled exact existing tested runtime"
+    },
+    {
+      "name": "SharpDX",
+      "version": "2.4.0.0",
+      "sha256": "953c5883e5df44b85d850c622905651afa7a9b08167a4efa92f6c35099c6b916",
+      "direct3d9_sha256": "a80fba1c8e2262f2c8046362bca97ba7ce594f2af9fa4b6be7c59c8d8c0c9fcc",
+      "license": "MIT",
+      "distribution": "bundled exact prior port dependencies"
+    },
+    {
+      "name": "GeoTIFF bridge",
+      "sha256": "1eec0e6365f82831407552a0c9ae418badf4f6f4dfa2eef88314f895567d70bf",
+      "distribution": "bundled unchanged legacy helper referenced by BTB",
+      "license": "libtiff/zlib notices included"
+    },
+    {
+      "name": "DirectX End-User Runtimes June 2010",
+      "url": "https://download.microsoft.com/download/8/4/A/84A35BF1-DAFE-4AE8-82AF-AD2AE20B6B14/directx_Jun2010_redist.exe",
+      "sha256": "053f76dcbb28802e23341b6a787e3b0791c0fa5c8d4d011b1044172dbf89c73b",
+      "distribution": "official download on demand, verified SHA256",
+      "setup": "Setup-DirectX.ps1"
+    },
+    {
+      "name": "Starter XPacks",
+      "distribution": "original minimal GamingFer placeholders, preserve existing libraries",
+      "files": {
+        "Default.zip": "a73e84fb778d2b2faf210b5b7d7435ef7cb212d80805ef82d2f276f578242dc7",
+        "Common.zip": "9f82e6ebc6e692465c9f37615864ae97464a9031717b01334a5ef5b5c997a6cf"
+      }
+    }
+  ],
+  "payload_sha256": {
+    "Aerial.py": "f62110fb476c9d51b1bdd1d901374070c5f74849bb0e8250bf3f181e9096c80d",
+    "BTBKartPhysics.dll": "8343cf3fe13cf44004e0682c869286952fc1acb9b356c4edc29035940a4d6c07",
+    "BTBRoadsideCuda.exe": "700a1a3b396ecc196ed82b563da2825ce0292b7f782ac61eeba5c43936d8bbf3",
+    "BTBVisibility.exe": "3b107b58fa211284ad523b929a39fa1361a86452d571a26163d478fcbc875eee",
+    "BTBVisibility.ptx": "6a4006c4e4ec9f1800103c009870a31b525acbe0748d302bf7d115fc2722ee90",
+    "BTBXPacker.exe": "f4480b0791a13ae5d5e9e058b3965492e997c425f40157a5d27d918c841b883d",
+    "BobsBits.dll": "2ee134571d4d87f2dca5f9ec7b63f1ed8cad40e844fb18e0cb925485392c5006",
+    "BobsTrackBuilder.exe": "b26d697004b9cf5acf089681397b5c188ac74a213379a865b1d002faf3f38986",
+    "CHANGELOG.md": "b71d6d78b5ef2fe6723198b60f08bb80b454272c5953478f1eefbf63be7e76c8",
+    "Check-System.ps1": "8841b67deeeed8610a8f091fdf537c9ee3b3eacfc54ec147021e552c9046b4a0",
+    "DXVK/GraphicsProbe.exe": "721760d4a30cb914020fe402f5beb5da62d2b8e299afd3c12b3c23a7767beb46",
+    "DXVK/LICENSE.txt": "a5cb1a6ded7d2d7e92d550ba28edd21be2d1d4044662b399887351023e30ce64",
+    "DXVK/d3d9.dll": "d96bbb820d63b6a6eda58631136f16165776b2d2d6271da3f519825b27130b9d",
+    "EnableExporter.py": "b967b007436452ebaf6dc9659337286a4bc7712749acca18233e6dffe324af22",
+    "GamingFer.BTB.AdditionalLines.dll": "5ecb7518a321d82b062eecd2ac9623e6d4f00c9ebe52f519b900140da111a16a",
+    "GamingFer.BTB.Aerial.dll": "38e54bb542ae7c87b11b675142d3051e6f260a074770ccb93185d53668c60b11",
+    "GamingFer.BTB.BackgroundControls.dll": "31e8af9e0a966b31b8f2099d09683ec3b65427763ef2c132ca3787b67f77098d",
+    "GamingFer.BTB.BatchDelete.dll": "5511d43d430f641c9fa262762746ec3322a0601e4633d7d189c24cc8017b543e",
+    "GamingFer.BTB.BatchObjects.dll": "b7191cdb40ff327c9b3319de3318a179b0e0663b5ee3b72da1cd9e96c324f08a",
+    "GamingFer.BTB.CollisionCorridors.dll": "f5958be504df35be1b5fd9c44b4f3c0d2fade3de41549883f85a76a87e098fba",
+    "GamingFer.BTB.CutBridge.dll": "1e268b9513e6eafb2ca595348a47a5ab63e1de981bfdec6dcc71853aafe2c33d",
+    "GamingFer.BTB.DriveTiming.dll": "70becfaa7cabd5205cf58e553cf838f5441eabf80cc029ba617650d8bfd6afc6",
+    "GamingFer.BTB.DrivelineEdit.dll": "d63204b21c31cafd22b0740004acdaf7415f916da3e430bd1520dd740ab86226",
+    "GamingFer.BTB.FastSelection.dll": "c4807094d2f3329cff1a5eaa760b173c4d64e8ac08436b0766e0fbbc75b5dd0e",
+    "GamingFer.BTB.Fastline.dll": "93f80e2c1f28f9b7132753f3349d0bac9fdb3b10ca806c66fc46d11952335f2b",
+    "GamingFer.BTB.GeoTIFF.dll": "1eec0e6365f82831407552a0c9ae418badf4f6f4dfa2eef88314f895567d70bf",
+    "GamingFer.BTB.Lasso.dll": "6aaa4a6036d184b83f992011c44bdd910006ea532a122e27c5ca004b50004c0b",
+    "GamingFer.BTB.LongitudinalFit.dll": "3f3042695352c9e48630c817f58ddfdfbf3713abf9f00f09b5cd0f98ae8160ef",
+    "GamingFer.BTB.NativeRbr.dll": "0c8499df3b755c512834f71db2761e92c5861b45cfe982b075db4863bf1b8561",
+    "GamingFer.BTB.PackedSave.dll": "9c2be9ecc8e14f519939be9e47103707efe364326800ca8201e67457c7ff7125",
+    "GamingFer.BTB.PitExtensions.UI.dll": "70fe7b040db032de5037803e45e1273d51ea6a4dd1f2b244d082e8b065325474",
+    "GamingFer.BTB.PitExtensions.dll": "5b4f5bca4736a916471a55639e1cdf1b570bf8ef4a79025baa778476f798c9bc",
+    "GamingFer.BTB.RbrSpecular.dll": "a74aa32ed49c209366af612276b5550a98e6031a18c57bccb1d5597bd6e7ff57",
+    "GamingFer.BTB.Roadside.dll": "b5d19baa9af38521333067689c7eb2e810b76391cf3a12ff8352067a8555685c",
+    "GamingFer.BTB.SObjectEdit.dll": "2d31d8b90340bce41ad5d823fe888d9d9fd91e730cc48e84b3ae5c1c69448546",
+    "GamingFer.BTB.SObjectSpacing.dll": "581024d822bc1d1dd89791f70e9a8c0a02f72a6a0200e1fd5e1dda4160c696e1",
+    "GamingFer.BTB.SectionalScale.Integration.dll": "13d4d8902a25d94ef401b895a9093675634f1fc3843e915210ae3bbaa6d43a4c",
+    "GamingFer.BTB.SectionalScale.UI.dll": "af0ae1b3069cd55e01315c4ac2b54abde84209e07a08917ff36a2846c6cda71f",
+    "GamingFer.BTB.SectionalScale.dll": "f42d0f5dcaf1c57e6ef81a1f61a81efc6929b233237158cc8a5e7a2990705ab1",
+    "GamingFer.BTB.TerrainNormals.dll": "c33316ce35c50bcbbe72aff3337ca630dd59df9b446254b06ea2dec7a6639dae",
+    "GamingFer.BTB.TerrainPrimaryUV.dll": "1bfb092f75df43bc2b7ccfd9e1aacd169d32476397cbeee15d7127860ba00347",
+    "GamingFer.BTB.Topography.dll": "92e054e9dae57a2d676f409e553228b837459b0e5419abf7ff2d5a70c75c4d33",
+    "GamingFer.BTB.Version.json": "302acc239ed6557d18cb8cb7a8b6748e4fc30b682dd272085f766eb85512a807",
+    "GamingFer.BTB.Visibility.dll": "4a15cb28023f379bd52e5512ecbd6ef7dfeaa083e39ab4b8489bd2fc0cd9a8a8",
+    "GamingFer.MDX64.dll": "f430a08c1da18b0dcb1dc4df37a5c08526c2fb0ff292f5acfe2b53d89712255b",
+    "GamingFer.RBR.Native.py": "929666c361ea0c178d55ec7a5376bc3cb31d101123ef68b4b135e4cad3ec12ea",
+    "GamingFerTerrainNormals.dll": "f6701efe0e197ca639078672b39fd56bfe8cab129b6cb1e2df7c0d9f022667b2",
+    "ICSharpCode.SharpZipLib.dll": "0c4b7aed91eb9cfd779597a6b172695f3ba76f7ea901420217b346d8beaadf00",
+    "LASzip-LICENSE.txt": "371a9dfaceb32b04a29c73cbdb4e8ed5cee40af1858fa898de81d8f40678dd27",
+    "LICENSE-libtiff.md": "0e27c2382d7b8147972bbb746e04059a1152c8d0fda9d03ef1399d1a433c4ade",
+    "LICENSE-zlib.txt": "845efc77857d485d91fb3e0b884aaa929368c717ae8186b66fe1ed2495753243",
+    "README.txt": "b0ce9fa3a1941ac9b663426a040c8b5d540026fbfe89bb0aef6a07847e5ae0fb",
+    "Runtime-Hashes.json": "3768be7896545ddd91f1055576dee573dcef424bf1fbad2725d99ac40ad41a70",
+    "Set-BTB-Vulkan.ps1": "5e85b72fe0828438a432fb6b1dc24a54ebf6e50c89274c373d76a85ed33b76ab",
+    "Setup-Dependencies.ps1": "8494f07f31dfed355db52bad8b64a1194304d1d6d9769ae7e48654beddd14fbf",
+    "Setup-DirectX.ps1": "46b6a1c295b789e17630b5202152c979f1413fe872e709d74e8a7d5e0e683a99",
+    "Setup-Gmsh.ps1": "5a4c61fac962a054f73c512985d679c10cbad5eee3b94e770f92bc56d56265ef",
+    "Setup-RBR.ps1": "f955f22573aa8e6d35f54226e92103dfcf4425e033264de74f94f8d8e9ea8928",
+    "SharpDX-LICENSE.txt": "ed6e2ed433cc7006268284316ae05c40ec7350903c2cc67ffe8db6cdfca887ca",
+    "SharpDX.Direct3D9.dll": "a80fba1c8e2262f2c8046362bca97ba7ce594f2af9fa4b6be7c59c8d8c0c9fcc",
+    "SharpDX.dll": "953c5883e5df44b85d850c622905651afa7a9b08167a4efa92f6c35099c6b916",
+    "SharpZipLib-LICENSE.txt": "204d8eff92f95aac4df6c8122bc1505f468f3a901e5a4cc08940e0ede1938994",
+    "Verify-BTB-Version.ps1": "dbe1435a473861a144fe95604e0b7ac8d5109dd0726f873b6d65db98a425eea4",
+    "XPacks/Common.zip": "9f82e6ebc6e692465c9f37615864ae97464a9031717b01334a5ef5b5c997a6cf",
+    "XPacks/Default.zip": "a73e84fb778d2b2faf210b5b7d7435ef7cb212d80805ef82d2f276f578242dc7"
+  },
+  "managed_components": {
+    "BTBKartPhysics.dll": "8343cf3fe13cf44004e0682c869286952fc1acb9b356c4edc29035940a4d6c07",
+    "BTBRoadsideCuda.exe": "700a1a3b396ecc196ed82b563da2825ce0292b7f782ac61eeba5c43936d8bbf3",
+    "BTBVisibility.exe": "3b107b58fa211284ad523b929a39fa1361a86452d571a26163d478fcbc875eee",
+    "BTBXPacker.exe": "f4480b0791a13ae5d5e9e058b3965492e997c425f40157a5d27d918c841b883d",
+    "BobsBits.dll": "2ee134571d4d87f2dca5f9ec7b63f1ed8cad40e844fb18e0cb925485392c5006",
+    "BobsTrackBuilder.exe": "b26d697004b9cf5acf089681397b5c188ac74a213379a865b1d002faf3f38986",
+    "GamingFer.BTB.AdditionalLines.dll": "5ecb7518a321d82b062eecd2ac9623e6d4f00c9ebe52f519b900140da111a16a",
+    "GamingFer.BTB.Aerial.dll": "38e54bb542ae7c87b11b675142d3051e6f260a074770ccb93185d53668c60b11",
+    "GamingFer.BTB.BackgroundControls.dll": "31e8af9e0a966b31b8f2099d09683ec3b65427763ef2c132ca3787b67f77098d",
+    "GamingFer.BTB.BatchDelete.dll": "5511d43d430f641c9fa262762746ec3322a0601e4633d7d189c24cc8017b543e",
+    "GamingFer.BTB.BatchObjects.dll": "b7191cdb40ff327c9b3319de3318a179b0e0663b5ee3b72da1cd9e96c324f08a",
+    "GamingFer.BTB.CollisionCorridors.dll": "f5958be504df35be1b5fd9c44b4f3c0d2fade3de41549883f85a76a87e098fba",
+    "GamingFer.BTB.CutBridge.dll": "1e268b9513e6eafb2ca595348a47a5ab63e1de981bfdec6dcc71853aafe2c33d",
+    "GamingFer.BTB.DriveTiming.dll": "70becfaa7cabd5205cf58e553cf838f5441eabf80cc029ba617650d8bfd6afc6",
+    "GamingFer.BTB.DrivelineEdit.dll": "d63204b21c31cafd22b0740004acdaf7415f916da3e430bd1520dd740ab86226",
+    "GamingFer.BTB.FastSelection.dll": "c4807094d2f3329cff1a5eaa760b173c4d64e8ac08436b0766e0fbbc75b5dd0e",
+    "GamingFer.BTB.Fastline.dll": "93f80e2c1f28f9b7132753f3349d0bac9fdb3b10ca806c66fc46d11952335f2b",
+    "GamingFer.BTB.Lasso.dll": "6aaa4a6036d184b83f992011c44bdd910006ea532a122e27c5ca004b50004c0b",
+    "GamingFer.BTB.LongitudinalFit.dll": "3f3042695352c9e48630c817f58ddfdfbf3713abf9f00f09b5cd0f98ae8160ef",
+    "GamingFer.BTB.NativeRbr.dll": "0c8499df3b755c512834f71db2761e92c5861b45cfe982b075db4863bf1b8561",
+    "GamingFer.BTB.PackedSave.dll": "9c2be9ecc8e14f519939be9e47103707efe364326800ca8201e67457c7ff7125",
+    "GamingFer.BTB.PitExtensions.UI.dll": "70fe7b040db032de5037803e45e1273d51ea6a4dd1f2b244d082e8b065325474",
+    "GamingFer.BTB.PitExtensions.dll": "5b4f5bca4736a916471a55639e1cdf1b570bf8ef4a79025baa778476f798c9bc",
+    "GamingFer.BTB.Roadside.dll": "b5d19baa9af38521333067689c7eb2e810b76391cf3a12ff8352067a8555685c",
+    "GamingFer.BTB.SObjectEdit.dll": "2d31d8b90340bce41ad5d823fe888d9d9fd91e730cc48e84b3ae5c1c69448546",
+    "GamingFer.BTB.SObjectSpacing.dll": "581024d822bc1d1dd89791f70e9a8c0a02f72a6a0200e1fd5e1dda4160c696e1",
+    "GamingFer.BTB.SectionalScale.Integration.dll": "13d4d8902a25d94ef401b895a9093675634f1fc3843e915210ae3bbaa6d43a4c",
+    "GamingFer.BTB.SectionalScale.UI.dll": "af0ae1b3069cd55e01315c4ac2b54abde84209e07a08917ff36a2846c6cda71f",
+    "GamingFer.BTB.SectionalScale.dll": "f42d0f5dcaf1c57e6ef81a1f61a81efc6929b233237158cc8a5e7a2990705ab1",
+    "GamingFer.BTB.TerrainPrimaryUV.dll": "1bfb092f75df43bc2b7ccfd9e1aacd169d32476397cbeee15d7127860ba00347",
+    "GamingFer.BTB.Topography.dll": "92e054e9dae57a2d676f409e553228b837459b0e5419abf7ff2d5a70c75c4d33",
+    "GamingFer.BTB.Visibility.dll": "4a15cb28023f379bd52e5512ecbd6ef7dfeaa083e39ab4b8489bd2fc0cd9a8a8",
+    "GamingFer.MDX64.dll": "f430a08c1da18b0dcb1dc4df37a5c08526c2fb0ff292f5acfe2b53d89712255b",
+    "GamingFerTerrainNormals.dll": "f6701efe0e197ca639078672b39fd56bfe8cab129b6cb1e2df7c0d9f022667b2",
+    "GamingFer.BTB.TerrainNormals.dll": "c33316ce35c50bcbbe72aff3337ca630dd59df9b446254b06ea2dec7a6639dae",
+    "GamingFer.BTB.RbrSpecular.dll": "a74aa32ed49c209366af612276b5550a98e6031a18c57bccb1d5597bd6e7ff57",
+    "RBR/GamingFer.RBR.Native.py": "929666c361ea0c178d55ec7a5376bc3cb31d101123ef68b4b135e4cad3ec12ea",
+    "GamingFer.BTB.GeoTIFF.dll": "1eec0e6365f82831407552a0c9ae418badf4f6f4dfa2eef88314f895567d70bf",
+    "SharpDX.dll": "953c5883e5df44b85d850c622905651afa7a9b08167a4efa92f6c35099c6b916",
+    "SharpDX.Direct3D9.dll": "a80fba1c8e2262f2c8046362bca97ba7ce594f2af9fa4b6be7c59c8d8c0c9fcc",
+    "ICSharpCode.SharpZipLib.dll": "0c4b7aed91eb9cfd779597a6b172695f3ba76f7ea901420217b346d8beaadf00"
+  }
+}

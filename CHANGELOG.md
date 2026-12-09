@@ -1,3 +1,19 @@
+# GamingFer BTBx64 v0.1.1 — R19 full installer
+
+This release corrects the v0.1.0 installer, which incorrectly required a previous BTB x64 installation.
+
+- Install into a new or empty folder, or upgrade a known supported installation.
+- Includes the unchanged R19 application, XPacker, GeoTIFF, SharpDX and SharpZipLib runtime libraries and their applicable notices.
+- Provides minimal independently generated Default and Common starter XPacks (basic tarmac, concrete and grass; not the original commercial asset library). Existing XPacks are preserved.
+- Automatically provisions missing Microsoft DirectX legacy runtimes and Windows .NET prerequisites; Blender, the RBR exporter and Gmsh are downloaded from their verified publisher archives when selected (default).
+- DXVK remains optional and selected by default. A failed Vulkan probe preserves native Direct3D 9 or the existing graphics configuration.
+- No prior BTB x64 installation or GamingFer login required. Internet access and administrator approval may be required for system prerequisites.
+- Experimental build; fresh directory file deployment is tested, but interactive Windows first launch, GDI+ starter icons, runtime downloads/install and GPU behavior have not been tested on a clean Windows machine. No original private installation snapshot or commercial asset library is included. Existing licensing requirements are not altered.
+
+Download **GamingFer-BTB-v0.1.1-R19-Full-Setup.exe**.
+
+## Previous R19 release history
+
 # GamingFer BTBx64 v0.1.0 — R19 All Changes
 
 Public experimental release, published as the latest regular GitHub release. No GamingFer account or login is required. An existing compatible BTB x64 installation is required. Back up projects and close BTB and XPacker before installation.
