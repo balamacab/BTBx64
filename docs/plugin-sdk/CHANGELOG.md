@@ -1,5 +1,12 @@
 # SDK development changelog
 
+## Scene API R17 — bounded spatial queries
+
+- Optional ISpatialSceneV1: nearest road node, sampled spline chord and downward free logical terrain ray.
+- Preserve 594 prior declarations; 35 additive, 629 exact reference/runtime declarations.
+- Native fixtures: 42 new assertions, 646 prior regressions, 224 installer checks.
+- No live rendered mesh, spatial index or Windows acceptance guarantee.
+
 ## 2026-12-09 — Scene API R16 stored race transforms and pacenotes
 
 - Add opt-in race matrices and pacenote occurrences with call metadata.

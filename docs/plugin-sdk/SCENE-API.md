@@ -1,7 +1,7 @@
-# Native scene API — R16 development candidate
+# Native scene API — R17 development candidate
 
 Implemented and verified on native R19/R23 test fixtures. Requires the compatible
-Scene API R16 runtime candidate and the R6-derived plugin host. **Not yet an
+Scene API R17 runtime candidate and the R6-derived plugin host. **Not yet an
 advertised feature of the public v0.1.3 installer.** Windows full-editor
 acceptance is pending. The future transaction and full-scene proposal is not
 implemented.
@@ -416,13 +416,54 @@ and optional call counts against MaxRecords. Nonfinite data fails atomically.
 No textures or audio are loaded. Cached values are not a guarantee of valid
 or current race geometry or simulator export. See [RaceCacheReader](examples/RaceCacheReader/).
 
+## Bounded spatial queries (R17)
+
+The same btb.scene major-1 service implements the optional ISpatialSceneV1
+interface. ISceneV1 is unchanged; this is not a Capture capability flag.
+Discover by interface cast, and isolate references to new types in a
+non-inlined method with older-runtime fallback (see SpatialReader).
+Query(SpatialQueryOptions) runs on the BTB UI thread, captures only the
+required logical domain and performs a bounded CPU linear scan.
+
+- NearestRoadNode: exact nearest stored road control node in XYZ distance.
+- NearestSampledCenterline: nearest point on straight chords joining the
+  native spline samples. ApproximateSplineParameter is linearly interpolated
+  within the selected sample interval, not station distance or exact spline
+  minimization. It follows native samples as stored by the existing sampler;
+  a straight-mode fixture produced curved samples, so do not assume a
+  configured straight line is returned.
+- FreeTerrainDownwardRay: vertical ray from Origin toward decreasing Y.
+  Returns nearest intersection at or below Origin.Y using XZ barycentric
+  interpolation on free logical triangles. Road-linked faces are excluded.
+  Projected near-degenerate triangles with abs(det) <= 1e-12 times the
+  larger squared projected edge length (from the first vertex) are excluded.
+  Containment uses double precision without extrapolation.
+
+Origin and geometry coordinates must be finite local XYZ metres within
++/-1e12; MaxDistance is inclusive, 0..1e12 metres. MaxRecords 1..1000000
+bounds the capture, SplineIntervalsPerSegment 1..1024 bounds sampling.
+All visibility, selection, driveability and collision flags are ignored.
+Exact distance ties retain the first native capture occurrence.
+Ok/Found=false/Hit=null means no matching geometry within range, not
+failure. Non-Ok returns no partial result. CandidatesTested counts nodes,
+sample chords or nonexcluded triangles; exclusion counts distinguish road
+links and projected degeneracy. NativeParentIndex and NativePrimitiveIndex
+are ordered road/node, road/segment or terrain-area/face indices.
+IDs are capture-local only; EntityId is null for a sampled chord hit.
+SampleIntervalIndex is -1 for other queries; ApproximateSplineParameter
+is meaningful only for sampled centerlines.
+
+This is not a rendered road/terrain intersection or collision query.
+No spatial index, cancellation, latency or current rendered geometry
+guarantee. See [SpatialReader](examples/SpatialReader/).
+
 ## Unavailable capabilities
 
 Actual rendered mesh buffers, vertex normals/UVs, precise material properties,
 point-cloud editing/spatial queries, resolved object hierarchies and generated SObject pieces, resolved wall meshes, asset geometry/dependencies, resolved race geometry, validated waypoint connectivity, export
-services, events, transactions, editing and undo/redo are not exposed by R16.
+services, events, transactions, editing and undo/redo are not exposed by R17.
 See the separate [proposal](SCENE-API-PROPOSAL.md). Never compile against
 proposed signatures. No use of private native reflection by third-party
 plugins as a supported integration. The published SceneInspector demonstrates
 the implemented snapshot API; SplineReader is a reusable source-only helper,
-not a separately installable plugin. ControlPointReader, ProfileReader, WidthCamberReader, ObjectReader, WallCatalogReader, AssetReader, CloudReader, RaceDataReader, RaceDetailsReader, AssemblyReader, TextureChartReader, CacheReader and RaceCacheReader are likewise helpers.
+not a separately installable plugin. ControlPointReader, ProfileReader, WidthCamberReader, ObjectReader, WallCatalogReader, AssetReader, CloudReader, RaceDataReader, RaceDetailsReader, AssemblyReader, TextureChartReader, CacheReader, RaceCacheReader and SpatialReader are likewise helpers.

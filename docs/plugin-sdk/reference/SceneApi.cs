@@ -1,4 +1,4 @@
-// Public source-only scene contract, read-only revision 13.
+// Public source-only scene contract, read-only revision 17.
 // Compile as unsigned GamingFer.BTB.Scene.dll v0.0.0.0, x64 CLR2.
 // No native BTB types cross this contract. DTOs are detached, caller-owned.
 using System;
@@ -327,6 +327,30 @@ namespace GamingFer.BTB.Scene {
   public Vec3 CachedPosition;
   public float[] CachedTransform;
   public PacenoteCallSnapshot Call;
+ }
+ public enum SpatialQueryKind {NearestRoadNode=1,NearestSampledCenterline=2,FreeTerrainDownwardRay=3}
+ public sealed class SpatialQueryOptions {
+  public SpatialQueryKind Kind=SpatialQueryKind.NearestRoadNode;
+  public Vec3 Origin;
+  public double MaxDistance=1000;
+  public int MaxRecords=100000,SplineIntervalsPerSegment=16;
+ }
+ public sealed class SpatialQueryResult {
+  public SceneStatus Status;
+  public string Message,ProjectId,CaptureId;
+  public bool Found;
+  public SpatialHit Hit;
+  public int CandidatesTested,ExcludedRoadLinkedFaces,ExcludedDegenerateFaces;
+ }
+ public sealed class SpatialHit {
+  public string ParentId,EntityId;
+  public int NativeParentIndex,NativePrimitiveIndex,SampleIntervalIndex;
+  public Vec3 Position;
+  public double Distance,ApproximateSplineParameter;
+ }
+ // Optional extension of the same btb.scene service; discover by interface cast.
+ public interface ISpatialSceneV1 {
+  SpatialQueryResult Query(SpatialQueryOptions options);
  }
  public interface ISceneV1 {
   SceneCapabilities GetCapabilities();
