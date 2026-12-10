@@ -75,4 +75,6 @@ if($LASTEXITCODE -ne 0){throw 'RaceCacheReader compilation failed'}
 if($LASTEXITCODE -ne 0){throw 'SpatialReader compilation failed'}
 & $Compiler @flags "/reference:$scene" "/out:$helpers/EditPreflightReader.dll" "$sdk\examples\EditPreflightReader\EditPreflightReader.cs"
 if($LASTEXITCODE -ne 0){throw 'EditPreflightReader compilation failed'}
+& $Compiler @flags "/reference:$scene" "/out:$helpers/NativeReadReader.dll" "$sdk\examples\NativeReadReader\NativeReadReader.cs"
+if($LASTEXITCODE -ne 0){throw 'NativeReadReader compilation failed'}
 Write-Host 'Distribute packages only. NEVER deploy either reference-only assembly.'

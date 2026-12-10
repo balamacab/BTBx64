@@ -61,9 +61,9 @@ Hello also contributes a toolbar button. Older hosts may require Tools to exist
 and ignore JSON. Test actual callbacks, location customization, enable/disable,
 restart and default restoration. See DEVELOPMENT.md for release checks.
 
-## Scene plugins (R18 candidate)
+## Scene plugins (R21 candidate)
 
 The build also produces the compile-only scene reference and SceneInspector
-package. Use a compatible R18 runtime; see SCENE-API.md. SplineReader, ControlPointReader, ProfileReader, WidthCamberReader, ObjectReader, WallCatalogReader, AssetReader, CloudReader, RaceDataReader, RaceDetailsReader, AssemblyReader, TextureChartReader, CacheReader, RaceCacheReader, SpatialReader and EditPreflightReader are built
+package. Use a compatible R21 runtime; see SCENE-API.md. SplineReader, ControlPointReader, ProfileReader, WidthCamberReader, ObjectReader, WallCatalogReader, AssetReader, CloudReader, RaceDataReader, RaceDetailsReader, AssemblyReader, TextureChartReader, CacheReader, RaceCacheReader, SpatialReader, EditPreflightReader and NativeReadReader are built
 in build/helpers and are example helper code, not standalone plugins.
 Never install either reference-only assembly.

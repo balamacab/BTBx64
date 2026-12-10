@@ -1,5 +1,11 @@
 # SDK development changelog
 
+## 2026-12-10 — Scene API R21 consolidated native reading
+
+- Native material/texture definitions, original asset vertex attributes, cross-sections, SObject definitions, face UV/normal settings, project export fields and stored road rows.
+- 658 prior declarations retained, 190 additive, 848 exact ABI. 38 new native assertions and 730 previous regression assertions; 252 installer checks.
+- Stable shared-core facade: no new optimization API or alternate geometry engine. Full native read coverage is not complete; see READ-COVERAGE.md. R19/R20 transaction research remains separate.
+
 ## 2026-12-10 — R20 restore research checkpoint (no new runtime)
 
 - Instrumented headless native persistence tests passed for road and SObject snapshots on both supported cores: 68 assertions across four suites, including eight native reader calls.

@@ -40,3 +40,5 @@ R16: PASS 568 prior declarations retained, 26 additive; PASS exact 594 reference
 R17: PASS 594 prior declarations retained, 35 additive; PASS exact 629 reference/runtime public declarations.
 
 R18: PASS 629 prior declarations retained, 29 additive; PASS exact 658 reference/runtime public declarations.
+
+R21: PASS 658 prior declarations retained, 190 additive; PASS exact 848 reference/runtime public declarations.

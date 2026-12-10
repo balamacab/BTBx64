@@ -3,21 +3,21 @@
 ## Availability and boundaries
 
 The original R6 API v1 exposes registration and UI ownership only. The
-additive Scene API R18 candidate now exposes the read-only subset documented
+additive Scene API R21 candidate now exposes the read-only subset documented
 in [SCENE-API.md](SCENE-API.md). All descriptions of future writes below remain
 design guidance, not callable methods. The [proposal](SCENE-API-PROPOSAL.md)
 is not an implemented contract.
 
-| Domain | R18 public candidate access |
+| Domain | R21 public candidate access |
 | --- | --- |
-| Project / venue | Name, observed session and local frame |
-| Roads / nodes | Control-node snapshots, native centerline samples, configured line modes, Bezier control offsets, raw profile definitions, material spans, configured width/camber modifiers |
+| Project / venue | Name, observed session, local frame and export configuration subset |
+| Roads / nodes | Control-node snapshots, native centerline samples, configured line modes, Bezier control offsets, raw profile definitions, material spans, configured width/camber modifiers, native stored surface rows |
 | Terrain | Logical faces and shared anchors; no rendered buffers |
-| Materials | Primary/secondary references and blend weights |
+| Materials | Stored material definitions, five texture maps, blend references and weights, terrain primary UV and normal settings |
 | Background imagery | Asset and plane corners; no raster import or CRS transform |
 | Objects / SObjects | Stored instance transforms/flags, SObject paths, hierarchy cache, mesh summaries, sectional texture charts; no resolved world geometry or generated pieces |
 | Walls | Stored paths, flags, raw configured profiles and material spans |
-| XPack catalog | Loaded project package metadata, asset counts and typed individual entries; no file I/O |
+| XPack catalog | Loaded metadata, object vertex attributes, material/texture definitions, SObject patterns and cross-section assets; no file I/O |
 | Edit preflight | Read-only road rename observation and conflict check; no commit or undo |
 | Spatial queries | Bounded nearest road node/chord and free logical terrain downward ray; no rendered mesh or index |
 | Point clouds | Cached metadata and bounded CPU pages; no spatial queries or writes |
@@ -142,7 +142,7 @@ Preserve blending/secondary layer when adjusting primary material; preserve
 UV seams and winding. A future service must expose slot and scope semantics
 and native undo. Texture files are not equivalent to material instances.
 Validate material references, supported formats, collision/surface export
-metadata and render/export parity. R18 provides stored material references and blend weights; resolved material editing remains unavailable.
+metadata and render/export parity. R21 exposes loaded native material definitions, texture mapping settings and stored terrain overrides. Effective rendered values and editing remain unavailable.
 
 ## 7. Objects, SObjects, instances
 

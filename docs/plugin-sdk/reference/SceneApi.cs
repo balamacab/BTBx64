@@ -1,11 +1,11 @@
-// Public source-only scene contract, read-only revision 18.
+// Public source-only scene contract, read-only revision 21.
 // Compile as unsigned GamingFer.BTB.Scene.dll v0.0.0.0, x64 CLR2.
 // No native BTB types cross this contract. DTOs are detached, caller-owned.
 using System;
 using System.Reflection;
 [assembly:AssemblyVersion("0.0.0.0")]
 namespace GamingFer.BTB.Scene {
- [Flags] public enum SceneCapabilities {None=0,Project=1,RoadNodes=2,LogicalTerrain=4,BackgroundImages=8,RoadSplines=16,RoadControlPoints=32,RoadProfiles=64,RoadWidthCamber=128,Objects=256,SObjects=512,Walls=1024,XPackCatalog=2048,XPackAssets=4096,PointClouds=8192,PointCloudPoints=16384,Cameras=32768,Drivelines=65536,StoredWaypoints=131072,RaceDefinitions=262144,WaypointDetails=524288,ObjectGroups=1048576,ObjectTemplates=2097152,SObjectDefinitions=4194304,SectionalTextureCharts=8388608,ObjectHierarchyCache=16777216,SObjectMeshCache=33554432,RaceTransforms=67108864,Pacenotes=134217728}
+ [Flags] public enum SceneCapabilities {None=0,Project=1,RoadNodes=2,LogicalTerrain=4,BackgroundImages=8,RoadSplines=16,RoadControlPoints=32,RoadProfiles=64,RoadWidthCamber=128,Objects=256,SObjects=512,Walls=1024,XPackCatalog=2048,XPackAssets=4096,PointClouds=8192,PointCloudPoints=16384,Cameras=32768,Drivelines=65536,StoredWaypoints=131072,RaceDefinitions=262144,WaypointDetails=524288,ObjectGroups=1048576,ObjectTemplates=2097152,SObjectDefinitions=4194304,SectionalTextureCharts=8388608,ObjectHierarchyCache=16777216,SObjectMeshCache=33554432,RaceTransforms=67108864,Pacenotes=134217728,AssetDefinitions=268435456,TerrainFaceSettings=536870912,ProjectSettings=1073741824,StoredRoadDetails=unchecked((int)0x80000000)}
  // Native configured line type; sampling semantics remain those of the host.
  public enum RoadLineMode {Unspecified=0,Straight=1,Bezier=2,Cardinal=3}
  public enum SceneStatus {Ok=0,NoProject=1,NotReady=2,LimitExceeded=3,InvalidData=4,WrongThread=5,Unavailable=6}
@@ -45,6 +45,8 @@ namespace GamingFer.BTB.Scene {
   public PointCloudPage CloudPage;
   public CameraSnapshot[] Cameras;
   public DrivelineSnapshot Driveline;
+  public ProjectSettingsSnapshot Settings;
+  public TextureDefinitionSnapshot[] ProjectTextures;
  }
  public sealed class RoadSnapshot {
   public string Id,Name;public bool Driveable,Visible,Closed,RequiresRecalculation;
@@ -53,6 +55,7 @@ namespace GamingFer.BTB.Scene {
   public RoadWidthDefinition[] Widths;
   public RoadCamberDefinition[] Cambers;
   public RoadProfileSnapshot[] Profiles; // Empty unless requested.
+  public RoadDetailsSnapshot Details;
   public RoadLineMode LineMode; // Only populated with RoadControlPoints.
  }
  // Points sampled from native spline, not rendered road surface.
@@ -120,6 +123,7 @@ namespace GamingFer.BTB.Scene {
   public string[] AnchorIds;
   public int NativeTrackIndex;public bool Selected,Visible,HasRoadLink;
   public float[] BlendWeights;
+  public TerrainFaceSettingsSnapshot Settings;
  }
  public sealed class BackgroundSnapshot {
   public string Id,AssetPath;public bool Visible,HasPlane;
@@ -161,6 +165,11 @@ namespace GamingFer.BTB.Scene {
   public XPackAssetKind Kind;
   public int NativeIndex;
   public bool? IsComplexObject,ForRoad;
+  public MaterialDefinitionSnapshot Material;
+  public TextureDefinitionSnapshot Texture;
+  public ObjectGeometrySnapshot ObjectGeometry;
+  public CrossSectionDefinitionSnapshot CrossSection;
+  public SObjectAssetDefinitionSnapshot SObjectDefinition;
  }
  public enum PointCloudCategory {Road=1,Ground=2,Tree=4,Wall=8,Building=16,Other=32}
  public sealed class PointCloudState {
@@ -370,6 +379,86 @@ namespace GamingFer.BTB.Scene {
  public interface IEditPreflightSceneV1 {
   RoadRenameTarget ObserveRoadRenameTarget(int nativeRoadIndex);
   RoadRenamePreflight CheckRoadRename(RoadRenamePlan plan);
+ }
+ public struct Vec2 {public double X,Y;public Vec2(double x,double y){X=x;Y=y;}}
+ public sealed class ProjectSettingsSnapshot {
+  public string XmlVersion,RFactorTrackName,RFactorVenueName,RacerTrackName,RacerTrackFolder,RbrTrackFolder,RbrTrackDescription;
+  public int NativeRFactorOffsetType,NativeRbrTyreChoice;
+  public bool CreateRFactorFolder,OverwriteAiw,OverwriteCam,OverwriteGdb,OverwriteScn,OverwriteTdf,ObsoleteDisableRbrInstancing;
+ }
+ public sealed class TerrainFaceSettingsSnapshot {
+  public float[] StoredPrimaryUv;
+  public byte NativeNormalMode;
+  public float NativeNormalAngle,PointsAttachedToTrack;
+  public int NativeLeftOrRight,AttributeId,CachedVertexCount,CachedFaceCount,TrackAnchorCount,TerrainAnchorCount;
+  public bool FlipVerts,FlipVertsCalculationRequired;
+ }
+ public sealed class TextureMapSnapshot {
+  public string AssetPath,BackgroundAssetPath;
+  public int NativeTextureId;
+  public bool FromOtherXPack,UseBackgroundImage,ForceGlobalMapping,HasCoordinates;
+  public float MipBias,NativeAngle;
+  public Vec2 Scale,Offset,DeltaAcross,DeltaAlong;
+  public int NativeFlipHorizontal,NativeFlipVertical;
+ }
+ public sealed class MaterialDefinitionSnapshot {
+  public string Description,RFactorName,RFactorUniqueName;
+  public int NativeMaterialId,NativeShaderType,NativeTransparencyType,NativeAnimationType,NativeRacerSurface,SpecularArgb,EmissiveArgb,ChromaArgb;
+  public float PerMeterCoverage,SpecularPower;
+  public bool DoubleSided,UpNormals,KeepRFactorName,Used,UserCreated,XPackMaterial,UsesBump,UsesSpec,UsesMulti,UsesAdd,UsesLerp;
+  public TextureMapSnapshot Diffuse,Bump,Specular,Multi,Add;
+  public bool? ShowInTerrain,ShowInTracks,ShowInWalls;
+  public bool HasAnimationData;
+  public int AnimationMethod,AnimationTextureCount;
+  public float AnimationRate;
+  public string AnimationSequence;
+ }
+ public sealed class TextureDefinitionSnapshot {
+  public string AssetPath,InGamePath;
+  public bool InUse;
+  public int CachedWidth,CachedHeight,CachedMipLevels;
+ }
+ public sealed class ObjectGeometrySnapshot {
+  public bool HasBounds,HasPolygonLists;
+  public Vec3 StoredMin,StoredMax;
+  public ObjectPolygonListSnapshot[] PolygonLists;
+ }
+ public sealed class ObjectPolygonListSnapshot {
+  public string PrimaryMaterialPath,SecondaryMaterialPath;
+  public int NativeAttributeId,NativeSmoothingMethod;
+  public int[] NativePolyIds;
+  public ObjectVertexSnapshot[] Vertices;
+ }
+ public struct ObjectVertexSnapshot {
+  public Vec3 Position,Normal,Tangent,Binormal;
+  public Vec2 UV0,UV1;
+  public float Alpha;
+ }
+ public sealed class CrossSectionDefinitionSnapshot {
+  public RoadProfilePoint[] Points;
+  public RoadMaterialSpan[] MaterialSpans;
+ }
+ public sealed class RoadDetailsSnapshot {
+  public bool Active,Renderable,Collisions,ReceiveLighting,ShadowReceiver,BtbGround;
+  public float NativeLatitude,NativeLongitude,HeightAdjustment;
+  public int NativePanelSpacingType;
+  public StoredRoadSurfaceSnapshot[] MaterialSurfaces;
+ }
+ public sealed class StoredRoadSurfaceSnapshot {
+  public int NativeSurfaceId,AttributeCount;
+  public string Name;
+  public float CachedLength,CachedMeshLength;
+  public bool DistanceRecalcRequired,Visible;
+  public StoredRoadRowSnapshot[] Rows;
+ }
+ public struct StoredRoadRowSnapshot {
+  public Vec3 LeftSide,RightSide;
+  public float NativeNodeAndPercentage,Pitch,Roll,Yaw;
+ }
+ public sealed class SObjectAssetDefinitionSnapshot {
+  public PatternSnapshot Start,Middle,End;
+  public bool ContinuousUVMapping,PreserveLongitudinalDimensions,Grounded,Driveable,Collisions,Render,Moveable,AlwaysRender,ReceiveLighting,ShadowReceiver;
+  public float LODIn,LODOut,IdealLength,SquishableLength,UnsquishableLength;
  }
  public interface ISceneV1 {
   SceneCapabilities GetCapabilities();

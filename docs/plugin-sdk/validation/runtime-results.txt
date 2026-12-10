@@ -44,3 +44,5 @@ R16: 38 new native race cache assertions; 608 prior binary regression assertions
 R17: 42 new native spatial assertions; 646 prior binary regression assertions; 224 private overlay fixture checks. No Windows acceptance.
 
 R18: 42 new native preflight assertions; 688 prior binary regression assertions; 238 private overlay fixture checks. No Windows acceptance.
+
+R21: 38 native read assertions, 730 prior binary regressions, 252 private overlay fixture checks. Windows acceptance pending.

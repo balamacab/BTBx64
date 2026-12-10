@@ -162,3 +162,9 @@ Canonical public build: three plugins and sixteen helpers compiled; fresh EditPr
 ## R20 restore research checkpoint
 
 Four instrumented headless native restore suites passed (68 assertions, including 16 repeated save assertions and 52 restore/candidate assertions). Eight native reader calls restored tested names and control nodes. Seven calculation/rendering routines were suppressed in isolated test assemblies; no change to maintained runtime or public contract. Candidate loader preserves the original venue reference and cursor in tested cases, but not proven all global state. Full unmodified editor restore, dirty-state lifecycle, rollback and rendering remain gates.
+
+## R21 consolidated native reading
+
+19 new assertions per R19/R23, 365 existing assertions per core; 252 installer fixture checks. Native definition parity, detachment, budget and invalid input tests. Stored data only; live buffers, resolved geometry and Windows acceptance remain pending. 658 prior declarations retained; exact 848 reference/runtime ABI.
+
+Canonical public build: three plugins and seventeen helpers compiled; fresh NativeReadReader passed 19 native R19 assertions.

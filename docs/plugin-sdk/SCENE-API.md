@@ -1,7 +1,7 @@
-# Native scene API — R18 development candidate
+# Native scene API — R21 development candidate
 
 Implemented and verified on native R19/R23 test fixtures. Requires the compatible
-Scene API R18 runtime candidate and the R6-derived plugin host. **Not yet an
+Scene API R21 runtime candidate and the R6-derived plugin host. **Not yet an
 advertised feature of the public v0.1.3 installer.** Windows full-editor
 acceptance is pending. The future transaction and full-scene proposal is not
 implemented.
@@ -498,13 +498,59 @@ public write capability, and does not change the R18 preflight contract.
 Plugins must not assume that a valid preflight permits mutation or that
 history recovery guarantees rollback of the live scene.
 
+## Consolidated native read definitions (R21)
+
+The existing Capture API now supports four additional opt-in domains.
+No separate geometry engine, sampler, index or optimization API is added.
+
+| Flag | Value | Native data |
+| --- | --- | --- |
+| AssetDefinitions | 268435456 | Loaded XPack material, texture, original object geometry, SObject definition and cross-section data; project texture catalog |
+| TerrainFaceSettings | 536870912 | Stored face UV, normal, attachment and cached count settings |
+| ProjectSettings | 1073741824 | Native export settings subset |
+| StoredRoadDetails | signed -2147483648 (0x80000000) | Native road flags, geographic fields and stored material-surface rows |
+
+AssetDefinitions implies XPackAssets and XPackCatalog. Asset fields are
+populated only for their corresponding kind. Material records include
+native shader/transparency/animation values, stored color and lighting
+properties, visibility, animation details, and diffuse, bump, specular,
+multi and add texture-map records with scale, offset, raw angle, flips,
+mapping delta, mip bias and background references. No texture loading.
+Texture dimensions and mip counts are native cached metadata and can
+be zero when not initialized. The project texture catalog is null if
+the native collection is absent. Object polygon lists expose the stored
+vertex positions, normals, tangents, binormals, UV0/1 and alpha; NativePolyIds
+are raw native values, NOT validated triangle indices. Bounds are stored.
+SObject asset definitions reuse the native start/middle/end patterns and
+include ContinuousUVMapping and PreserveLongitudinalDimensions; no
+generation or evaluation. Cross-section records reuse native shape points
+and material spans.
+
+TerrainFaceSettings implies LogicalTerrain. StoredPrimaryUv is a detached
+14-float native override, or null if absent. Layout: mode, metres, fit,
+scale X/Y, offset X/Y, quarter turns, flip X/Y, fit origin X/Z and fit
+extents X/Z. Values are copied, not evaluated; native normal mode/angle,
+attachment fields and cached counts are also exposed. ProjectSettings
+copies native rFactor/Racer/RBR export fields; no export operation.
+StoredRoadDetails implies RoadNodes. MaterialSurfaces and Rows are null
+if absent, otherwise ordered detached native data, including stored left
+and right edge positions, native combined node/percentage and pitch/roll/yaw.
+These rows can be stale and are not a full cross-section or rendered mesh.
+Native geographic fields do not establish the venue CRS or transform.
+
+Nested variable-length records are bounded by MaxRecords; fixed-size
+record data are copied. Existing default capture and all R18 interfaces
+are unchanged. Do not treat the sign bit as an invalid capability mask;
+use enum bitwise tests. See [NativeReadReader](examples/NativeReadReader/)
+and [read coverage](READ-COVERAGE.md).
+
 ## Unavailable capabilities
 
-Actual rendered mesh buffers, vertex normals/UVs, precise material properties,
-point-cloud editing/spatial queries, resolved object hierarchies and generated SObject pieces, resolved wall meshes, asset geometry/dependencies, resolved race geometry, validated waypoint connectivity, export
-services, events, transactions, editing and undo/redo are not exposed by R18.
+Actual rendered mesh buffers and their evaluated normals/UVs, effective material/shader mapping,
+point-cloud editing/spatial queries, resolved object hierarchies and generated SObject pieces, resolved wall meshes, validated asset topology and complete dependencies, resolved race geometry, validated waypoint connectivity, export
+services, events, transactions, editing and undo/redo are not exposed by R21.
 See the separate [proposal](SCENE-API-PROPOSAL.md). Never compile against
 proposed signatures. No use of private native reflection by third-party
 plugins as a supported integration. The published SceneInspector demonstrates
 the implemented snapshot API; SplineReader is a reusable source-only helper,
-not a separately installable plugin. ControlPointReader, ProfileReader, WidthCamberReader, ObjectReader, WallCatalogReader, AssetReader, CloudReader, RaceDataReader, RaceDetailsReader, AssemblyReader, TextureChartReader, CacheReader, RaceCacheReader, SpatialReader and EditPreflightReader are likewise helpers.
+not a separately installable plugin. ControlPointReader, ProfileReader, WidthCamberReader, ObjectReader, WallCatalogReader, AssetReader, CloudReader, RaceDataReader, RaceDetailsReader, AssemblyReader, TextureChartReader, CacheReader, RaceCacheReader, SpatialReader, EditPreflightReader and NativeReadReader are likewise helpers.
