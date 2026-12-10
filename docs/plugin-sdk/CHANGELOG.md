@@ -1,5 +1,12 @@
 # SDK development changelog
 
+## 2026-12-10 — R19 transaction research checkpoint (no new runtime)
+
+- Internal staged undo-history prototype tested with native lists on both supported cores: 30 isolated history assertions and 16 native serialization assertions passed.
+- Failed snapshot publication preserved earlier history; injected midpublication failure restored the list and cursor.
+- Four full native restore attempts failed in the headless fixtures (road modifier calculation and Direct3D timing-gate buffer allocation).
+- All 730 R18 native regression assertions passed again. Public contract remains R18 (658 declarations). No new installable runtime or write interface.
+
 ## Scene API R18 — read-only edit preflight
 
 - Optional IEditPreflightSceneV1: road rename observation, name validation and stale target conflict detection.

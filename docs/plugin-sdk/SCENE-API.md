@@ -485,6 +485,15 @@ requires further failure-recovery validation: the audited native undo
 path truncates redo history before saving and ignores the save result.
 No project mutation, dirty flag change or undo operation is performed.
 
+## Transaction development status (R19 research)
+
+Internal experiments have verified staged history publication and rejection
+of failed serialization in isolated native-list fixtures. Full venue
+restoration has not passed the headless tests. This is not an implemented
+public write capability, and does not change the R18 preflight contract.
+Plugins must not assume that a valid preflight permits mutation or that
+history recovery guarantees rollback of the live scene.
+
 ## Unavailable capabilities
 
 Actual rendered mesh buffers, vertex normals/UVs, precise material properties,

@@ -154,3 +154,7 @@ Canonical public build: three plugins and fifteen helpers compiled; fresh Spatia
 21 new assertions per native R19/R23 fixture, 344 prior binary regressions per core. Optional interface, valid/no-op plan, name validation, detached observation, superseded tokens, stale name, replaced/reordered road, project replacement, closure, readiness and thread checks. 658 exact ABI declarations; 629 preserved. 238 installer fixture checks. No actual edits or undo integration. Windows acceptance pending.
 
 Canonical public build: three plugins and sixteen helpers compiled; fresh EditPreflightReader passed 21 native R19 assertions.
+
+## R19 transaction research checkpoint
+
+30 isolated native undo-list assertions and 16 native serialization assertions passed across both supported cores. Four full native restore attempts failed; the prototype is not exposed to plugins. The serializer also modifies native bookkeeping before file creation. History rollback is not scene rollback. R18 remains the current source-only contract; 730 R18 regression assertions passed again, with no runtime or installer change. Full editor undo/redo, save/restore and dirty-state ownership remain required before enabling writes.
