@@ -5,7 +5,7 @@ using System;
 using System.Reflection;
 [assembly:AssemblyVersion("0.0.0.0")]
 namespace GamingFer.BTB.Scene {
- [Flags] public enum SceneCapabilities {None=0,Project=1,RoadNodes=2,LogicalTerrain=4,BackgroundImages=8,RoadSplines=16,RoadControlPoints=32,RoadProfiles=64,RoadWidthCamber=128,Objects=256,SObjects=512,Walls=1024,XPackCatalog=2048,XPackAssets=4096,PointClouds=8192,PointCloudPoints=16384,Cameras=32768,Drivelines=65536,StoredWaypoints=131072,RaceDefinitions=262144,WaypointDetails=524288,ObjectGroups=1048576,ObjectTemplates=2097152,SObjectDefinitions=4194304}
+ [Flags] public enum SceneCapabilities {None=0,Project=1,RoadNodes=2,LogicalTerrain=4,BackgroundImages=8,RoadSplines=16,RoadControlPoints=32,RoadProfiles=64,RoadWidthCamber=128,Objects=256,SObjects=512,Walls=1024,XPackCatalog=2048,XPackAssets=4096,PointClouds=8192,PointCloudPoints=16384,Cameras=32768,Drivelines=65536,StoredWaypoints=131072,RaceDefinitions=262144,WaypointDetails=524288,ObjectGroups=1048576,ObjectTemplates=2097152,SObjectDefinitions=4194304,SectionalTextureCharts=8388608}
  // Native configured line type; sampling semantics remain those of the host.
  public enum RoadLineMode {Unspecified=0,Straight=1,Bezier=2,Cardinal=3}
  public enum SceneStatus {Ok=0,NoProject=1,NotReady=2,LimitExceeded=3,InvalidData=4,WrongThread=5,Unavailable=6}
@@ -276,6 +276,12 @@ namespace GamingFer.BTB.Scene {
   public double AnchorY,AnchorZ;
   public bool AutoDensity,Identity;
   public SectionalScaleKey[] Keys;
+  // Null if not requested; empty when requested and no stored overrides.
+  public SectionalTextureChart[] TextureCharts;
+ }
+ public struct SectionalTextureChart {
+  public string NativeKey;
+  public double UX,UY,UZ,VX,VY,VZ;
  }
  public struct SectionalScaleKey {
   public double Station,Length,Width,Height,Density;

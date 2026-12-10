@@ -3,12 +3,12 @@
 ## Availability and boundaries
 
 The original R6 API v1 exposes registration and UI ownership only. The
-additive Scene API R13 candidate now exposes the read-only subset documented
+additive Scene API R14 candidate now exposes the read-only subset documented
 in [SCENE-API.md](SCENE-API.md). All descriptions of future writes below remain
 design guidance, not callable methods. The [proposal](SCENE-API-PROPOSAL.md)
 is not an implemented contract.
 
-| Domain | R13 public candidate access |
+| Domain | R14 public candidate access |
 | --- | --- |
 | Project / venue | Name, observed session and local frame |
 | Roads / nodes | Control-node snapshots, native centerline samples, configured line modes, Bezier control offsets, raw profile definitions, material spans, configured width/camber modifiers |

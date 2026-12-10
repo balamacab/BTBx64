@@ -1,5 +1,12 @@
 # SDK development changelog
 
+## 2026-12-09 — Scene API R14 stored sectional texture charts
+
+- Add opt-in stored chart keys and six UV-gradient coefficients; no geometry rebuild.
+- Preserve all 528 prior declarations; 10 additive, 538 exact reference/runtime declarations.
+- Native fixture checks: 24 new, 546 prior regression assertions, 182 installer checks.
+- Runtime candidate only; Windows acceptance pending.
+
 ## 2026-12-09 — Scene API R13 object assembly definitions
 
 - ObjectGroups (1048576), ObjectTemplates (2097152), SObjectDefinitions (4194304): native memberships, stored child templates, configured SObject patterns/pieces and sectional scale profile keys.

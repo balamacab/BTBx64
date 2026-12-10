@@ -34,3 +34,5 @@ R11: 42 native race-data assertions; 430 prior scene binary regressions; 246 fre
 R12: 40 native race-detail assertions; 472 prior scene binary regressions; 266 fresh example checks; 154 private overlay fixture checks. No Windows acceptance.
 
 R13: 34 native assembly assertions; 512 prior scene binary regressions; 283 fresh example checks; 168 private overlay fixture checks. No Windows acceptance.
+
+R14: 24 native chart assertions; 546 prior binary regression assertions; 182 private overlay fixture checks. No Windows acceptance.

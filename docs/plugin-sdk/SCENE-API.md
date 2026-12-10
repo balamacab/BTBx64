@@ -1,7 +1,7 @@
-# Native scene API — R13 development candidate
+# Native scene API — R14 development candidate
 
 Implemented and verified on native R19/R23 test fixtures. Requires the compatible
-Scene API R13 runtime candidate and the R6-derived plugin host. **Not yet an
+Scene API R14 runtime candidate and the R6-derived plugin host. **Not yet an
 advertised feature of the public v0.1.3 installer.** Windows full-editor
 acceptance is pending. The future transaction and full-scene proposal is not
 implemented.
@@ -83,6 +83,7 @@ if (context.TryGetService("btb.scene", 1, out service))
 | ObjectGroups | 1048576 | Native group membership occurrences (R13 addition) |
 | ObjectTemplates | 2097152 | Stored complex-object child templates (R13 addition) |
 | SObjectDefinitions | 4194304 | Stored piece patterns and sectional scale keys (R13 addition) |
+| SectionalTextureCharts | 8388608 | Stored sectional UV gradient overrides (R14 addition) |
 
 Default Include remains 1+2+4+8. Project is always included. RoadSplines, RoadControlPoints, RoadProfiles and RoadWidthCamber
 automatically include RoadNodes. Other flags not requested return empty
@@ -351,20 +352,32 @@ PreserveObjectOrigin. These are definition pieces, not generated instances.
 SectionalScale is null if not configured; otherwise native anchor Y/Z,
 automatic density, identity flag and stored station/length/width/height/density
 keys in native profile order. Values are preserved in native units with no
-interpolation or geometry rebuild. Texture chart overrides, evaluated scale,
+interpolation or geometry rebuild. Evaluated scale,
 generated pieces and live hierarchy matrices are not exposed.
 Each group, membership occurrence, template list and child, SObject definition,
 pattern, piece, sectional profile and key counts against MaxRecords.
 Missing optional definitions are null/empty; invalid entries and nonfinite
 values fail atomically. See [AssemblyReader](examples/AssemblyReader/).
 
+## Stored sectional texture charts (R14)
+
+Request SectionalTextureCharts (8388608) after capability discovery. This
+implies SObjectDefinitions and SObjects. For configured sectional settings,
+SectionalScale.TextureCharts contains detached records in ordinal native-key
+order. NativeKey is opaque; UX, UY, UZ, VX, VY, VZ are the six stored native
+UV-gradient coefficients. Each entry counts against MaxRecords. Nonfinite
+values fail atomically. Without opt-in the array is null; with opt-in an
+empty dictionary returns an empty array. Absent sectional settings remain
+null. No chart inference, UV evaluation, geometry rebuild or live mesh
+capture is performed. See [TextureChartReader](examples/TextureChartReader/).
+
 ## Unavailable capabilities
 
 Actual rendered mesh buffers, vertex normals/UVs, precise material properties,
 point-cloud editing/spatial queries, resolved object hierarchies and generated SObject pieces, resolved wall meshes, asset geometry/dependencies, resolved race geometry, validated waypoint connectivity, export
-services, events, transactions, editing and undo/redo are not exposed by R13.
+services, events, transactions, editing and undo/redo are not exposed by R14.
 See the separate [proposal](SCENE-API-PROPOSAL.md). Never compile against
 proposed signatures. No use of private native reflection by third-party
 plugins as a supported integration. The published SceneInspector demonstrates
 the implemented snapshot API; SplineReader is a reusable source-only helper,
-not a separately installable plugin. ControlPointReader, ProfileReader, WidthCamberReader, ObjectReader, WallCatalogReader, AssetReader, CloudReader, RaceDataReader, RaceDetailsReader and AssemblyReader are likewise helpers.
+not a separately installable plugin. ControlPointReader, ProfileReader, WidthCamberReader, ObjectReader, WallCatalogReader, AssetReader, CloudReader, RaceDataReader, RaceDetailsReader AssemblyReader and TextureChartReader are likewise helpers.

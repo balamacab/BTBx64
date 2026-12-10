@@ -124,3 +124,9 @@ syntax passed. 84 private overlay fixture checks. Windows acceptance pending.
 ## Scene API R13 candidate
 
 17 new native assertions per R19/R23, 256 prior binary regressions per core. Native default group and duplicate/group-only membership, reference identity links, hierarchy template parity, configured piece origin and scale, sectional key parity, detached data, independent domains, old capture behavior, budget, nonfinite/null and absent profile checks. Exact 528 declarations, 463 retained, 65 additive. Three plugins and eleven helpers rebuilt from framework references only; 283 fresh host/native checks, manifest validation and shell/PowerShell syntax passed. 168 private overlay fixture checks. No Windows acceptance or generated hierarchy/mesh claim.
+
+## Scene API R14 candidate
+
+12 new native assertions per R19/R23 and 273 prior binary regressions per core. Stored coefficients, ordinal keys, detachment, implied domains, opt-in compatibility, budget, empty/absent data and independent helper validated. 528 prior declarations retained, 10 additive; exact 538 ABI. 182 private overlay fixture checks. No live mesh or evaluated UV claim; Windows acceptance pending.
+
+Canonical source-only build: three plugins and twelve helpers compiled; fresh public TextureChartReader passed 12 native R19 assertions.
