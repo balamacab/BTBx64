@@ -15,13 +15,13 @@ is not an implemented contract.
 | Terrain | Logical faces and shared anchors; no rendered buffers |
 | Materials | Primary/secondary references and blend weights |
 | Background imagery | Asset and plane corners; no raster import or CRS transform |
-| Objects / SObjects | Stored ordinary object instance transforms/flags, SObject metadata and path nodes; no resolved hierarchy or pieces |
+| Objects / SObjects | Stored instance transforms/flags, SObject paths, hierarchy cache, mesh summaries, sectional texture charts; no resolved world geometry or generated pieces |
 | Walls | Stored paths, flags, raw configured profiles and material spans |
 | XPack catalog | Loaded project package metadata, asset counts and typed individual entries; no file I/O |
 | Edit preflight | Read-only road rename observation and conflict check; no commit or undo |
 | Spatial queries | Bounded nearest road node/chord and free logical terrain downward ray; no rendered mesh or index |
 | Point clouds | Cached metadata and bounded CPU pages; no spatial queries or writes |
-| Cameras / drivelines | Stored camera configuration, paths, placements, timing gates, corridors and raw waypoint details; no generation |
+| Cameras / drivelines | Stored camera configuration, paths, placements, timing gates, corridors, waypoint details, cached transforms and pacenotes; no generation |
 | Object assemblies | Group memberships, stored child templates, SObject patterns and sectional keys; no expansion |
 | Other scene domains | Not exposed |
 | Edits, undo, export, rendering | Not exposed |
@@ -142,7 +142,7 @@ Preserve blending/secondary layer when adjusting primary material; preserve
 UV seams and winding. A future service must expose slot and scope semantics
 and native undo. Texture files are not equivalent to material instances.
 Validate material references, supported formats, collision/surface export
-metadata and render/export parity. No v1 material access.
+metadata and render/export parity. R18 provides stored material references and blend weights; resolved material editing remains unavailable.
 
 ## 7. Objects, SObjects, instances
 

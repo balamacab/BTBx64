@@ -485,11 +485,15 @@ requires further failure-recovery validation: the audited native undo
 path truncates redo history before saving and ignores the save result.
 No project mutation, dirty flag change or undo operation is performed.
 
-## Transaction development status (R19 research)
+## Transaction development status (R19–R20 research)
 
 Internal experiments have verified staged history publication and rejection
-of failed serialization in isolated native-list fixtures. Full venue
-restoration has not passed the headless tests. This is not an implemented
+of failed serialization in isolated native-list fixtures. Unmodified full venue restoration remains unverified. R20 instrumented
+headless fixtures passed native persistence parity for road and SObject
+snapshots, with calculation/rendering routines suppressed. The test
+candidate loader preserves the original venue reference and history cursor
+in tested cases; full global-state and editor lifecycle recovery are not
+established. This is not an implemented
 public write capability, and does not change the R18 preflight contract.
 Plugins must not assume that a valid preflight permits mutation or that
 history recovery guarantees rollback of the live scene.

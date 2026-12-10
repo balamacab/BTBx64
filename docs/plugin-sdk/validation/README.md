@@ -158,3 +158,7 @@ Canonical public build: three plugins and sixteen helpers compiled; fresh EditPr
 ## R19 transaction research checkpoint
 
 30 isolated native undo-list assertions and 16 native serialization assertions passed across both supported cores. Four full native restore attempts failed; the prototype is not exposed to plugins. The serializer also modifies native bookkeeping before file creation. History rollback is not scene rollback. R18 remains the current source-only contract; 730 R18 regression assertions passed again, with no runtime or installer change. Full editor undo/redo, save/restore and dirty-state ownership remain required before enabling writes.
+
+## R20 restore research checkpoint
+
+Four instrumented headless native restore suites passed (68 assertions, including 16 repeated save assertions and 52 restore/candidate assertions). Eight native reader calls restored tested names and control nodes. Seven calculation/rendering routines were suppressed in isolated test assemblies; no change to maintained runtime or public contract. Candidate loader preserves the original venue reference and cursor in tested cases, but not proven all global state. Full unmodified editor restore, dirty-state lifecycle, rollback and rendering remain gates.

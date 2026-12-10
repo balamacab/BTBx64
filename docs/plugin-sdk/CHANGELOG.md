@@ -1,5 +1,11 @@
 # SDK development changelog
 
+## 2026-12-10 — R20 restore research checkpoint (no new runtime)
+
+- Instrumented headless native persistence tests passed for road and SObject snapshots on both supported cores: 68 assertions across four suites, including eight native reader calls.
+- Candidate loading restores the original venue reference and leaves the history cursor unchanged on tested success and injected failure paths.
+- Test-only calculation/rendering suppression means full editor restore is still unverified. R18 remains the public contract (658 declarations); no new write capability.
+
 ## 2026-12-10 — R19 transaction research checkpoint (no new runtime)
 
 - Internal staged undo-history prototype tested with native lists on both supported cores: 30 isolated history assertions and 16 native serialization assertions passed.
