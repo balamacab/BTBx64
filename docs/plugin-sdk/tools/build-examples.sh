@@ -44,4 +44,5 @@ compile -r:"$scene" -out:"$out/helpers/RaceDataReader.dll" "$sdk/examples/RaceDa
 compile -r:"$scene" -out:"$out/helpers/RaceDetailsReader.dll" "$sdk/examples/RaceDetailsReader/RaceDetailsReader.cs"
 compile -r:"$scene" -out:"$out/helpers/AssemblyReader.dll" "$sdk/examples/AssemblyReader/AssemblyReader.cs"
 compile -r:"$scene" -out:"$out/helpers/TextureChartReader.dll" "$sdk/examples/TextureChartReader/TextureChartReader.cs"
+compile -r:"$scene" -out:"$out/helpers/CacheReader.dll" "$sdk/examples/CacheReader/CacheReader.cs"
 echo "Built $out/packages. Never deploy the reference-only assemblies."

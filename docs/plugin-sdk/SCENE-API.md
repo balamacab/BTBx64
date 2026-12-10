@@ -1,7 +1,7 @@
-# Native scene API — R14 development candidate
+# Native scene API — R15 development candidate
 
 Implemented and verified on native R19/R23 test fixtures. Requires the compatible
-Scene API R14 runtime candidate and the R6-derived plugin host. **Not yet an
+Scene API R15 runtime candidate and the R6-derived plugin host. **Not yet an
 advertised feature of the public v0.1.3 installer.** Windows full-editor
 acceptance is pending. The future transaction and full-scene proposal is not
 implemented.
@@ -84,6 +84,8 @@ if (context.TryGetService("btb.scene", 1, out service))
 | ObjectTemplates | 2097152 | Stored complex-object child templates (R13 addition) |
 | SObjectDefinitions | 4194304 | Stored piece patterns and sectional scale keys (R13 addition) |
 | SectionalTextureCharts | 8388608 | Stored sectional UV gradient overrides (R14 addition) |
+| ObjectHierarchyCache | 16777216 | Stored hierarchy occurrence matrices (R15 addition) |
+| SObjectMeshCache | 33554432 | Stored mesh summary counts and material references (R15 addition) |
 
 Default Include remains 1+2+4+8. Project is always included. RoadSplines, RoadControlPoints, RoadProfiles and RoadWidthCamber
 automatically include RoadNodes. Other flags not requested return empty
@@ -342,8 +344,7 @@ No inference from raw group IDs, no recursive traversal.
 
 ObjectTemplates (2097152) reads nonempty child-template lists in native asset
 catalog order, raw stored child paths, descriptions, translation, rotation,
-scale and chance-born values. It does not resolve child assets, recursively
-expand the hierarchy or read live child-instance transforms.
+scale and chance-born values. It does not resolve child assets or generate hierarchy instances. For stored child-instance matrices, request ObjectHierarchyCache separately.
 
 SObjectDefinitions (4194304) implies SObjects. Each instance's Definition
 contains optional start/middle/end patterns, ordered configured pieces and
@@ -371,13 +372,35 @@ empty dictionary returns an empty array. Absent sectional settings remain
 null. No chart inference, UV evaluation, geometry rebuild or live mesh
 capture is performed. See [TextureChartReader](examples/TextureChartReader/).
 
+## Cached object transforms and SObject summaries (R15)
+
+Request ObjectHierarchyCache (16777216) to include Objects and their
+HierarchyCache. Root transformation, rotation and translation-rotation
+arrays contain 16 native M11 through M44 coefficients in row order. Children
+are stored hierarchy occurrences with capture-local IDs, raw asset IDs,
+optional asset paths and optional cached matrices. Nested lists are detached;
+duplicate references retain distinct occurrence IDs. Cycles and depths over
+64 are rejected. Missing child matrices are null; missing child lists are empty.
+No matrix composition or recalculation is performed.
+
+SObjectMeshCache (33554432) implies SObjects. MeshCache exposes the stored
+32-bit flag, summary-list availability and ordered cached vertex/face counts,
+optional primary/secondary material paths and native blend type. A missing
+list differs from an empty present list. These are cached summaries, not
+live rendered buffers. The API does not call native preview-generating getters.
+Both capabilities are opt-in, absent fields are null, and records count
+against MaxRecords. Nonfinite matrices and invalid counts fail atomically.
+RequiresCalculation is a native flag, not a freshness guarantee; caches may
+be stale. Actual composed world transforms, rendered vertices and indices
+remain unavailable. See [CacheReader](examples/CacheReader/).
+
 ## Unavailable capabilities
 
 Actual rendered mesh buffers, vertex normals/UVs, precise material properties,
 point-cloud editing/spatial queries, resolved object hierarchies and generated SObject pieces, resolved wall meshes, asset geometry/dependencies, resolved race geometry, validated waypoint connectivity, export
-services, events, transactions, editing and undo/redo are not exposed by R14.
+services, events, transactions, editing and undo/redo are not exposed by R15.
 See the separate [proposal](SCENE-API-PROPOSAL.md). Never compile against
 proposed signatures. No use of private native reflection by third-party
 plugins as a supported integration. The published SceneInspector demonstrates
 the implemented snapshot API; SplineReader is a reusable source-only helper,
-not a separately installable plugin. ControlPointReader, ProfileReader, WidthCamberReader, ObjectReader, WallCatalogReader, AssetReader, CloudReader, RaceDataReader, RaceDetailsReader AssemblyReader and TextureChartReader are likewise helpers.
+not a separately installable plugin. ControlPointReader, ProfileReader, WidthCamberReader, ObjectReader, WallCatalogReader, AssetReader, CloudReader, RaceDataReader, RaceDetailsReader, AssemblyReader, TextureChartReader and CacheReader are likewise helpers.

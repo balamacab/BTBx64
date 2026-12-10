@@ -130,3 +130,9 @@ syntax passed. 84 private overlay fixture checks. Windows acceptance pending.
 12 new native assertions per R19/R23 and 273 prior binary regressions per core. Stored coefficients, ordinal keys, detachment, implied domains, opt-in compatibility, budget, empty/absent data and independent helper validated. 528 prior declarations retained, 10 additive; exact 538 ABI. 182 private overlay fixture checks. No live mesh or evaluated UV claim; Windows acceptance pending.
 
 Canonical source-only build: three plugins and twelve helpers compiled; fresh public TextureChartReader passed 12 native R19 assertions.
+
+## Scene API R15 candidate
+
+19 new assertions per native R19/R23 fixture, 285 prior binary regressions per core. Stored matrix/count parity, nested duplicate occurrences, unresolved assets, no preview generation, detachment, opt-in, budget, cycles, depth, invalid values and absent caches. 568 exact ABI declarations; 538 preserved. 196 installer fixture checks. No live rendered geometry or freshness guarantee. Windows acceptance pending.
+
+Canonical public build: three plugins and thirteen helpers compiled; fresh CacheReader passed 19 native R19 assertions.

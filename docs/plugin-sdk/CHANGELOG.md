@@ -1,5 +1,12 @@
 # SDK development changelog
 
+## 2026-12-09 — Scene API R15 stored object caches
+
+- Add opt-in hierarchy matrices and cached SObject mesh summaries, without regeneration.
+- Preserve 538 prior declarations; 30 additive, 568 exact reference/runtime declarations.
+- Native fixtures: 38 new assertions, 570 prior regressions, 196 installer checks.
+- Cache freshness, live GPU buffers and Windows acceptance remain unverified.
+
 ## 2026-12-09 — Scene API R14 stored sectional texture charts
 
 - Add opt-in stored chart keys and six UV-gradient coefficients; no geometry rebuild.
