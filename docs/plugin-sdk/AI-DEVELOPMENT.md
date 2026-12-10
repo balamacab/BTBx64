@@ -9,7 +9,7 @@ or claim mesh/road/node edits through APIs that are not implemented.
 ## Required workflow
 
 1. Determine the requested capability and whether v1 can implement it. A menu,
-   toolbar, plugin-owned dialog or external file processor is supported. Read-only native scene access is available in the R15 candidate via SCENE-API.md.
+   toolbar, plugin-owned dialog or external file processor is supported. Read-only native scene access is available in the R16 candidate via SCENE-API.md.
    Other native operations need a documented additional service. If absent, identify the
    missing read/write contract, produce independent algorithm tests and propose
    integration; never pretend a nonworking scene method exists.

@@ -1,5 +1,12 @@
 # SDK development changelog
 
+## 2026-12-09 — Scene API R16 stored race transforms and pacenotes
+
+- Add opt-in race matrices and pacenote occurrences with call metadata.
+- Preserve 568 prior declarations; 26 additive, 594 exact reference/runtime declarations.
+- Native fixtures: 38 new assertions, 608 prior regressions, 210 installer checks.
+- Cached geometry, simulator export validity and Windows acceptance remain unverified.
+
 ## 2026-12-09 — Scene API R15 stored object caches
 
 - Add opt-in hierarchy matrices and cached SObject mesh summaries, without regeneration.

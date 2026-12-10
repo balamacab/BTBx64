@@ -34,3 +34,5 @@ R13: PASS 463 prior declarations retained, 65 additive; PASS exact 528 reference
 R14: PASS 528 prior declarations retained, 10 additive; PASS exact 538 reference/runtime public declarations.
 
 R15: PASS 538 prior declarations retained, 30 additive; PASS exact 568 reference/runtime public declarations.
+
+R16: PASS 568 prior declarations retained, 26 additive; PASS exact 594 reference/runtime public declarations.

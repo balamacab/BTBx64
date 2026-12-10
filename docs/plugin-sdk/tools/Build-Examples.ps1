@@ -69,4 +69,6 @@ if($LASTEXITCODE -ne 0){throw 'AssemblyReader compilation failed'}
 if($LASTEXITCODE -ne 0){throw 'TextureChartReader compilation failed'}
 & $Compiler @flags "/reference:$scene" "/out:$helpers/CacheReader.dll" "$sdk\examples\CacheReader\CacheReader.cs"
 if($LASTEXITCODE -ne 0){throw 'CacheReader compilation failed'}
+& $Compiler @flags "/reference:$scene" "/out:$helpers/RaceCacheReader.dll" "$sdk\examples\RaceCacheReader\RaceCacheReader.cs"
+if($LASTEXITCODE -ne 0){throw 'RaceCacheReader compilation failed'}
 Write-Host 'Distribute packages only. NEVER deploy either reference-only assembly.'

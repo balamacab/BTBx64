@@ -93,7 +93,7 @@ notification, dependency resolver or sandbox. DLLs run with BTB's privileges.
 
 ## Capability boundary
 
-The original R6 host exposes UI registration only. The Scene API R1/R2/R4/R5/R6/R7/R8/R9/R10/R11/R12/R13/R14/R15
+The original R6 host exposes UI registration only. The Scene API R1/R2/R4/R5/R6/R7/R8/R9/R10/R11/R12/R13/R14/R15/R16
 development host adds public bool TryGetService(string serviceId, int majorVersion,
 out object service). See [implemented Scene API](SCENE-API.md) for discovery,
 required runtime, and the exact read-only snapshot capabilities. This member

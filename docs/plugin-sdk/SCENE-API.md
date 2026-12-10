@@ -1,7 +1,7 @@
-# Native scene API — R15 development candidate
+# Native scene API — R16 development candidate
 
 Implemented and verified on native R19/R23 test fixtures. Requires the compatible
-Scene API R15 runtime candidate and the R6-derived plugin host. **Not yet an
+Scene API R16 runtime candidate and the R6-derived plugin host. **Not yet an
 advertised feature of the public v0.1.3 installer.** Windows full-editor
 acceptance is pending. The future transaction and full-scene proposal is not
 implemented.
@@ -86,6 +86,8 @@ if (context.TryGetService("btb.scene", 1, out service))
 | SectionalTextureCharts | 8388608 | Stored sectional UV gradient overrides (R14 addition) |
 | ObjectHierarchyCache | 16777216 | Stored hierarchy occurrence matrices (R15 addition) |
 | SObjectMeshCache | 33554432 | Stored mesh summary counts and material references (R15 addition) |
+| RaceTransforms | 67108864 | Stored race placement, gate, corridor and waypoint matrices (R16 addition) |
+| Pacenotes | 134217728 | Stored pacenote occurrences and call metadata (R16 addition) |
 
 Default Include remains 1+2+4+8. Project is always included. RoadSplines, RoadControlPoints, RoadProfiles and RoadWidthCamber
 automatically include RoadNodes. Other flags not requested return empty
@@ -394,13 +396,33 @@ RequiresCalculation is a native flag, not a freshness guarantee; caches may
 be stale. Actual composed world transforms, rendered vertices and indices
 remain unavailable. See [CacheReader](examples/CacheReader/).
 
+## Stored race transforms and pacenotes (R16)
+
+RaceTransforms (67108864) implies Drivelines, RaceDefinitions,
+StoredWaypoints and WaypointDetails. CachedTransform on placements,
+corridors, gates and stored waypoints contains 16 native M11 through M44
+coefficients in row order. Without opt-in these arrays are null. No
+matrix composition, attachment resolution or recalculation is performed.
+
+Pacenotes (134217728) independently implies Drivelines. The ordered
+Pacenotes array contains capture-local occurrence IDs, native note index,
+raw node index, percentage and variation, obsolete-segment presence,
+cached position and transform, and optional Call metadata (Name,
+NativeType, Filename, RbrType). Duplicate note references retain separate
+occurrences. If RaceDefinitions is also requested, gates include optional
+Call metadata. Without opt-in the notes array is null; absent native storage
+returns an empty array with PacenoteStoragePresent false. Each occurrence
+and optional call counts against MaxRecords. Nonfinite data fails atomically.
+No textures or audio are loaded. Cached values are not a guarantee of valid
+or current race geometry or simulator export. See [RaceCacheReader](examples/RaceCacheReader/).
+
 ## Unavailable capabilities
 
 Actual rendered mesh buffers, vertex normals/UVs, precise material properties,
 point-cloud editing/spatial queries, resolved object hierarchies and generated SObject pieces, resolved wall meshes, asset geometry/dependencies, resolved race geometry, validated waypoint connectivity, export
-services, events, transactions, editing and undo/redo are not exposed by R15.
+services, events, transactions, editing and undo/redo are not exposed by R16.
 See the separate [proposal](SCENE-API-PROPOSAL.md). Never compile against
 proposed signatures. No use of private native reflection by third-party
 plugins as a supported integration. The published SceneInspector demonstrates
 the implemented snapshot API; SplineReader is a reusable source-only helper,
-not a separately installable plugin. ControlPointReader, ProfileReader, WidthCamberReader, ObjectReader, WallCatalogReader, AssetReader, CloudReader, RaceDataReader, RaceDetailsReader, AssemblyReader, TextureChartReader and CacheReader are likewise helpers.
+not a separately installable plugin. ControlPointReader, ProfileReader, WidthCamberReader, ObjectReader, WallCatalogReader, AssetReader, CloudReader, RaceDataReader, RaceDetailsReader, AssemblyReader, TextureChartReader, CacheReader and RaceCacheReader are likewise helpers.

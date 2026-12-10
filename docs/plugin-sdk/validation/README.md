@@ -136,3 +136,9 @@ Canonical source-only build: three plugins and twelve helpers compiled; fresh pu
 19 new assertions per native R19/R23 fixture, 285 prior binary regressions per core. Stored matrix/count parity, nested duplicate occurrences, unresolved assets, no preview generation, detachment, opt-in, budget, cycles, depth, invalid values and absent caches. 568 exact ABI declarations; 538 preserved. 196 installer fixture checks. No live rendered geometry or freshness guarantee. Windows acceptance pending.
 
 Canonical public build: three plugins and thirteen helpers compiled; fresh CacheReader passed 19 native R19 assertions.
+
+## Scene API R16 candidate
+
+19 new assertions per native R19/R23 fixture, 304 prior binary regressions per core. Stored matrix and note metadata parity, occurrence identity, detachment, opt-in, independent domains, budget, invalid and absent data. 594 exact ABI declarations; 568 preserved. 210 installer fixture checks. No live geometry or simulator export validity guarantee. Windows acceptance pending.
+
+Canonical public build: three plugins and fourteen helpers compiled; fresh RaceCacheReader passed 19 native R19 assertions.
