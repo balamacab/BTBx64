@@ -1,7 +1,7 @@
-# Native scene API — R17 development candidate
+# Native scene API — R18 development candidate
 
 Implemented and verified on native R19/R23 test fixtures. Requires the compatible
-Scene API R17 runtime candidate and the R6-derived plugin host. **Not yet an
+Scene API R18 runtime candidate and the R6-derived plugin host. **Not yet an
 advertised feature of the public v0.1.3 installer.** Windows full-editor
 acceptance is pending. The future transaction and full-scene proposal is not
 implemented.
@@ -457,13 +457,41 @@ This is not a rendered road/terrain intersection or collision query.
 No spatial index, cancellation, latency or current rendered geometry
 guarantee. See [SpatialReader](examples/SpatialReader/).
 
+## Read-only road rename preflight (R18)
+
+The optional IEditPreflightSceneV1 interface on btb.scene major 1
+provides ObserveRoadRenameTarget(nativeRoadIndex) and
+CheckRoadRename(RoadRenamePlan). Discover by interface cast; see
+[EditPreflightReader](examples/EditPreflightReader/) for older-runtime
+fallback. Both calls require the BTB UI thread. ISceneV1 is unchanged.
+
+An observation returns an opaque token and the raw current name. Each
+UI-thread observation attempt supersedes the previous observation across
+all clients of this shared service. The runtime holds weak references
+to the observed project and road. CheckRoadRename compares token,
+project identity, road identity, collection index and exact original
+name against current native state. Conflicts invalidate the matching
+observation. An unknown or superseded token cannot authorize anything.
+A valid check reports CurrentName, ProposedName and WouldChange.
+Names must be nonblank, 1..256 UTF-16 code units, without control
+characters, malformed surrogate pairs or U+FFFE/U+FFFF. No uniqueness
+or simulator export naming policy is inferred.
+
+This is a point-in-time preflight, not a project revision, persistent
+identity, reservation, transaction or permission to write. Changes that
+occur and revert between checks (ABA), and unrelated scene changes,
+are not detected. There is no commit method. Native undo integration
+requires further failure-recovery validation: the audited native undo
+path truncates redo history before saving and ignores the save result.
+No project mutation, dirty flag change or undo operation is performed.
+
 ## Unavailable capabilities
 
 Actual rendered mesh buffers, vertex normals/UVs, precise material properties,
 point-cloud editing/spatial queries, resolved object hierarchies and generated SObject pieces, resolved wall meshes, asset geometry/dependencies, resolved race geometry, validated waypoint connectivity, export
-services, events, transactions, editing and undo/redo are not exposed by R17.
+services, events, transactions, editing and undo/redo are not exposed by R18.
 See the separate [proposal](SCENE-API-PROPOSAL.md). Never compile against
 proposed signatures. No use of private native reflection by third-party
 plugins as a supported integration. The published SceneInspector demonstrates
 the implemented snapshot API; SplineReader is a reusable source-only helper,
-not a separately installable plugin. ControlPointReader, ProfileReader, WidthCamberReader, ObjectReader, WallCatalogReader, AssetReader, CloudReader, RaceDataReader, RaceDetailsReader, AssemblyReader, TextureChartReader, CacheReader, RaceCacheReader and SpatialReader are likewise helpers.
+not a separately installable plugin. ControlPointReader, ProfileReader, WidthCamberReader, ObjectReader, WallCatalogReader, AssetReader, CloudReader, RaceDataReader, RaceDetailsReader, AssemblyReader, TextureChartReader, CacheReader, RaceCacheReader, SpatialReader and EditPreflightReader are likewise helpers.

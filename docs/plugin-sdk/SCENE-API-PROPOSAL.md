@@ -1,6 +1,6 @@
 # Proposed scene service — design specification, NOT IMPLEMENTED
 
-Status: future design draft. The implemented R17 subset is documented in
+Status: future design draft. The implemented R18 subset is documented in
 [SCENE-API.md](SCENE-API.md). Service discovery and the ISceneV1 name exist,
 but the proposed methods below are not implemented. Do not compile a plugin against these proposed signatures
 or distribute a substitute scene assembly. A future compatible host must first

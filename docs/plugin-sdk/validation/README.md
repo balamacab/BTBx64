@@ -148,3 +148,9 @@ Canonical public build: three plugins and fourteen helpers compiled; fresh RaceC
 21 new assertions per native R19/R23 fixture, 323 prior binary regressions per core. Optional interface discovery, nearest-node ties/radius, native sample-chord projection, stacked and sloped triangles, reversed winding, exclusions, boundary and no-hit semantics, budget, thread, readiness, invalid data and detachment. 629 exact ABI declarations; 594 preserved. 224 installer fixture checks. Native spline sampling behavior retained, not exact rendered geometry. Windows acceptance pending.
 
 Canonical public build: three plugins and fifteen helpers compiled; fresh SpatialReader passed 21 native R19 assertions.
+
+## Scene API R18 candidate
+
+21 new assertions per native R19/R23 fixture, 344 prior binary regressions per core. Optional interface, valid/no-op plan, name validation, detached observation, superseded tokens, stale name, replaced/reordered road, project replacement, closure, readiness and thread checks. 658 exact ABI declarations; 629 preserved. 238 installer fixture checks. No actual edits or undo integration. Windows acceptance pending.
+
+Canonical public build: three plugins and sixteen helpers compiled; fresh EditPreflightReader passed 21 native R19 assertions.

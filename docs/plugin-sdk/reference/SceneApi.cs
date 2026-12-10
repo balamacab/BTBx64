@@ -1,4 +1,4 @@
-// Public source-only scene contract, read-only revision 17.
+// Public source-only scene contract, read-only revision 18.
 // Compile as unsigned GamingFer.BTB.Scene.dll v0.0.0.0, x64 CLR2.
 // No native BTB types cross this contract. DTOs are detached, caller-owned.
 using System;
@@ -351,6 +351,25 @@ namespace GamingFer.BTB.Scene {
  // Optional extension of the same btb.scene service; discover by interface cast.
  public interface ISpatialSceneV1 {
   SpatialQueryResult Query(SpatialQueryOptions options);
+ }
+ public enum EditPlanStatus {Valid=0,Conflict=1,InvalidData=2,WrongThread=3,NoProject=4,NotReady=5}
+ public sealed class RoadRenameTarget {
+  public EditPlanStatus Status;
+  public string Message,Token,CurrentName;
+  public int NativeRoadIndex;
+ }
+ public sealed class RoadRenamePlan {
+  public string Token,ProposedName;
+ }
+ public sealed class RoadRenamePreflight {
+  public EditPlanStatus Status;
+  public string Message,CurrentName,ProposedName;
+  public bool WouldChange;
+ }
+ // Read-only preflight. No commit, mutation, undo or permission to apply.
+ public interface IEditPreflightSceneV1 {
+  RoadRenameTarget ObserveRoadRenameTarget(int nativeRoadIndex);
+  RoadRenamePreflight CheckRoadRename(RoadRenamePlan plan);
  }
  public interface ISceneV1 {
   SceneCapabilities GetCapabilities();

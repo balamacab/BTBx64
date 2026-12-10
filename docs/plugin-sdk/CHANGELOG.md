@@ -1,5 +1,12 @@
 # SDK development changelog
 
+## Scene API R18 — read-only edit preflight
+
+- Optional IEditPreflightSceneV1: road rename observation, name validation and stale target conflict detection.
+- Preserve 629 prior declarations; 29 additive, 658 exact reference/runtime declarations.
+- Native fixtures: 42 new assertions, 688 prior regressions, 238 installer checks.
+- Native undo failure recovery remains a write gate; no commit or mutation is exposed.
+
 ## Scene API R17 — bounded spatial queries
 
 - Optional ISpatialSceneV1: nearest road node, sampled spline chord and downward free logical terrain ray.
