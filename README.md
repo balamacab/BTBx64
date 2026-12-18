@@ -8,13 +8,15 @@ GamingFer is an independent sim-racing development initiative based in Colombia,
 
 [Project website](https://www.gamingfer.com) · [Development issues](https://github.com/balamacab/BTBx64/issues) · [64-bit development](https://github.com/balamacab/BTBx64/issues/24)
 
-## Latest public release
+## Latest public preview
 
-**[v0.1.3 — Full Migration Installer](https://github.com/balamacab/BTBx64/releases/tag/v0.1.3)**
+**[v0.1.6 — Guateque / RBR Pipeline Preview](https://github.com/balamacab/BTBx64/releases/tag/v0.1.6)**
 
-[Download the graphical Windows x64 installer](https://github.com/balamacab/BTBx64/releases/download/v0.1.3/GamingFer-BTB-v0.1.3-Full-Migration-Setup.exe) · [Release notes](docs/releases/v0.1.3.md) · [Cumulative changelog](CHANGELOG.md)
+[BTBx64 Base ZIP](https://github.com/balamacab/BTBx64/releases/download/v0.1.6/GamingFer-BTBx64-v0.1.6-Base.zip) · [Full Bundle ZIP (Blender and Gmsh)](https://github.com/balamacab/BTBx64/releases/download/v0.1.6/GamingFer-BTBx64-v0.1.6-Bundle.zip) · [Release notes](docs/RELEASE-v0.1.6.md) · [Cumulative changelog](CHANGELOG.md) · [SHA-256 checksums](manifests/SHA256SUMS-v0.1.6.txt)
 
-First-time setup requires a legitimately obtained original BTB 32-bit installation. Select its existing folder and a separate new or empty x64 destination. Setup copies the full installation, including XPacks, XPacker and Pacenotes, then upgrades the copy to x64. The original is preserved. Existing compatible GamingFer x64 installations can be updated directly. Includes the cumulative R19 product, automatic CPU fallback in terrain anchor merging and topography, and experimental water reconstruction. Original commercial asset libraries are not bundled. See the release notes for validation limits and source data terms. Internet access and administrator approval may be required for dependency setup.
+The latest preview introduces the Guateque-tested RBR Spatial Shadows and normal-source correction, Colour Harmonization and independent terrain/vegetation RGB compensation, native contact shadows, floating viewport controls, loading progress and authored rFactor vertex alpha. Extract either ZIP into a separate copy of your legitimately obtained BTB installation; obtain the official RBR exporter rc.7 separately. The combined public build is a preview, with offline validation and fresh Windows/in-game acceptance pending.
+
+The [v0.1.3 Full Migration Installer](https://github.com/balamacab/BTBx64/releases/tag/v0.1.3) remains the previous regular release.
 
 ## Plugin SDK and API specification
 
